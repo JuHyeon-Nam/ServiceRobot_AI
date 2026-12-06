@@ -1,0 +1,48 @@
+{
+  "crc_ok": true,
+  "sensor_context_shape_finite_float32_ok": true,
+  "target_times_sorted_unique_per_robot": true,
+  "rows": 807665,
+  "robots": 23,
+  "official_validation_created": false,
+  "dataset_sha256": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+  "metadata_sha256": "b0909566a59194c65a8126274fbecf253dbeeb6523a1f7e68fcdac967f169824",
+  "class_support": {
+    "E-ENV-C": {
+      "rows": 35166,
+      "assets": 16
+    },
+    "E-ENV-O": {
+      "rows": 50765,
+      "assets": 17
+    },
+    "E-INF-A": {
+      "rows": 3148,
+      "assets": 2
+    },
+    "E-INF-E": {
+      "rows": 14273,
+      "assets": 4
+    },
+    "E-RBT-B": {
+      "rows": 11830,
+      "assets": 13
+    },
+    "E-RBT-E": {
+      "rows": 16577,
+      "assets": 14
+    },
+    "E-RBT-N": {
+      "rows": 24,
+      "assets": 13
+    },
+    "E-RBT-S": {
+      "rows": 132,
+      "assets": 11
+    },
+    "정상": {
+      "rows": 675750,
+      "assets": 23
+    }
+  }
+}

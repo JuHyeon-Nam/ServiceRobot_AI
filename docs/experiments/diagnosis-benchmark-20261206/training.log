@@ -1,0 +1,26 @@
+/Users/namjuhyeon/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/8m/03bc2sxx6kl26p9k1pb9c85r0000gn/T/matplotlib-3t3kae_j because there was an issue with the default path (/Users/namjuhyeon/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Fitting normal_all__unweighted: 638220 rows, 80 rounds
+Completed normal_all__unweighted: accuracy=0.92463, macro_f1=0.543131
+Fitting normal_all__sqrt_balanced: 638220 rows, 80 rounds
+Completed normal_all__sqrt_balanced: accuracy=0.926401, macro_f1=0.673767
+Fitting normal_all__balanced: 638220 rows, 80 rounds
+Completed normal_all__balanced: accuracy=0.908336, macro_f1=0.654419
+Fitting normal_2x__unweighted: 298848 rows, 80 rounds
+Completed normal_2x__unweighted: accuracy=0.930662, macro_f1=0.56235
+Fitting normal_2x__sqrt_balanced: 298848 rows, 80 rounds
+Completed normal_2x__sqrt_balanced: accuracy=0.923031, macro_f1=0.674012
+Fitting normal_2x__balanced: 298848 rows, 80 rounds
+Completed normal_2x__balanced: accuracy=0.907232, macro_f1=0.665864
+Fitting normal_3x__unweighted: 398464 rows, 80 rounds
+Completed normal_3x__unweighted: accuracy=0.92548, macro_f1=0.556452
+Fitting normal_3x__sqrt_balanced: 398464 rows, 80 rounds
+Completed normal_3x__sqrt_balanced: accuracy=0.925852, macro_f1=0.687039
+Fitting normal_3x__balanced: 398464 rows, 80 rounds
+Completed normal_3x__balanced: accuracy=0.908501, macro_f1=0.675466
+Fitting normal_5x__unweighted: 597696 rows, 80 rounds
+Completed normal_5x__unweighted: accuracy=0.923668, macro_f1=0.551683
+Fitting normal_5x__sqrt_balanced: 597696 rows, 80 rounds
+Completed normal_5x__sqrt_balanced: accuracy=0.927493, macro_f1=0.686995
+Fitting normal_5x__balanced: 597696 rows, 80 rounds
+Completed normal_5x__balanced: accuracy=0.909245, macro_f1=0.664711

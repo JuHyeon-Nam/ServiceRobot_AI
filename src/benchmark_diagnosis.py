@@ -82,6 +82,9 @@ def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 
     support = class_support_audit(train["y"][holdout], train["groups"][holdout], names,
                                   min_rows_per_class=20, min_assets_per_class=2)
     split = {"protocol": "training_robot_group_holdout", "seed": seed,
+             "class_coverage_search": {"start_seed": seed, "max_attempts": 64,
+                                       "criterion": "first_split_with_all_classes_on_both_sides",
+                                       "model_scores_used": False},
              "fit_assets": sorted(set(train["groups"][fit])),
              "holdout_assets": sorted(set(train["groups"][holdout])),
              "fit_index_sha256": hashlib.sha256(fit.astype("<i8").tobytes()).hexdigest(),
@@ -111,7 +114,7 @@ def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 
                               "insufficient_support_is_reported_not_waived_for_release",
                               "overlapping_windows_are_not_independent_failure_events",
                               "frozen_legacy_encoding_may_include_historical_validation_vocabulary",
-                              "no_search_over_seeds_or_continuity_thresholds_in_this_run"],
+                              "no_metric_driven_seed_or_continuity_threshold_search"],
               "experiments": []}
     record_event(output, "diagnostic_run_started", **{k: v for k, v in report.items() if k != "experiments"})
     normal = names.index("정상")

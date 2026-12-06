@@ -1,0 +1,1487 @@
+{
+ "err_map": {
+  "E-ENV-C": 0,
+  "E-ENV-O": 1,
+  "E-INF-A": 2,
+  "E-INF-E": 3,
+  "E-RBT-B": 4,
+  "E-RBT-E": 5,
+  "E-RBT-N": 6,
+  "E-RBT-S": 7,
+  "정상": 8
+ },
+ "devtype_map": {
+  "물류로봇": 0,
+  "배송로봇": 1,
+  "서빙로봇": 2,
+  "안내로봇": 3,
+  "청소로봇": 4
+ },
+ "mainstate_map": {
+  "CHARGING": 0,
+  "CLEANING": 1,
+  "DELIVERY": 2,
+  "EMERGENCY": 3,
+  "ERROR": 4,
+  "ESTOP": 5,
+  "MOVE": 6,
+  "OFFLINE": 7,
+  "OPERATION": 8,
+  "PAUSED": 9,
+  "STANDBY": 10
+ },
+ "crowd_map": {
+  "LOW": 0,
+  "MIDDLE": 1,
+  "HIGH": 2
+ },
+ "dyn": [
+  "batteryLevel",
+  "speed",
+  "x",
+  "y",
+  "degree",
+  "collision",
+  "obstacle"
+ ],
+ "stat": [
+  "isOffline",
+  "nowCharging",
+  "emergencyStop",
+  "batteryUse",
+  "batteryCycleCount",
+  "distance",
+  "crowd",
+  "deviceType",
+  "mainState"
+ ],
+ "window_contract": {
+  "history": "30 observations before target",
+  "context": "at target time"
+ },
+ "encoding_audit": {
+  "mode": "frozen_metadata",
+  "source_path": "/Users/namjuhyeon/Desktop/ServiceRobot_AI/data/processed/enhanced_meta.json",
+  "source_sha256": "8bb5a6e3b228cdb0ab63745903d9bd38b145546d1808beab6287b0fb9dda4ec0",
+  "unknown_category_policy": "reject_deviceType_mainState_errorCode"
+ },
+ "ingestion_audit": {
+  "schema": "servicerobot.dataset.ingestion.v1",
+  "json_member_policy": "case_sensitive_.json_suffix; each_zip_entry",
+  "splits": {
+   "train": {
+    "members": 939144,
+    "json_members": 939144,
+    "non_json_members": 0,
+    "accepted_records": 939144,
+    "archive_count": 50,
+    "archives": [
+     {
+      "archive": "TL_1.안내로봇_1.안내로봇01_08.zip",
+      "members": 369,
+      "json_members": 369,
+      "non_json_members": 0,
+      "accepted_records": 369,
+      "accepted_by_class": {
+       "정상": 307,
+       "NOT_ASSIGNED": 59,
+       "E-RBT-N": 3
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 59
+     },
+     {
+      "archive": "TL_1.안내로봇_1.안내로봇01_09.zip",
+      "members": 708,
+      "json_members": 708,
+      "non_json_members": 0,
+      "accepted_records": 708,
+      "accepted_by_class": {
+       "정상": 600,
+       "NOT_ASSIGNED": 108
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 108
+     },
+     {
+      "archive": "TL_1.안내로봇_1.안내로봇01_10.zip",
+      "members": 13540,
+      "json_members": 13540,
+      "non_json_members": 0,
+      "accepted_records": 13540,
+      "accepted_by_class": {
+       "정상": 12759,
+       "NOT_ASSIGNED": 781
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 781
+     },
+     {
+      "archive": "TL_1.안내로봇_1.안내로봇01_11.zip",
+      "members": 29708,
+      "json_members": 29708,
+      "non_json_members": 0,
+      "accepted_records": 29708,
+      "accepted_by_class": {
+       "정상": 12730,
+       "E-ENV-O": 7959,
+       "E-ENV-C": 7209,
+       "NOT_ASSIGNED": 1796,
+       "E-RBT-E": 9,
+       "E-RBT-S": 5
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1796
+     },
+     {
+      "archive": "TL_1.안내로봇_2.안내로봇02_08.zip",
+      "members": 485,
+      "json_members": 485,
+      "non_json_members": 0,
+      "accepted_records": 485,
+      "accepted_by_class": {
+       "정상": 475,
+       "E-RBT-N": 2,
+       "NOT_ASSIGNED": 8
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 8
+     },
+     {
+      "archive": "TL_1.안내로봇_2.안내로봇02_09.zip",
+      "members": 2147,
+      "json_members": 2147,
+      "non_json_members": 0,
+      "accepted_records": 2147,
+      "accepted_by_class": {
+       "정상": 2092,
+       "NOT_ASSIGNED": 52,
+       "E-RBT-N": 3
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 52
+     },
+     {
+      "archive": "TL_1.안내로봇_2.안내로봇02_10.zip",
+      "members": 17774,
+      "json_members": 17774,
+      "non_json_members": 0,
+      "accepted_records": 17774,
+      "accepted_by_class": {
+       "정상": 17657,
+       "NOT_ASSIGNED": 117
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 117
+     },
+     {
+      "archive": "TL_1.안내로봇_2.안내로봇02_11.zip",
+      "members": 2945,
+      "json_members": 2945,
+      "non_json_members": 0,
+      "accepted_records": 2945,
+      "accepted_by_class": {
+       "정상": 2899,
+       "NOT_ASSIGNED": 46
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 46
+     },
+     {
+      "archive": "TL_1.안내로봇_3.안내로봇03_08.zip",
+      "members": 479,
+      "json_members": 479,
+      "non_json_members": 0,
+      "accepted_records": 479,
+      "accepted_by_class": {
+       "정상": 470,
+       "NOT_ASSIGNED": 8,
+       "E-RBT-N": 1
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 8
+     },
+     {
+      "archive": "TL_1.안내로봇_3.안내로봇03_09.zip",
+      "members": 2076,
+      "json_members": 2076,
+      "non_json_members": 0,
+      "accepted_records": 2076,
+      "accepted_by_class": {
+       "정상": 2021,
+       "E-RBT-N": 3,
+       "NOT_ASSIGNED": 52
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 52
+     },
+     {
+      "archive": "TL_1.안내로봇_3.안내로봇03_10.zip",
+      "members": 35386,
+      "json_members": 35386,
+      "non_json_members": 0,
+      "accepted_records": 35386,
+      "accepted_by_class": {
+       "정상": 33425,
+       "E-RBT-B": 1385,
+       "NOT_ASSIGNED": 576
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 576
+     },
+     {
+      "archive": "TL_1.안내로봇_3.안내로봇03_11.zip",
+      "members": 22074,
+      "json_members": 22074,
+      "non_json_members": 0,
+      "accepted_records": 22074,
+      "accepted_by_class": {
+       "정상": 13093,
+       "E-ENV-O": 6792,
+       "NOT_ASSIGNED": 653,
+       "E-ENV-C": 979,
+       "E-RBT-B": 554,
+       "E-RBT-S": 2,
+       "E-RBT-E": 1
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 653
+     },
+     {
+      "archive": "TL_1.안내로봇_4.안내로봇04_08.zip",
+      "members": 485,
+      "json_members": 485,
+      "non_json_members": 0,
+      "accepted_records": 485,
+      "accepted_by_class": {
+       "정상": 476,
+       "NOT_ASSIGNED": 7,
+       "E-RBT-N": 2
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 7
+     },
+     {
+      "archive": "TL_1.안내로봇_4.안내로봇04_09.zip",
+      "members": 2077,
+      "json_members": 2077,
+      "non_json_members": 0,
+      "accepted_records": 2077,
+      "accepted_by_class": {
+       "정상": 2015,
+       "NOT_ASSIGNED": 59,
+       "E-RBT-N": 3
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 59
+     },
+     {
+      "archive": "TL_1.안내로봇_4.안내로봇04_10.zip",
+      "members": 20183,
+      "json_members": 20183,
+      "non_json_members": 0,
+      "accepted_records": 20183,
+      "accepted_by_class": {
+       "정상": 19997,
+       "NOT_ASSIGNED": 186
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 186
+     },
+     {
+      "archive": "TL_1.안내로봇_4.안내로봇04_11.zip",
+      "members": 4434,
+      "json_members": 4434,
+      "non_json_members": 0,
+      "accepted_records": 4434,
+      "accepted_by_class": {
+       "정상": 3925,
+       "E-ENV-C": 33,
+       "E-RBT-S": 2,
+       "NOT_ASSIGNED": 93,
+       "E-ENV-O": 381
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 93
+     },
+     {
+      "archive": "TL_1.안내로봇_5.안내로봇05_11.zip",
+      "members": 16491,
+      "json_members": 16491,
+      "non_json_members": 0,
+      "accepted_records": 16491,
+      "accepted_by_class": {
+       "정상": 9814,
+       "E-RBT-B": 2127,
+       "NOT_ASSIGNED": 249,
+       "E-ENV-O": 2542,
+       "E-ENV-C": 1654,
+       "E-RBT-N": 6,
+       "E-RBT-E": 99
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 249
+     },
+     {
+      "archive": "TL_1.안내로봇_6.안내로봇06_11.zip",
+      "members": 44307,
+      "json_members": 44307,
+      "non_json_members": 0,
+      "accepted_records": 44307,
+      "accepted_by_class": {
+       "정상": 32485,
+       "E-ENV-O": 4771,
+       "E-ENV-C": 2457,
+       "NOT_ASSIGNED": 1472,
+       "E-RBT-B": 3105,
+       "E-RBT-S": 14,
+       "E-RBT-N": 3
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1472
+     },
+     {
+      "archive": "TL_1.안내로봇_7.안내로봇07_11.zip",
+      "members": 27302,
+      "json_members": 27302,
+      "non_json_members": 0,
+      "accepted_records": 27302,
+      "accepted_by_class": {
+       "정상": 24933,
+       "NOT_ASSIGNED": 652,
+       "E-RBT-B": 1220,
+       "E-RBT-S": 2,
+       "E-ENV-O": 260,
+       "E-RBT-E": 114,
+       "E-RBT-N": 4,
+       "E-ENV-C": 117
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 652
+     },
+     {
+      "archive": "TL_2.배송로봇_1.배송로봇01_09.zip",
+      "members": 1358,
+      "json_members": 1358,
+      "non_json_members": 0,
+      "accepted_records": 1358,
+      "accepted_by_class": {
+       "정상": 1309,
+       "NOT_ASSIGNED": 45,
+       "E-RBT-N": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 45
+     },
+     {
+      "archive": "TL_2.배송로봇_1.배송로봇01_10.zip",
+      "members": 791,
+      "json_members": 791,
+      "non_json_members": 0,
+      "accepted_records": 791,
+      "accepted_by_class": {
+       "정상": 629,
+       "NOT_ASSIGNED": 162
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 162
+     },
+     {
+      "archive": "TL_2.배송로봇_1.배송로봇01_11.zip",
+      "members": 40356,
+      "json_members": 40356,
+      "non_json_members": 0,
+      "accepted_records": 40356,
+      "accepted_by_class": {
+       "정상": 33969,
+       "NOT_ASSIGNED": 1012,
+       "E-INF-E": 5007,
+       "E-RBT-B": 368
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1012
+     },
+     {
+      "archive": "TL_2.배송로봇_2.배송로봇02_09.zip",
+      "members": 1311,
+      "json_members": 1311,
+      "non_json_members": 0,
+      "accepted_records": 1311,
+      "accepted_by_class": {
+       "정상": 1244,
+       "E-RBT-N": 5,
+       "NOT_ASSIGNED": 62
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 62
+     },
+     {
+      "archive": "TL_2.배송로봇_2.배송로봇02_10.zip",
+      "members": 8834,
+      "json_members": 8834,
+      "non_json_members": 0,
+      "accepted_records": 8834,
+      "accepted_by_class": {
+       "정상": 8494,
+       "NOT_ASSIGNED": 340
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 340
+     },
+     {
+      "archive": "TL_2.배송로봇_2.배송로봇02_11.zip",
+      "members": 44009,
+      "json_members": 44009,
+      "non_json_members": 0,
+      "accepted_records": 44009,
+      "accepted_by_class": {
+       "E-INF-A": 3147,
+       "정상": 39532,
+       "NOT_ASSIGNED": 829,
+       "E-RBT-B": 303,
+       "E-INF-E": 196,
+       "E-ENV-O": 2
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 829
+     },
+     {
+      "archive": "TL_2.배송로봇_3.배송로봇03_09.zip",
+      "members": 1858,
+      "json_members": 1858,
+      "non_json_members": 0,
+      "accepted_records": 1858,
+      "accepted_by_class": {
+       "정상": 1796,
+       "E-RBT-N": 4,
+       "NOT_ASSIGNED": 58
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 58
+     },
+     {
+      "archive": "TL_2.배송로봇_3.배송로봇03_10.zip",
+      "members": 11880,
+      "json_members": 11880,
+      "non_json_members": 0,
+      "accepted_records": 11880,
+      "accepted_by_class": {
+       "정상": 11598,
+       "NOT_ASSIGNED": 282
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 282
+     },
+     {
+      "archive": "TL_2.배송로봇_3.배송로봇03_11.zip",
+      "members": 27968,
+      "json_members": 27968,
+      "non_json_members": 0,
+      "accepted_records": 27968,
+      "accepted_by_class": {
+       "정상": 14495,
+       "E-INF-E": 11596,
+       "NOT_ASSIGNED": 1875,
+       "E-INF-A": 1,
+       "E-RBT-E": 1
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1875
+     },
+     {
+      "archive": "TL_2.배송로봇_4.배송로봇04_11.zip",
+      "members": 49667,
+      "json_members": 49667,
+      "non_json_members": 0,
+      "accepted_records": 49667,
+      "accepted_by_class": {
+       "정상": 37983,
+       "E-RBT-E": 4529,
+       "NOT_ASSIGNED": 1569,
+       "E-ENV-O": 3934,
+       "E-ENV-C": 1455,
+       "E-INF-E": 136,
+       "E-RBT-B": 53,
+       "E-RBT-S": 3,
+       "E-RBT-N": 5
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1569
+     },
+     {
+      "archive": "TL_3.청소로봇_1.청소로봇03_09.zip",
+      "members": 229,
+      "json_members": 229,
+      "non_json_members": 0,
+      "accepted_records": 229,
+      "accepted_by_class": {
+       "정상": 183,
+       "NOT_ASSIGNED": 42,
+       "E-RBT-N": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 42
+     },
+     {
+      "archive": "TL_3.청소로봇_1.청소로봇03_11.zip",
+      "members": 24234,
+      "json_members": 24234,
+      "non_json_members": 0,
+      "accepted_records": 24234,
+      "accepted_by_class": {
+       "정상": 24181,
+       "NOT_ASSIGNED": 53
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 53
+     },
+     {
+      "archive": "TL_3.청소로봇_2.청소로봇05_09.zip",
+      "members": 196,
+      "json_members": 196,
+      "non_json_members": 0,
+      "accepted_records": 196,
+      "accepted_by_class": {
+       "정상": 145,
+       "NOT_ASSIGNED": 47,
+       "E-RBT-N": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 47
+     },
+     {
+      "archive": "TL_3.청소로봇_2.청소로봇05_11.zip",
+      "members": 22571,
+      "json_members": 22571,
+      "non_json_members": 0,
+      "accepted_records": 22571,
+      "accepted_by_class": {
+       "정상": 22521,
+       "NOT_ASSIGNED": 50
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 50
+     },
+     {
+      "archive": "TL_3.청소로봇_3.청소로봇06_09.zip",
+      "members": 204,
+      "json_members": 204,
+      "non_json_members": 0,
+      "accepted_records": 204,
+      "accepted_by_class": {
+       "정상": 156,
+       "NOT_ASSIGNED": 44,
+       "E-RBT-N": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 44
+     },
+     {
+      "archive": "TL_3.청소로봇_3.청소로봇06_11.zip",
+      "members": 12196,
+      "json_members": 12196,
+      "non_json_members": 0,
+      "accepted_records": 12196,
+      "accepted_by_class": {
+       "정상": 12152,
+       "NOT_ASSIGNED": 44
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 44
+     },
+     {
+      "archive": "TL_3.청소로봇_4.청소로봇11_10.zip",
+      "members": 1710,
+      "json_members": 1710,
+      "non_json_members": 0,
+      "accepted_records": 1710,
+      "accepted_by_class": {
+       "정상": 1390,
+       "NOT_ASSIGNED": 311,
+       "E-RBT-N": 5,
+       "E-RBT-B": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 311
+     },
+     {
+      "archive": "TL_3.청소로봇_4.청소로봇11_11.zip",
+      "members": 41362,
+      "json_members": 41362,
+      "non_json_members": 0,
+      "accepted_records": 41362,
+      "accepted_by_class": {
+       "정상": 35498,
+       "E-RBT-B": 735,
+       "NOT_ASSIGNED": 1273,
+       "E-ENV-C": 1881,
+       "E-ENV-O": 1886,
+       "E-RBT-S": 82,
+       "E-RBT-N": 3,
+       "E-RBT-E": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1273
+     },
+     {
+      "archive": "TL_3.청소로봇_5.청소로봇12_11.zip",
+      "members": 50612,
+      "json_members": 50612,
+      "non_json_members": 0,
+      "accepted_records": 50612,
+      "accepted_by_class": {
+       "정상": 46953,
+       "NOT_ASSIGNED": 1254,
+       "E-ENV-C": 1704,
+       "E-ENV-O": 677,
+       "E-RBT-E": 20,
+       "E-RBT-N": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1254
+     },
+     {
+      "archive": "TL_3.청소로봇_6.청소로봇13_11.zip",
+      "members": 40180,
+      "json_members": 40180,
+      "non_json_members": 0,
+      "accepted_records": 40180,
+      "accepted_by_class": {
+       "정상": 36438,
+       "NOT_ASSIGNED": 816,
+       "E-ENV-O": 1047,
+       "E-ENV-C": 1817,
+       "E-RBT-E": 59,
+       "E-RBT-N": 3
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 816
+     },
+     {
+      "archive": "TL_4.서빙로봇_1.서빙로봇01_09.zip",
+      "members": 2005,
+      "json_members": 2005,
+      "non_json_members": 0,
+      "accepted_records": 2005,
+      "accepted_by_class": {
+       "정상": 1853,
+       "NOT_ASSIGNED": 152
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 152
+     },
+     {
+      "archive": "TL_4.서빙로봇_1.서빙로봇01_10.zip",
+      "members": 3282,
+      "json_members": 3282,
+      "non_json_members": 0,
+      "accepted_records": 3282,
+      "accepted_by_class": {
+       "정상": 3066,
+       "NOT_ASSIGNED": 216
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 216
+     },
+     {
+      "archive": "TL_4.서빙로봇_1.서빙로봇01_11.zip",
+      "members": 34927,
+      "json_members": 34927,
+      "non_json_members": 0,
+      "accepted_records": 34927,
+      "accepted_by_class": {
+       "정상": 23088,
+       "E-ENV-O": 7197,
+       "NOT_ASSIGNED": 1484,
+       "E-RBT-B": 724,
+       "E-ENV-C": 2434
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1484
+     },
+     {
+      "archive": "TL_4.서빙로봇_2.서빙로봇02_10.zip",
+      "members": 14698,
+      "json_members": 14698,
+      "non_json_members": 0,
+      "accepted_records": 14698,
+      "accepted_by_class": {
+       "정상": 14388,
+       "NOT_ASSIGNED": 307,
+       "E-RBT-N": 3
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 307
+     },
+     {
+      "archive": "TL_4.서빙로봇_2.서빙로봇02_11.zip",
+      "members": 71430,
+      "json_members": 71430,
+      "non_json_members": 0,
+      "accepted_records": 71430,
+      "accepted_by_class": {
+       "정상": 52507,
+       "E-ENV-C": 5361,
+       "E-ENV-O": 9379,
+       "NOT_ASSIGNED": 2942,
+       "E-RBT-B": 1174,
+       "E-RBT-E": 66,
+       "E-RBT-S": 1
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 2942
+     },
+     {
+      "archive": "TL_4.서빙로봇_3.서빙로봇03_10.zip",
+      "members": 18852,
+      "json_members": 18852,
+      "non_json_members": 0,
+      "accepted_records": 18852,
+      "accepted_by_class": {
+       "정상": 18456,
+       "NOT_ASSIGNED": 391,
+       "E-RBT-N": 5
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 391
+     },
+     {
+      "archive": "TL_4.서빙로봇_3.서빙로봇03_11.zip",
+      "members": 29178,
+      "json_members": 29178,
+      "non_json_members": 0,
+      "accepted_records": 29178,
+      "accepted_by_class": {
+       "정상": 18712,
+       "E-RBT-B": 1138,
+       "E-ENV-O": 2629,
+       "NOT_ASSIGNED": 953,
+       "E-RBT-E": 2948,
+       "E-ENV-C": 2792,
+       "E-RBT-S": 6
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 953
+     },
+     {
+      "archive": "TL_5.물류로봇_1.물류로봇01_10.zip",
+      "members": 18376,
+      "json_members": 18376,
+      "non_json_members": 0,
+      "accepted_records": 18376,
+      "accepted_by_class": {
+       "정상": 18050,
+       "NOT_ASSIGNED": 322,
+       "E-RBT-N": 4
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 322
+     },
+     {
+      "archive": "TL_5.물류로봇_1.물류로봇01_11.zip",
+      "members": 29257,
+      "json_members": 29257,
+      "non_json_members": 0,
+      "accepted_records": 29257,
+      "accepted_by_class": {
+       "정상": 17201,
+       "E-ENV-O": 3136,
+       "NOT_ASSIGNED": 1354,
+       "E-ENV-C": 2872,
+       "E-RBT-E": 3355,
+       "E-RBT-B": 1310,
+       "E-RBT-S": 28,
+       "E-RBT-N": 1
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1354
+     },
+     {
+      "archive": "TL_5.물류로봇_2.물류로봇02_11.zip",
+      "members": 51014,
+      "json_members": 51014,
+      "non_json_members": 0,
+      "accepted_records": 51014,
+      "accepted_by_class": {
+       "정상": 47176,
+       "NOT_ASSIGNED": 1427,
+       "E-ENV-C": 589,
+       "E-RBT-E": 1167,
+       "E-ENV-O": 648,
+       "E-RBT-S": 2,
+       "E-RBT-N": 5
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1427
+     },
+     {
+      "archive": "TL_5.물류로봇_3.물류로봇03_11.zip",
+      "members": 41629,
+      "json_members": 41629,
+      "non_json_members": 0,
+      "accepted_records": 41629,
+      "accepted_by_class": {
+       "정상": 18509,
+       "E-ENV-C": 7544,
+       "E-ENV-O": 7654,
+       "NOT_ASSIGNED": 1745,
+       "E-RBT-E": 6171,
+       "E-RBT-N": 5,
+       "E-RBT-B": 1
+      },
+      "skipped_json": {
+       "invalid_utf8": 0,
+       "invalid_json": 0,
+       "record_parse_error": 0,
+       "missing_error_code": 0,
+       "not_assigned_error_code": 0
+      },
+      "history_only_records": 1745
+     }
+    ],
+    "malformed_record_policy": "reject",
+    "accepted_by_class": {
+     "정상": 755845,
+     "NOT_ASSIGNED": 28435,
+     "E-RBT-N": 98,
+     "E-ENV-O": 60894,
+     "E-ENV-C": 40898,
+     "E-RBT-E": 18543,
+     "E-RBT-S": 147,
+     "E-RBT-B": 14201,
+     "E-INF-E": 16935,
+     "E-INF-A": 3148
+    },
+    "skipped_json": {
+     "invalid_utf8": 0,
+     "invalid_json": 0,
+     "record_parse_error": 0,
+     "missing_error_code": 0,
+     "not_assigned_error_code": 0
+    },
+    "history_only_records": 28435,
+    "target_labeled_records": 910709
+   }
+  }
+ },
+ "sequence_audit": {
+  "max_gap_seconds": 60.0,
+  "timestamp_policy": "consistent_asset_clock; aware_times_normalized_to_utc",
+  "duplicate_policy": "reject",
+  "splits": {
+   "train": {
+    "records": 939144,
+    "input_assets": 23,
+    "gaps": 4404,
+    "candidate_windows": 938454,
+    "discarded_gap_windows": 102471,
+    "emitted_windows": 807665,
+    "timestamp_basis_assets": {
+     "utc": 23,
+     "naive_shared_clock": 0
+    },
+    "unassigned_target_windows": 28318,
+    "labeled_candidate_windows": 910136,
+    "emitted_windows_with_unassigned_history": 192892
+   }
+  }
+ },
+ "asset_audit": {
+  "train": [
+   "물류로봇01",
+   "물류로봇02",
+   "물류로봇03",
+   "배송로봇01",
+   "배송로봇02",
+   "배송로봇03",
+   "배송로봇04",
+   "서빙로봇01",
+   "서빙로봇02",
+   "서빙로봇03",
+   "안내로봇01",
+   "안내로봇02",
+   "안내로봇03",
+   "안내로봇04",
+   "안내로봇05",
+   "안내로봇06",
+   "안내로봇07",
+   "청소로봇03",
+   "청소로봇05",
+   "청소로봇06",
+   "청소로봇11",
+   "청소로봇12",
+   "청소로봇13"
+  ],
+  "validation": null,
+  "overlap": null
+ },
+ "build_scope": {
+  "mode": "training_only",
+  "purpose": "training_robot_holdout_selection_only",
+  "official_validation_read": false,
+  "official_asset_overlap_checked": false,
+  "official_validation_windows_created": false,
+  "model_performance_evaluated": false
+ },
+ "history_policy": {
+  "mode": "experimental_unassigned_dynamic_history_only",
+  "unassigned_targets_created": false,
+  "missing_label_history_included": false,
+  "dynamic_quality_policy": "require_present_finite_float32_raw_fields; no_defaults",
+  "target_context_policy": "require_present_finite_float32_and_frozen_categories; no_defaults",
+  "unassigned_context_used": false,
+  "policy_selected_as_optimal": false,
+  "training_archives": [
+   {
+    "archive": "TL_1.안내로봇_1.안내로봇01_08.zip",
+    "bytes": 425147,
+    "sha256": "fe612da952575ea4a3fb7f0eca4775fa75d226cd54f6aa2af738502a308a4ed4"
+   },
+   {
+    "archive": "TL_1.안내로봇_1.안내로봇01_09.zip",
+    "bytes": 811641,
+    "sha256": "5195b88f80ca8bdb0d5a3b7b9ed28b9cd850001d5b63ef051e9b9de102765ff3"
+   },
+   {
+    "archive": "TL_1.안내로봇_1.안내로봇01_10.zip",
+    "bytes": 16142038,
+    "sha256": "7f77849bed00ab6a3133d04c0ff80e751778d93b9ed435df4683280d0a07fa31"
+   },
+   {
+    "archive": "TL_1.안내로봇_1.안내로봇01_11.zip",
+    "bytes": 37766464,
+    "sha256": "923504be5a14818a30de768c45a37f8899524ac53ddefbd15ff2bc4b1bdfdc6f"
+   },
+   {
+    "archive": "TL_1.안내로봇_2.안내로봇02_08.zip",
+    "bytes": 590696,
+    "sha256": "9949b283e8e3062f2b2b08cf7fedfb619386915133c2f2b92fd2411a093a7c2f"
+   },
+   {
+    "archive": "TL_1.안내로봇_2.안내로봇02_09.zip",
+    "bytes": 2624499,
+    "sha256": "de6f3dd10eac9fe36b20b6428aaf5aead3c0e32c6fc15065487e0f83b6ba0867"
+   },
+   {
+    "archive": "TL_1.안내로봇_2.안내로봇02_10.zip",
+    "bytes": 21750700,
+    "sha256": "bea83c37ac93a6e4435ed14e92d855041b2c00727dd124b9a7f1d90286ac3a5e"
+   },
+   {
+    "archive": "TL_1.안내로봇_2.안내로봇02_11.zip",
+    "bytes": 3650802,
+    "sha256": "99372d53417c3f75988026f11db5fab6e20cfdf9a2c1d01e91edcfba673eff67"
+   },
+   {
+    "archive": "TL_1.안내로봇_3.안내로봇03_08.zip",
+    "bytes": 575158,
+    "sha256": "822000b30aca642bdd0298710d3e6a31315a9295fc7f29115ea2a592e1e9a607"
+   },
+   {
+    "archive": "TL_1.안내로봇_3.안내로봇03_09.zip",
+    "bytes": 2507137,
+    "sha256": "739aea46384dc4f1b8d2c63d1595161bfda9a0d7b8b6d778664757b418b95862"
+   },
+   {
+    "archive": "TL_1.안내로봇_3.안내로봇03_10.zip",
+    "bytes": 43872201,
+    "sha256": "6bf8f5c792f998aefa4ee487a529c14368b0bc3612a72a48abef9f4ad037d2a7"
+   },
+   {
+    "archive": "TL_1.안내로봇_3.안내로봇03_11.zip",
+    "bytes": 28800005,
+    "sha256": "246d349aa381017bad020e860418936c0b0ca4157883c8e04dc03f0d959234e4"
+   },
+   {
+    "archive": "TL_1.안내로봇_4.안내로봇04_08.zip",
+    "bytes": 589346,
+    "sha256": "47c4bb31b05d76608395304b04c770185036b1701790565445dcf6ad667f9180"
+   },
+   {
+    "archive": "TL_1.안내로봇_4.안내로봇04_09.zip",
+    "bytes": 2518663,
+    "sha256": "7a7d06788f2ee88dd581eeac059efc5acc50c414ab20228bbf37279d3580ebf6"
+   },
+   {
+    "archive": "TL_1.안내로봇_4.안내로봇04_10.zip",
+    "bytes": 24572271,
+    "sha256": "e722b98022fcda5a4acd8dd7d739d5c0b6756066c65ef009f86485c1f71345a5"
+   },
+   {
+    "archive": "TL_1.안내로봇_4.안내로봇04_11.zip",
+    "bytes": 5548046,
+    "sha256": "254114651ed89110ac18c8c11c3cc000144ccb1744e0485d7885e2770b0aea0d"
+   },
+   {
+    "archive": "TL_1.안내로봇_5.안내로봇05_11.zip",
+    "bytes": 20786772,
+    "sha256": "43f6c02d42166ecbdf59017b08e26c5d5e5e25fbb5877bed523f139847e1d5ea"
+   },
+   {
+    "archive": "TL_1.안내로봇_6.안내로봇06_11.zip",
+    "bytes": 54666735,
+    "sha256": "1f488ae53299a627b3cc302a2214388b6a7425898f431d866e1dd7e84e5648fd"
+   },
+   {
+    "archive": "TL_1.안내로봇_7.안내로봇07_11.zip",
+    "bytes": 32546195,
+    "sha256": "406105c73abeb4d65e873e50e641423653dde3b18136b125e22431e150a0462b"
+   },
+   {
+    "archive": "TL_2.배송로봇_1.배송로봇01_09.zip",
+    "bytes": 1583857,
+    "sha256": "a73fd47d4a505b9f4f3cdcab0af524887d95f64f876aa3f3dd24231e532a6669"
+   },
+   {
+    "archive": "TL_2.배송로봇_1.배송로봇01_10.zip",
+    "bytes": 894153,
+    "sha256": "ffca00fe27d32d0bacb566e949c108780d2a4250ef8a192ea02cefc0f05bb6b9"
+   },
+   {
+    "archive": "TL_2.배송로봇_1.배송로봇01_11.zip",
+    "bytes": 49489824,
+    "sha256": "aca326c109dede3c74a3d01d17a38cc37181e315419ce5625740ede97be42805"
+   },
+   {
+    "archive": "TL_2.배송로봇_2.배송로봇02_09.zip",
+    "bytes": 1525356,
+    "sha256": "fa22e967826dbe760e6bd255af54b418f0a57094dc527586fc6e9a2d0da02738"
+   },
+   {
+    "archive": "TL_2.배송로봇_2.배송로봇02_10.zip",
+    "bytes": 10439304,
+    "sha256": "e4981508f1abee7c3c02e8eeb6aa907be810602c710b57f9334ddbdfa5f06d71"
+   },
+   {
+    "archive": "TL_2.배송로봇_2.배송로봇02_11.zip",
+    "bytes": 53853701,
+    "sha256": "96ad21131518b3a21d1544cea102c95e6f5102b7d31d025dd5cf8e736af490ce"
+   },
+   {
+    "archive": "TL_2.배송로봇_3.배송로봇03_09.zip",
+    "bytes": 2186197,
+    "sha256": "cfbd42927c40d67332addff1762e1b8958e9e5294a2c4c2f602572c424dbac20"
+   },
+   {
+    "archive": "TL_2.배송로봇_3.배송로봇03_10.zip",
+    "bytes": 14154926,
+    "sha256": "20750382b7d9c316b2b54c65d2270e5b8eea95674d9f45a6013493c75ad4266b"
+   },
+   {
+    "archive": "TL_2.배송로봇_3.배송로봇03_11.zip",
+    "bytes": 35430175,
+    "sha256": "5efc78bd21d5775e0a16e72c1ab87ae45b54d9c82f4a231d0217e0e026a14ccc"
+   },
+   {
+    "archive": "TL_2.배송로봇_4.배송로봇04_11.zip",
+    "bytes": 61402792,
+    "sha256": "ed953a42d621eab6240d7c549bc25ec1b0a0b5d33246c2fffd690eb834e61564"
+   },
+   {
+    "archive": "TL_3.청소로봇_1.청소로봇03_09.zip",
+    "bytes": 251067,
+    "sha256": "8f8bb122cbc370bee4f9b95c106bfc2335448249211f69340ff283292e2549bf"
+   },
+   {
+    "archive": "TL_3.청소로봇_1.청소로봇03_11.zip",
+    "bytes": 28868597,
+    "sha256": "eac1910e1211073621a0520925ef9b9c3d3036a7c7e100688dede85b956e08d1"
+   },
+   {
+    "archive": "TL_3.청소로봇_2.청소로봇05_09.zip",
+    "bytes": 212751,
+    "sha256": "f043210defa5a71cdfeb492d84d7241ba357110b1f41fc5c8382ccce8f8fa664"
+   },
+   {
+    "archive": "TL_3.청소로봇_2.청소로봇05_11.zip",
+    "bytes": 26977063,
+    "sha256": "8059d21a71e78836639e7d6f55bec8b1b1bfed16a08ee55c828869a3385ce5c9"
+   },
+   {
+    "archive": "TL_3.청소로봇_3.청소로봇06_09.zip",
+    "bytes": 222275,
+    "sha256": "fb71d26f78d9e11fff322fc89ce7b6431d7afa859cd132e6a87b7eca2fddd5b1"
+   },
+   {
+    "archive": "TL_3.청소로봇_3.청소로봇06_11.zip",
+    "bytes": 14558595,
+    "sha256": "4c4622510de175297757a7a5457a350810990b4ac5ef9cebcbea75737796f4cc"
+   },
+   {
+    "archive": "TL_3.청소로봇_4.청소로봇11_10.zip",
+    "bytes": 1881888,
+    "sha256": "08750d6b748516ba1c5e9617755bdc46fe8a3f92c5bd7f09d1aead116a8c6326"
+   },
+   {
+    "archive": "TL_3.청소로봇_4.청소로봇11_11.zip",
+    "bytes": 49092728,
+    "sha256": "0fe8a76d52968ad89b57efe12bf1b85d753b3d226f7a0f91222c197638d1ecb0"
+   },
+   {
+    "archive": "TL_3.청소로봇_5.청소로봇12_11.zip",
+    "bytes": 60937420,
+    "sha256": "39fae60b930695d26709e32db86c690a74e0ddca0d80ca4c26fc551e55cc08ac"
+   },
+   {
+    "archive": "TL_3.청소로봇_6.청소로봇13_11.zip",
+    "bytes": 48604136,
+    "sha256": "7fb62b68c6a930fb7c4c08a561f88bf94fdf84fb272095b1743af5f580755def"
+   },
+   {
+    "archive": "TL_4.서빙로봇_1.서빙로봇01_09.zip",
+    "bytes": 2347571,
+    "sha256": "58e38113b939d62606022a0eeb8af917bacf2d1d54be02aaefeeff83818a2067"
+   },
+   {
+    "archive": "TL_4.서빙로봇_1.서빙로봇01_10.zip",
+    "bytes": 3880237,
+    "sha256": "bcde7794713788b515db3568167e887a12b7127071a60d13fb2c78436ea6e3e2"
+   },
+   {
+    "archive": "TL_4.서빙로봇_1.서빙로봇01_11.zip",
+    "bytes": 43981503,
+    "sha256": "b37ce55e523bdf18b77a097253c26916b8e4dd2688f4c07554feee402fa95d49"
+   },
+   {
+    "archive": "TL_4.서빙로봇_2.서빙로봇02_10.zip",
+    "bytes": 17687382,
+    "sha256": "f52658c81819feb7735be966e16c89f39c31bdf54c509a720c35d3c9443c685d"
+   },
+   {
+    "archive": "TL_4.서빙로봇_2.서빙로봇02_11.zip",
+    "bytes": 88677677,
+    "sha256": "bf893e2a719e4f11a828c32949d82bcf51d9b352d81bbc4517e5190ec004fae2"
+   },
+   {
+    "archive": "TL_4.서빙로봇_3.서빙로봇03_10.zip",
+    "bytes": 22793766,
+    "sha256": "690a9233dc3197a4467ff1d2f9bb1c25913b06e2cbfa465e1b56b1b019d514ea"
+   },
+   {
+    "archive": "TL_4.서빙로봇_3.서빙로봇03_11.zip",
+    "bytes": 36772794,
+    "sha256": "3dce644ba85840974ec4145ae144b574266781ebfdfba85c040ef0367c5a9493"
+   },
+   {
+    "archive": "TL_5.물류로봇_1.물류로봇01_10.zip",
+    "bytes": 22152087,
+    "sha256": "ab0d08ad62b08702a79eda4c62d604d35b9ccf58b56fc75ac8628481afe4c92c"
+   },
+   {
+    "archive": "TL_5.물류로봇_1.물류로봇01_11.zip",
+    "bytes": 36843045,
+    "sha256": "26aad406f27eb2998c5aa343ab6d5ba6094cf776a9d188da706650737a8507e1"
+   },
+   {
+    "archive": "TL_5.물류로봇_2.물류로봇02_11.zip",
+    "bytes": 62394611,
+    "sha256": "39f3de421b47d2a73f2dbe2d7fc9cc0c5c24217d64912f50ec5580cf901e071e"
+   },
+   {
+    "archive": "TL_5.물류로봇_3.물류로봇03_11.zip",
+    "bytes": 52932623,
+    "sha256": "a2982b8602395f112e65ceed836dfa8e5d1f27184b8b34bb4291e8bb4d1430ae"
+   }
+  ],
+  "code_sha256": {
+   "build_enhanced_dataset.py": "e7d7972dbf0daf2fe53a7bdc8b946a102da0cefc808e0ad5d1fd30431173dd85",
+   "diagnosis_record_quality.py": "c308126a852bd2762ffacd836d39ac5a9e72214aa2ab350a9d87d53e24bec873",
+   "audit_diagnosis_source.py": "3d608d13c1c261c7c2a435933408a377c243dcfe05816c9ff9d69bc3963e1772",
+   "audit_diagnosis_continuity.py": "5e1793aba15123fe83c69234ec23033434726415f9ed285432e56ca134fafaf7"
+  }
+ }
+}

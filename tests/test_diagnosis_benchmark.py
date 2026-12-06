@@ -65,6 +65,9 @@ def test_real_fixed_budget_fits_preserve_support_limits_and_shared_split(inputs,
     assert report["split"]["holdout_support"]["policy"]["min_rows_per_class"] == 20
     assert not report["promotion"]["eligible"] and "selected_candidate" not in report
     assert not set(report["split"]["fit_assets"]) & set(report["split"]["holdout_assets"])
+    assert report["split"]["class_coverage_search"] == {
+        "start_seed": 42, "max_attempts": 64,
+        "criterion": "first_split_with_all_classes_on_both_sides", "model_scores_used": False}
     with np.load(inputs / "enhanced_train.npz") as raw:
         fit, holdout = asset_holdout(raw["y"], raw["groups"], 42, require_all_classes=True)
         for n, row in enumerate(report["experiments"]):
