@@ -1,0 +1,995 @@
+{
+  "schema": "servicerobot.diagnosis.stress_report.v1",
+  "plan": {
+    "schema": "servicerobot.diagnosis.stress_plan.v1",
+    "created_at_utc": "2026-12-07T07:07:57.835589+00:00",
+    "training_seed": 42,
+    "rounds": 80,
+    "lineage_sha256": {
+      "training_windows": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+      "dataset_metadata": "b0909566a59194c65a8126274fbecf253dbeeb6523a1f7e68fcdac967f169824",
+      "reference_report": "5e5feadabd54adc59aa742e41d02af833bb9254112268cb19e73f7ba6135ecca",
+      "serving_dataset_metadata": "8bb5a6e3b228cdb0ab63745903d9bd38b145546d1808beab6287b0fb9dda4ec0",
+      "serving_model_metadata": "2f6419dd86c915cda5fbb664d9fd8230dbfc57da9e75dd176d4014281c7ebd09",
+      "stress_diagnosis.py": "a7e1a3c06b3cce61675457e5fa336bc5b35f3e28fb5b883f066161ff54ad047d",
+      "benchmark_diagnosis.py": "5f7fcb42a378f643207ea0acdc7f4d0a256940252ad44ae8c5b2da595ea32c87",
+      "train_diagnosis.py": "820074345227ee7b78d866d83339ff326a956ba6af6c8ce189cf9e5838f17494",
+      "diagnosis_evaluation.py": "70960d8b9e9e56e49cd63da016aa3e397726508fcb16245352f86889a07d6b6f",
+      "pdm_runtime.py": "82cfe7bb8ec657c38e10711a9243fe2b39036b14ac769d88eae57169bd966f36"
+    },
+    "normal_ratios": [
+      null,
+      3
+    ],
+    "weight_modes": [
+      "unweighted",
+      "sqrt_balanced"
+    ],
+    "data_kind": "aihub_recorded",
+    "partitions": [
+      {
+        "split_seed": 100,
+        "fit_assets": [
+          "물류로봇01",
+          "물류로봇03",
+          "배송로봇02",
+          "배송로봇04",
+          "서빙로봇01",
+          "서빙로봇02",
+          "서빙로봇03",
+          "안내로봇01",
+          "안내로봇02",
+          "안내로봇04",
+          "안내로봇05",
+          "안내로봇06",
+          "안내로봇07",
+          "청소로봇05",
+          "청소로봇06",
+          "청소로봇11",
+          "청소로봇12",
+          "청소로봇13"
+        ],
+        "holdout_assets": [
+          "물류로봇02",
+          "배송로봇01",
+          "배송로봇03",
+          "안내로봇03",
+          "청소로봇03"
+        ],
+        "fit_rows": 618646,
+        "holdout_rows": 189019,
+        "holdout_support": {
+          "schema": "servicerobot.diagnosis.class_support.v1",
+          "class_order": [
+            "E-ENV-C",
+            "E-ENV-O",
+            "E-INF-A",
+            "E-INF-E",
+            "E-RBT-B",
+            "E-RBT-E",
+            "E-RBT-N",
+            "E-RBT-S",
+            "정상"
+          ],
+          "unit": "sensor_windows",
+          "policy": {
+            "min_rows_per_class": 20,
+            "min_assets_per_class": 2
+          },
+          "rows": 189019,
+          "assets": 5,
+          "per_class": {
+            "E-ENV-C": {
+              "rows": 1324,
+              "assets": 2
+            },
+            "E-ENV-O": {
+              "rows": 6671,
+              "assets": 2
+            },
+            "E-INF-A": {
+              "rows": 1,
+              "assets": 1
+            },
+            "E-INF-E": {
+              "rows": 13943,
+              "assets": 2
+            },
+            "E-RBT-B": {
+              "rows": 1922,
+              "assets": 2
+            },
+            "E-RBT-E": {
+              "rows": 1169,
+              "assets": 3
+            },
+            "E-RBT-N": {
+              "rows": 5,
+              "assets": 3
+            },
+            "E-RBT-S": {
+              "rows": 4,
+              "assets": 2
+            },
+            "정상": {
+              "rows": 163980,
+              "assets": 5
+            }
+          },
+          "sufficient_support": false,
+          "issues": [
+            {
+              "code": "insufficient_class_rows",
+              "class_name": "E-INF-A",
+              "actual": 1,
+              "minimum": 20
+            },
+            {
+              "code": "insufficient_class_assets",
+              "class_name": "E-INF-A",
+              "actual": 1,
+              "minimum": 2
+            },
+            {
+              "code": "insufficient_class_rows",
+              "class_name": "E-RBT-N",
+              "actual": 5,
+              "minimum": 20
+            },
+            {
+              "code": "insufficient_class_rows",
+              "class_name": "E-RBT-S",
+              "actual": 4,
+              "minimum": 20
+            }
+          ],
+          "policy_basis": "declared_engineering_minima_not_statistical_power",
+          "limitations": [
+            "overlapping_windows_not_independent_failure_episodes",
+            "robot_identity_not_independently_verified",
+            "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+          ]
+        },
+        "reference_overlap_assets": [
+          "배송로봇03"
+        ],
+        "status": "planned"
+      },
+      {
+        "split_seed": 2026,
+        "fit_assets": [
+          "물류로봇01",
+          "물류로봇02",
+          "물류로봇03",
+          "배송로봇01",
+          "배송로봇03",
+          "서빙로봇01",
+          "서빙로봇02",
+          "서빙로봇03",
+          "안내로봇01",
+          "안내로봇02",
+          "안내로봇03",
+          "안내로봇05",
+          "안내로봇07",
+          "청소로봇05",
+          "청소로봇06",
+          "청소로봇11",
+          "청소로봇12",
+          "청소로봇13"
+        ],
+        "holdout_assets": [
+          "배송로봇02",
+          "배송로봇04",
+          "안내로봇04",
+          "안내로봇06",
+          "청소로봇03"
+        ],
+        "fit_rows": 628843,
+        "holdout_rows": 178822,
+        "holdout_support": {
+          "schema": "servicerobot.diagnosis.class_support.v1",
+          "class_order": [
+            "E-ENV-C",
+            "E-ENV-O",
+            "E-INF-A",
+            "E-INF-E",
+            "E-RBT-B",
+            "E-RBT-E",
+            "E-RBT-N",
+            "E-RBT-S",
+            "정상"
+          ],
+          "unit": "sensor_windows",
+          "policy": {
+            "min_rows_per_class": 20,
+            "min_assets_per_class": 2
+          },
+          "rows": 178822,
+          "assets": 5,
+          "per_class": {
+            "E-ENV-C": {
+              "rows": 3533,
+              "assets": 3
+            },
+            "E-ENV-O": {
+              "rows": 7307,
+              "assets": 4
+            },
+            "E-INF-A": {
+              "rows": 3147,
+              "assets": 1
+            },
+            "E-INF-E": {
+              "rows": 330,
+              "assets": 2
+            },
+            "E-RBT-B": {
+              "rows": 2629,
+              "assets": 3
+            },
+            "E-RBT-E": {
+              "rows": 3384,
+              "assets": 1
+            },
+            "E-RBT-N": {
+              "rows": 4,
+              "assets": 3
+            },
+            "E-RBT-S": {
+              "rows": 18,
+              "assets": 3
+            },
+            "정상": {
+              "rows": 158470,
+              "assets": 5
+            }
+          },
+          "sufficient_support": false,
+          "issues": [
+            {
+              "code": "insufficient_class_assets",
+              "class_name": "E-INF-A",
+              "actual": 1,
+              "minimum": 2
+            },
+            {
+              "code": "insufficient_class_assets",
+              "class_name": "E-RBT-E",
+              "actual": 1,
+              "minimum": 2
+            },
+            {
+              "code": "insufficient_class_rows",
+              "class_name": "E-RBT-N",
+              "actual": 4,
+              "minimum": 20
+            },
+            {
+              "code": "insufficient_class_rows",
+              "class_name": "E-RBT-S",
+              "actual": 18,
+              "minimum": 20
+            }
+          ],
+          "policy_basis": "declared_engineering_minima_not_statistical_power",
+          "limitations": [
+            "overlapping_windows_not_independent_failure_episodes",
+            "robot_identity_not_independently_verified",
+            "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+          ]
+        },
+        "reference_overlap_assets": [
+          "배송로봇04",
+          "안내로봇04"
+        ],
+        "status": "planned"
+      }
+    ],
+    "pairwise_overlap": [
+      {
+        "left_seed": 100,
+        "right_seed": 2026,
+        "shared_holdout_assets": [
+          "청소로봇03"
+        ]
+      }
+    ],
+    "unique_new_partitions": 2,
+    "requested_partitions": 2,
+    "replacement_seed_search": false,
+    "partition_scores_used": false,
+    "planned_fits": 8
+  },
+  "completed_at_utc": "2026-12-07T07:20:06.574643+00:00",
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "holdout_assets": [
+        "물류로봇02",
+        "배송로봇01",
+        "배송로봇03",
+        "안내로봇03",
+        "청소로봇03"
+      ],
+      "holdout_support": {
+        "schema": "servicerobot.diagnosis.class_support.v1",
+        "class_order": [
+          "E-ENV-C",
+          "E-ENV-O",
+          "E-INF-A",
+          "E-INF-E",
+          "E-RBT-B",
+          "E-RBT-E",
+          "E-RBT-N",
+          "E-RBT-S",
+          "정상"
+        ],
+        "unit": "sensor_windows",
+        "policy": {
+          "min_rows_per_class": 20,
+          "min_assets_per_class": 2
+        },
+        "rows": 189019,
+        "assets": 5,
+        "per_class": {
+          "E-ENV-C": {
+            "rows": 1324,
+            "assets": 2
+          },
+          "E-ENV-O": {
+            "rows": 6671,
+            "assets": 2
+          },
+          "E-INF-A": {
+            "rows": 1,
+            "assets": 1
+          },
+          "E-INF-E": {
+            "rows": 13943,
+            "assets": 2
+          },
+          "E-RBT-B": {
+            "rows": 1922,
+            "assets": 2
+          },
+          "E-RBT-E": {
+            "rows": 1169,
+            "assets": 3
+          },
+          "E-RBT-N": {
+            "rows": 5,
+            "assets": 3
+          },
+          "E-RBT-S": {
+            "rows": 4,
+            "assets": 2
+          },
+          "정상": {
+            "rows": 163980,
+            "assets": 5
+          }
+        },
+        "sufficient_support": false,
+        "issues": [
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-N",
+            "actual": 5,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-S",
+            "actual": 4,
+            "minimum": 20
+          }
+        ],
+        "policy_basis": "declared_engineering_minima_not_statistical_power",
+        "limitations": [
+          "overlapping_windows_not_independent_failure_episodes",
+          "robot_identity_not_independently_verified",
+          "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+        ]
+      },
+      "experiments": [
+        {
+          "candidate_id": "normal_all__unweighted",
+          "holdout_metrics": {
+            "accuracy": 0.914728,
+            "macro_f1": 0.521604,
+            "normal_false_alarm_rate": 0.008373,
+            "fault_miss_rate": 0.574703
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 13943,
+            "missed_as_normal_rows": 13645,
+            "per_asset": [
+              {
+                "asset": "배송로봇03",
+                "actual_rows": 9380,
+                "missed_as_normal_rows": 9135,
+                "correct_class_rows": 6,
+                "miss_rate": 0.9738805970149254,
+                "share_of_class_misses": 0.6694759985342617
+              },
+              {
+                "asset": "배송로봇01",
+                "actual_rows": 4563,
+                "missed_as_normal_rows": 4510,
+                "correct_class_rows": 0,
+                "miss_rate": 0.9883848345386806,
+                "share_of_class_misses": 0.33052400146573835
+              },
+              {
+                "asset": "물류로봇02",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        },
+        {
+          "candidate_id": "normal_all__sqrt_balanced",
+          "holdout_metrics": {
+            "accuracy": 0.909094,
+            "macro_f1": 0.639874,
+            "normal_false_alarm_rate": 0.017685,
+            "fault_miss_rate": 0.450457
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 13943,
+            "missed_as_normal_rows": 10540,
+            "per_asset": [
+              {
+                "asset": "배송로봇03",
+                "actual_rows": 9380,
+                "missed_as_normal_rows": 6001,
+                "correct_class_rows": 462,
+                "miss_rate": 0.6397654584221748,
+                "share_of_class_misses": 0.5693548387096774
+              },
+              {
+                "asset": "배송로봇01",
+                "actual_rows": 4563,
+                "missed_as_normal_rows": 4539,
+                "correct_class_rows": 0,
+                "miss_rate": 0.9947403024326101,
+                "share_of_class_misses": 0.4306451612903226
+              },
+              {
+                "asset": "물류로봇02",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        },
+        {
+          "candidate_id": "normal_3x__unweighted",
+          "holdout_metrics": {
+            "accuracy": 0.915495,
+            "macro_f1": 0.522675,
+            "normal_false_alarm_rate": 0.007885,
+            "fault_miss_rate": 0.578697
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 13943,
+            "missed_as_normal_rows": 13745,
+            "per_asset": [
+              {
+                "asset": "배송로봇03",
+                "actual_rows": 9380,
+                "missed_as_normal_rows": 9207,
+                "correct_class_rows": 70,
+                "miss_rate": 0.9815565031982942,
+                "share_of_class_misses": 0.6698435794834485
+              },
+              {
+                "asset": "배송로봇01",
+                "actual_rows": 4563,
+                "missed_as_normal_rows": 4538,
+                "correct_class_rows": 0,
+                "miss_rate": 0.9945211483673022,
+                "share_of_class_misses": 0.3301564205165515
+              },
+              {
+                "asset": "물류로봇02",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        },
+        {
+          "candidate_id": "normal_3x__sqrt_balanced",
+          "holdout_metrics": {
+            "accuracy": 0.906803,
+            "macro_f1": 0.635019,
+            "normal_false_alarm_rate": 0.018655,
+            "fault_miss_rate": 0.449059
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 13943,
+            "missed_as_normal_rows": 10512,
+            "per_asset": [
+              {
+                "asset": "배송로봇03",
+                "actual_rows": 9380,
+                "missed_as_normal_rows": 6002,
+                "correct_class_rows": 160,
+                "miss_rate": 0.6398720682302772,
+                "share_of_class_misses": 0.5709665144596652
+              },
+              {
+                "asset": "배송로봇01",
+                "actual_rows": 4563,
+                "missed_as_normal_rows": 4510,
+                "correct_class_rows": 21,
+                "miss_rate": 0.9883848345386806,
+                "share_of_class_misses": 0.4290334855403349
+              },
+              {
+                "asset": "물류로봇02",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        }
+      ],
+      "report_file": "split-100/diagnostic_report.json",
+      "report_sha256": "a3380e1de1a8aff974e3f6c9491566da805a91fb429c1b4766976896044115e7"
+    },
+    {
+      "split_seed": 2026,
+      "holdout_assets": [
+        "배송로봇02",
+        "배송로봇04",
+        "안내로봇04",
+        "안내로봇06",
+        "청소로봇03"
+      ],
+      "holdout_support": {
+        "schema": "servicerobot.diagnosis.class_support.v1",
+        "class_order": [
+          "E-ENV-C",
+          "E-ENV-O",
+          "E-INF-A",
+          "E-INF-E",
+          "E-RBT-B",
+          "E-RBT-E",
+          "E-RBT-N",
+          "E-RBT-S",
+          "정상"
+        ],
+        "unit": "sensor_windows",
+        "policy": {
+          "min_rows_per_class": 20,
+          "min_assets_per_class": 2
+        },
+        "rows": 178822,
+        "assets": 5,
+        "per_class": {
+          "E-ENV-C": {
+            "rows": 3533,
+            "assets": 3
+          },
+          "E-ENV-O": {
+            "rows": 7307,
+            "assets": 4
+          },
+          "E-INF-A": {
+            "rows": 3147,
+            "assets": 1
+          },
+          "E-INF-E": {
+            "rows": 330,
+            "assets": 2
+          },
+          "E-RBT-B": {
+            "rows": 2629,
+            "assets": 3
+          },
+          "E-RBT-E": {
+            "rows": 3384,
+            "assets": 1
+          },
+          "E-RBT-N": {
+            "rows": 4,
+            "assets": 3
+          },
+          "E-RBT-S": {
+            "rows": 18,
+            "assets": 3
+          },
+          "정상": {
+            "rows": 158470,
+            "assets": 5
+          }
+        },
+        "sufficient_support": false,
+        "issues": [
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-RBT-E",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-N",
+            "actual": 4,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-S",
+            "actual": 18,
+            "minimum": 20
+          }
+        ],
+        "policy_basis": "declared_engineering_minima_not_statistical_power",
+        "limitations": [
+          "overlapping_windows_not_independent_failure_episodes",
+          "robot_identity_not_independently_verified",
+          "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+        ]
+      },
+      "experiments": [
+        {
+          "candidate_id": "normal_all__unweighted",
+          "holdout_metrics": {
+            "accuracy": 0.973012,
+            "macro_f1": 0.560998,
+            "normal_false_alarm_rate": 0.003509,
+            "fault_miss_rate": 0.198064
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 330,
+            "missed_as_normal_rows": 258,
+            "per_asset": [
+              {
+                "asset": "배송로봇04",
+                "actual_rows": 134,
+                "missed_as_normal_rows": 130,
+                "correct_class_rows": 0,
+                "miss_rate": 0.9701492537313433,
+                "share_of_class_misses": 0.5038759689922481
+              },
+              {
+                "asset": "배송로봇02",
+                "actual_rows": 196,
+                "missed_as_normal_rows": 128,
+                "correct_class_rows": 68,
+                "miss_rate": 0.6530612244897959,
+                "share_of_class_misses": 0.49612403100775193
+              },
+              {
+                "asset": "안내로봇04",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇06",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        },
+        {
+          "candidate_id": "normal_all__sqrt_balanced",
+          "holdout_metrics": {
+            "accuracy": 0.965329,
+            "macro_f1": 0.661094,
+            "normal_false_alarm_rate": 0.012791,
+            "fault_miss_rate": 0.173251
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 330,
+            "missed_as_normal_rows": 182,
+            "per_asset": [
+              {
+                "asset": "배송로봇04",
+                "actual_rows": 134,
+                "missed_as_normal_rows": 129,
+                "correct_class_rows": 0,
+                "miss_rate": 0.9626865671641791,
+                "share_of_class_misses": 0.7087912087912088
+              },
+              {
+                "asset": "배송로봇02",
+                "actual_rows": 196,
+                "missed_as_normal_rows": 53,
+                "correct_class_rows": 143,
+                "miss_rate": 0.27040816326530615,
+                "share_of_class_misses": 0.29120879120879123
+              },
+              {
+                "asset": "안내로봇04",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇06",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        },
+        {
+          "candidate_id": "normal_3x__unweighted",
+          "holdout_metrics": {
+            "accuracy": 0.971732,
+            "macro_f1": 0.556133,
+            "normal_false_alarm_rate": 0.005168,
+            "fault_miss_rate": 0.192266
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 330,
+            "missed_as_normal_rows": 242,
+            "per_asset": [
+              {
+                "asset": "배송로봇04",
+                "actual_rows": 134,
+                "missed_as_normal_rows": 129,
+                "correct_class_rows": 0,
+                "miss_rate": 0.9626865671641791,
+                "share_of_class_misses": 0.5330578512396694
+              },
+              {
+                "asset": "배송로봇02",
+                "actual_rows": 196,
+                "missed_as_normal_rows": 113,
+                "correct_class_rows": 83,
+                "miss_rate": 0.576530612244898,
+                "share_of_class_misses": 0.4669421487603306
+              },
+              {
+                "asset": "안내로봇04",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇06",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        },
+        {
+          "candidate_id": "normal_3x__sqrt_balanced",
+          "holdout_metrics": {
+            "accuracy": 0.964859,
+            "macro_f1": 0.660154,
+            "normal_false_alarm_rate": 0.013403,
+            "fault_miss_rate": 0.171629
+          },
+          "focus_errors": {
+            "class_name": "E-INF-E",
+            "actual_rows": 330,
+            "missed_as_normal_rows": 184,
+            "per_asset": [
+              {
+                "asset": "배송로봇04",
+                "actual_rows": 134,
+                "missed_as_normal_rows": 129,
+                "correct_class_rows": 0,
+                "miss_rate": 0.9626865671641791,
+                "share_of_class_misses": 0.7010869565217391
+              },
+              {
+                "asset": "배송로봇02",
+                "actual_rows": 196,
+                "missed_as_normal_rows": 55,
+                "correct_class_rows": 141,
+                "miss_rate": 0.28061224489795916,
+                "share_of_class_misses": 0.29891304347826086
+              },
+              {
+                "asset": "안내로봇04",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "안내로봇06",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              },
+              {
+                "asset": "청소로봇03",
+                "actual_rows": 0,
+                "missed_as_normal_rows": 0,
+                "correct_class_rows": 0,
+                "miss_rate": null,
+                "share_of_class_misses": 0.0
+              }
+            ],
+            "unit": "overlapping_sensor_windows_not_failure_episodes",
+            "causal_claim": false
+          }
+        }
+      ],
+      "report_file": "split-2026/diagnostic_report.json",
+      "report_sha256": "19f6bcdebab0c1b885f30ec064f031bbe17b0b794ef609d767976b73cdf7b597"
+    }
+  ],
+  "completed_fits": 8,
+  "input_hashes_unchanged": true,
+  "diagnostic_only": true,
+  "automatic_selection": false,
+  "official_validation_evaluated": false,
+  "automatic_promotion": false,
+  "limitations": [
+    "training_reused_after_exploratory_configuration_design_not_new_final_test",
+    "holdouts_may_overlap_not_disjoint_cross_validation_folds",
+    "no_pooled_independent_score_or_significance_claim",
+    "engineering_support_failures_retained_not_release_gate_waiver",
+    "legacy_frozen_encoding_may_include_historical_validation_vocabulary"
+  ]
+}

@@ -1,0 +1,17 @@
+Predeclared 2 new partitions; 8 fits
+Fitting normal_all__unweighted: 618646 rows, 80 rounds
+Completed normal_all__unweighted: accuracy=0.914728, macro_f1=0.521604
+Fitting normal_all__sqrt_balanced: 618646 rows, 80 rounds
+Completed normal_all__sqrt_balanced: accuracy=0.909094, macro_f1=0.639874
+Fitting normal_3x__unweighted: 427504 rows, 80 rounds
+Completed normal_3x__unweighted: accuracy=0.915495, macro_f1=0.522675
+Fitting normal_3x__sqrt_balanced: 427504 rows, 80 rounds
+Completed normal_3x__sqrt_balanced: accuracy=0.906803, macro_f1=0.635019
+Fitting normal_all__unweighted: 628843 rows, 80 rounds
+Completed normal_all__unweighted: accuracy=0.973012, macro_f1=0.560998
+Fitting normal_all__sqrt_balanced: 628843 rows, 80 rounds
+Completed normal_all__sqrt_balanced: accuracy=0.965329, macro_f1=0.661094
+Fitting normal_3x__unweighted: 446252 rows, 80 rounds
+Completed normal_3x__unweighted: accuracy=0.971732, macro_f1=0.556133
+Fitting normal_3x__sqrt_balanced: 446252 rows, 80 rounds
+Completed normal_3x__sqrt_balanced: accuracy=0.964859, macro_f1=0.660154
