@@ -42,7 +42,7 @@ def write_json(path: Path, value: dict) -> None:
 
 
 def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 80,
-              seed: int = 42, data_kind: str = "unspecified",
+              seed: int = 42, split_seed: int | None = None, data_kind: str = "unspecified",
               normal_ratios: tuple[int | None, ...] = NORMAL_RATIOS,
               weight_modes: tuple[str, ...] = WEIGHT_MODES) -> dict:
     """Compare predeclared configurations even when diagnostic support is insufficient.
@@ -54,6 +54,11 @@ def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 
         if isinstance(value, bool) or not isinstance(value, Integral) or value < minimum:
             raise ValueError(f"{name} must be an integer >= {minimum}")
     rounds, seed = int(rounds), int(seed)
+    split_seed = seed if split_seed is None else split_seed
+    if (isinstance(split_seed, bool) or not isinstance(split_seed, Integral)
+            or not 0 <= split_seed <= 2**32 - 64):
+        raise ValueError("split_seed must allow 64 valid uint32 random states")
+    split_seed = int(split_seed)
     if data_kind not in DATA_KINDS:
         raise ValueError("unknown data kind")
     if (not normal_ratios or any(r is not None and
@@ -78,11 +83,12 @@ def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 
     names = validate_metadata_contract(metadata, serving_dataset, serving_model)
     train = load_dataset(inputs["training_windows"], with_features=False)
     validate_label_coverage(train["y"], names, "training")
-    fit, holdout = asset_holdout(train["y"], train["groups"], seed, require_all_classes=True)
+    fit, holdout = asset_holdout(train["y"], train["groups"], split_seed, require_all_classes=True)
     support = class_support_audit(train["y"][holdout], train["groups"][holdout], names,
                                   min_rows_per_class=20, min_assets_per_class=2)
-    split = {"protocol": "training_robot_group_holdout", "seed": seed,
-             "class_coverage_search": {"start_seed": seed, "max_attempts": 64,
+    split = {"protocol": "training_robot_group_holdout", "seed": split_seed,
+             "training_seed": seed,
+             "class_coverage_search": {"start_seed": split_seed, "max_attempts": 64,
                                        "criterion": "first_split_with_all_classes_on_both_sides",
                                        "model_scores_used": False},
              "fit_assets": sorted(set(train["groups"][fit])),
@@ -180,10 +186,11 @@ def main() -> None:
     parser.add_argument("--serving-dir", type=Path, default=ROOT / "data/processed")
     parser.add_argument("--rounds", type=int, default=80)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--split-seed", type=int, help="holdout search start; defaults to --seed")
     parser.add_argument("--data-kind", choices=DATA_KINDS, default="unspecified")
     args = parser.parse_args()
     benchmark(args.data_dir, args.output, args.serving_dir, rounds=args.rounds,
-              seed=args.seed, data_kind=args.data_kind)
+              seed=args.seed, split_seed=args.split_seed, data_kind=args.data_kind)
 
 
 if __name__ == "__main__":

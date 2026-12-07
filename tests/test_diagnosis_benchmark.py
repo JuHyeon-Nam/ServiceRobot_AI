@@ -95,6 +95,7 @@ def test_real_fixed_budget_fits_preserve_support_limits_and_shared_split(inputs,
     {"normal_ratios": (None, 0)}, {"normal_ratios": (None, True)}, {"normal_ratios": (None, None)},
     {"normal_ratios": (2,)}, {"weight_modes": ("balanced",)},
     {"weight_modes": ("unweighted", "bad")}, {"data_kind": "fake"},
+    {"split_seed": True}, {"split_seed": -1}, {"split_seed": 1.5}, {"split_seed": 2**32 - 63},
 ])
 def test_invalid_configuration_stops_before_io(tmp_path, monkeypatch, kwargs):
     monkeypatch.setattr(diagnostic, "file_sha256", lambda *a: pytest.fail("unexpected input read"))
@@ -149,3 +150,19 @@ def test_input_change_is_logged_and_never_publishes_complete_report(inputs, tmp_
     events = [json.loads(line) for line in (output / "training_events.jsonl").read_text().splitlines()]
     assert events[-1]["event"] == "diagnostic_run_failed"
     assert (output / "normal_all__unweighted.json").exists()
+
+
+def test_split_seed_is_separate_from_training_randomness(inputs, tmp_path, monkeypatch):
+    calls = []
+    original = diagnostic.asset_holdout
+
+    def track(labels, groups, seed, **kwargs):
+        calls.append(seed)
+        return original(labels, groups, seed, **kwargs)
+
+    monkeypatch.setattr(diagnostic, "asset_holdout", track)
+    report = diagnostic.benchmark(inputs, tmp_path / "split-seed", SERVING, rounds=1,
+                                   seed=42, split_seed=100, normal_ratios=(None,), weight_modes=("unweighted",))
+    assert calls == [100]
+    assert report["split"]["seed"] == 100 and report["split"]["training_seed"] == 42
+    assert report["experiments"][0]["parameters"]["random_state"] == 42
