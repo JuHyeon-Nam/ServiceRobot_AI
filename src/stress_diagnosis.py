@@ -112,7 +112,7 @@ def stress(data_dir: Path, output: Path, serving_dir: Path, reference_report: Pa
               "serving_dataset_metadata": serving_dir / "enhanced_meta.json",
               "serving_model_metadata": serving_dir / "robot_pdm_enhanced_meta.json"}
     inputs.update({name: ROOT / "src" / name for name in
-                   ("stress_diagnosis.py", "benchmark_diagnosis.py", "train_diagnosis.py",
+                   ("stress_diagnosis.py", "benchmark_diagnosis.py", "diagnosis_features.py", "train_diagnosis.py",
                     "diagnosis_evaluation.py", "pdm_runtime.py")})
     hashes = {name: file_sha256(path) for name, path in inputs.items()}
     metadata, serving_dataset, serving_model = [json.loads(inputs[key].read_text(encoding="utf-8"))

@@ -1,0 +1,2574 @@
+{
+  "100": {
+    "schema": "servicerobot.diagnosis.context_review.v1",
+    "focus_class": "E-INF-E",
+    "mainstate_encoding": {
+      "CHARGING": 0,
+      "CLEANING": 1,
+      "DELIVERY": 2,
+      "EMERGENCY": 3,
+      "ERROR": 4,
+      "ESTOP": 5,
+      "MOVE": 6,
+      "OFFLINE": 7,
+      "OPERATION": 8,
+      "PAUSED": 9,
+      "STANDBY": 10
+    },
+    "fit_range_source": "all_fit_windows_only",
+    "fit_bounds": {
+      "batteryUse": {
+        "min": 0.0,
+        "max": 724.0
+      },
+      "batteryCycleCount": {
+        "min": 0.0,
+        "max": 7.0
+      },
+      "distance": {
+        "min": 43.207000732421875,
+        "max": 2351788.0
+      }
+    },
+    "per_asset": [
+      {
+        "asset": "물류로봇01",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 32081,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 31.0,
+                "median": 60.0,
+                "q75": 92.0,
+                "max": 170.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 262.9179992675781,
+                "q25": 134427.515625,
+                "median": 263357.78125,
+                "q75": 391739.40625,
+                "max": 555054.3125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "5.0": 156,
+              "8.0": 21068,
+              "10.0": 10857
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "물류로봇02",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 41959,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 50.0,
+                "median": 83.0,
+                "q75": 119.0,
+                "max": 155.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 1.0,
+                "max": 2.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 552.4879760742188,
+                "q25": 229347.515625,
+                "median": 426636.46875,
+                "q75": 634776.71875,
+                "max": 847522.875,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "5.0": 95,
+              "8.0": 34093,
+              "10.0": 7771
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "물류로봇03",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 15912,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 61.0,
+                "median": 85.0,
+                "q75": 118.0,
+                "max": 147.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 1.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1359.635009765625,
+                "q25": 81241.390625,
+                "median": 144196.578125,
+                "q75": 215468.16015625,
+                "max": 283100.625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 63,
+              "5.0": 113,
+              "7.0": 13,
+              "8.0": 10450,
+              "10.0": 5273
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "배송로봇01",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 31757,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 192.0,
+                "median": 342.0,
+                "q75": 493.0,
+                "max": 649.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 2.0,
+                "median": 4.0,
+                "q75": 4.0,
+                "max": 8.0,
+                "outside_fit_range_rows": 2316
+              },
+              "distance": {
+                "min": 614.5579833984375,
+                "q25": 213554.734375,
+                "median": 317224.8125,
+                "q75": 420941.71875,
+                "max": 508581.40625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 27570,
+              "4.0": 1,
+              "10.0": 4186
+            }
+          },
+          "E-INF-E": {
+            "rows": 4563,
+            "usage": {
+              "batteryUse": {
+                "min": 32.0,
+                "q25": 66.0,
+                "median": 125.0,
+                "q75": 311.0,
+                "max": 501.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 4.0,
+                "max": 4.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 88744.7890625,
+                "q25": 130546.1328125,
+                "median": 174911.484375,
+                "q75": 281239.71875,
+                "max": 429953.78125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 4553,
+              "10.0": 10
+            }
+          }
+        }
+      },
+      {
+        "asset": "배송로봇02",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 44633,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 88.0,
+                "median": 138.0,
+                "q75": 286.0,
+                "max": 475.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 2.0,
+                "max": 2.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1313.7540283203125,
+                "q25": 215387.828125,
+                "median": 385102.78125,
+                "q75": 525434.3125,
+                "max": 691821.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 40188,
+              "3.0": 2,
+              "4.0": 10,
+              "10.0": 4433
+            }
+          },
+          "E-INF-E": {
+            "rows": 196,
+            "usage": {
+              "batteryUse": {
+                "min": 138.0,
+                "q25": 138.0,
+                "median": 138.0,
+                "q75": 138.0,
+                "max": 138.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 1.0,
+                "q25": 1.0,
+                "median": 1.0,
+                "q75": 1.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 373629.1875,
+                "q25": 374396.96875,
+                "median": 377266.46875,
+                "q75": 380998.4375,
+                "max": 382661.53125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 196
+            }
+          }
+        }
+      },
+      {
+        "asset": "배송로봇03",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 22777,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 55.0,
+                "median": 114.0,
+                "q75": 265.0,
+                "max": 330.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 3.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1814.51904296875,
+                "q25": 151716.3125,
+                "median": 265081.875,
+                "q75": 633502.0625,
+                "max": 717531.8125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 20472,
+              "3.0": 1,
+              "10.0": 2304
+            }
+          },
+          "E-INF-E": {
+            "rows": 9380,
+            "usage": {
+              "batteryUse": {
+                "min": 124.0,
+                "q25": 170.0,
+                "median": 228.0,
+                "q75": 237.0,
+                "max": 273.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 1.0,
+                "q25": 1.0,
+                "median": 3.0,
+                "q75": 3.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 295226.0,
+                "q25": 391201.09375,
+                "median": 479904.9375,
+                "q75": 559688.5625,
+                "max": 639978.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 9380
+            }
+          }
+        }
+      },
+      {
+        "asset": "배송로봇04",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 35978,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 140.0,
+                "median": 202.0,
+                "q75": 386.0,
+                "max": 499.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1925.8599853515625,
+                "q25": 459767.96875,
+                "median": 628066.625,
+                "q75": 877952.1875,
+                "max": 1041759.5625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "8.0": 30773,
+              "10.0": 5205
+            }
+          },
+          "E-INF-E": {
+            "rows": 134,
+            "usage": {
+              "batteryUse": {
+                "min": 65.0,
+                "q25": 65.0,
+                "median": 65.0,
+                "q75": 65.0,
+                "max": 65.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 228819.1875,
+                "q25": 229145.421875,
+                "median": 229268.75,
+                "q75": 229905.59375,
+                "max": 229949.90625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "8.0": 131,
+              "10.0": 3
+            }
+          }
+        }
+      },
+      {
+        "asset": "서빙로봇01",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 23513,
+            "usage": {
+              "batteryUse": {
+                "min": 72.0,
+                "q25": 160.0,
+                "median": 219.0,
+                "q75": 303.0,
+                "max": 440.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 30586.7421875,
+                "q25": 163072.375,
+                "median": 229532.828125,
+                "q75": 490075.625,
+                "max": 802779.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 11287,
+              "4.0": 23,
+              "10.0": 12203
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "서빙로봇02",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 57339,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 104.0,
+                "median": 382.0,
+                "q75": 561.0,
+                "max": 720.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 888.0789794921875,
+                "q25": 267512.5,
+                "median": 1251599.875,
+                "q75": 1597188.125,
+                "max": 1774743.375,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 41356,
+              "3.0": 1,
+              "4.0": 17,
+              "10.0": 15965
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "서빙로봇03",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 33842,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 90.0,
+                "median": 180.0,
+                "q75": 294.0,
+                "max": 497.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 886.64501953125,
+                "q25": 444749.84375,
+                "median": 870901.375,
+                "q75": 1441100.9375,
+                "max": 2238860.25,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "4.0": 633,
+              "6.0": 16893,
+              "9.0": 8,
+              "10.0": 16308
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇01",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 20112,
+            "usage": {
+              "batteryUse": {
+                "min": 27.0,
+                "q25": 93.0,
+                "median": 138.0,
+                "q75": 362.0,
+                "max": 421.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 4.0,
+                "max": 6.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 44515.47265625,
+                "q25": 188216.1796875,
+                "median": 293890.84375,
+                "q75": 1831598.375,
+                "max": 2351788.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 219,
+              "3.0": 2,
+              "4.0": 1,
+              "6.0": 14546,
+              "7.0": 4,
+              "10.0": 5340
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇02",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 21819,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 74.0,
+                "median": 137.0,
+                "q75": 157.0,
+                "max": 220.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 2.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 723.8709716796875,
+                "q25": 60890.11328125,
+                "median": 173569.84375,
+                "q75": 199918.125,
+                "max": 230526.453125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 3154,
+              "4.0": 24,
+              "6.0": 7858,
+              "7.0": 5,
+              "10.0": 10778
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇03",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 43601,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 145.0,
+                "median": 215.0,
+                "q75": 407.0,
+                "max": 706.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 1.0,
+                "median": 2.0,
+                "q75": 5.0,
+                "max": 9.0,
+                "outside_fit_range_rows": 4701
+              },
+              "distance": {
+                "min": 672.4010009765625,
+                "q25": 108945.0,
+                "median": 184732.78125,
+                "q75": 290667.15625,
+                "max": 809255.5,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 7798,
+              "4.0": 3,
+              "6.0": 24290,
+              "10.0": 11510
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇04",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 24654,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 85.25,
+                "median": 147.0,
+                "q75": 166.0,
+                "max": 264.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 1.0,
+                "median": 1.0,
+                "q75": 2.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 142.60299682617188,
+                "q25": 61574.04296875,
+                "median": 101396.265625,
+                "q75": 108406.40625,
+                "max": 200691.84375,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 3731,
+              "4.0": 1,
+              "6.0": 8891,
+              "10.0": 12031
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇05",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 7761,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 78.0,
+                "median": 123.0,
+                "q75": 173.0,
+                "max": 210.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 2.0,
+                "max": 2.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 91.55400085449219,
+                "q25": 126328.640625,
+                "median": 235310.109375,
+                "q75": 329995.84375,
+                "max": 405325.0625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "3.0": 3,
+              "4.0": 8,
+              "6.0": 6819,
+              "7.0": 4,
+              "10.0": 927
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇06",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 29319,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 290.0,
+                "median": 444.0,
+                "q75": 606.0,
+                "max": 724.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 5.0,
+                "q75": 7.0,
+                "max": 7.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 43.207000732421875,
+                "q25": 344321.421875,
+                "median": 552267.4375,
+                "q75": 736729.75,
+                "max": 874390.1875,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "4.0": 1,
+              "6.0": 23858,
+              "10.0": 5460
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇07",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 23367,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 61.0,
+                "median": 155.0,
+                "q75": 242.0,
+                "max": 319.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 1.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 887.1950073242188,
+                "q25": 72113.8671875,
+                "median": 169914.578125,
+                "q75": 300310.140625,
+                "max": 373235.40625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "4.0": 9,
+              "6.0": 19952,
+              "7.0": 7,
+              "10.0": 3399
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇03",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 23886,
+            "usage": {
+              "batteryUse": {
+                "min": 3.0,
+                "q25": 162.0,
+                "median": 324.0,
+                "q75": 483.0,
+                "max": 646.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 2.0,
+                "median": 4.0,
+                "q75": 6.0,
+                "max": 9.0,
+                "outside_fit_range_rows": 2600
+              },
+              "distance": {
+                "min": 928.2930297851562,
+                "q25": 128060.15625,
+                "median": 248976.328125,
+                "q75": 365865.90625,
+                "max": 492853.78125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 14,
+              "1.0": 1078,
+              "6.0": 22108,
+              "7.0": 20,
+              "10.0": 666
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇05",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 22243,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 141.0,
+                "median": 278.0,
+                "q75": 418.0,
+                "max": 558.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 1.0,
+                "median": 3.0,
+                "q75": 5.0,
+                "max": 7.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1040.385009765625,
+                "q25": 118781.296875,
+                "median": 247811.0,
+                "q75": 374967.34375,
+                "max": 505182.46875,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 174,
+              "1.0": 1658,
+              "6.0": 19516,
+              "7.0": 71,
+              "10.0": 824
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇06",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 11886,
+            "usage": {
+              "batteryUse": {
+                "min": 5.0,
+                "q25": 89.0,
+                "median": 184.0,
+                "q75": 280.0,
+                "max": 366.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 2.0,
+                "q75": 3.0,
+                "max": 5.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 500.5010070800781,
+                "q25": 15270.1259765625,
+                "median": 79322.5234375,
+                "q75": 144956.609375,
+                "max": 202636.1875,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 7,
+              "1.0": 612,
+              "6.0": 10116,
+              "7.0": 47,
+              "9.0": 7,
+              "10.0": 1097
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇11",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 32324,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 68.0,
+                "median": 107.0,
+                "q75": 161.0,
+                "max": 222.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 185.09100341796875,
+                "q25": 88807.064453125,
+                "median": 167880.1875,
+                "q75": 252249.234375,
+                "max": 331043.34375,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 23,
+              "1.0": 3790,
+              "6.0": 16221,
+              "7.0": 33,
+              "10.0": 12257
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇12",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 41362,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 42.0,
+                "median": 88.0,
+                "q75": 132.0,
+                "max": 182.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 115.427001953125,
+                "q25": 67219.734375,
+                "median": 151504.859375,
+                "q75": 229969.65625,
+                "max": 342846.75,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "6.0": 9058,
+              "10.0": 32304
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇13",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 33625,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 38.0,
+                "median": 60.0,
+                "q75": 114.0,
+                "max": 130.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 738.1729736328125,
+                "q25": 188025.6875,
+                "median": 335548.9375,
+                "q75": 511090.0,
+                "max": 656982.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "5.0": 15,
+              "8.0": 27092,
+              "10.0": 6518
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      }
+    ],
+    "normalization_fitted": false,
+    "feature_policy_selected_from_this_review": false,
+    "causal_claim": false,
+    "units_verified": false,
+    "limitations": [
+      "overlapping_windows_not_independent_events",
+      "descriptive_not_shortcut_proof",
+      "target_time_context_not_future_sensor_forecast"
+    ]
+  },
+  "2026": {
+    "schema": "servicerobot.diagnosis.context_review.v1",
+    "focus_class": "E-INF-E",
+    "mainstate_encoding": {
+      "CHARGING": 0,
+      "CLEANING": 1,
+      "DELIVERY": 2,
+      "EMERGENCY": 3,
+      "ERROR": 4,
+      "ESTOP": 5,
+      "MOVE": 6,
+      "OFFLINE": 7,
+      "OPERATION": 8,
+      "PAUSED": 9,
+      "STANDBY": 10
+    },
+    "fit_range_source": "all_fit_windows_only",
+    "fit_bounds": {
+      "batteryUse": {
+        "min": 0.0,
+        "max": 720.0
+      },
+      "batteryCycleCount": {
+        "min": 0.0,
+        "max": 9.0
+      },
+      "distance": {
+        "min": 91.55400085449219,
+        "max": 2351788.0
+      }
+    },
+    "per_asset": [
+      {
+        "asset": "물류로봇01",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 32081,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 31.0,
+                "median": 60.0,
+                "q75": 92.0,
+                "max": 170.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 262.9179992675781,
+                "q25": 134427.515625,
+                "median": 263357.78125,
+                "q75": 391739.40625,
+                "max": 555054.3125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "5.0": 156,
+              "8.0": 21068,
+              "10.0": 10857
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "물류로봇02",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 41959,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 50.0,
+                "median": 83.0,
+                "q75": 119.0,
+                "max": 155.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 1.0,
+                "max": 2.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 552.4879760742188,
+                "q25": 229347.515625,
+                "median": 426636.46875,
+                "q75": 634776.71875,
+                "max": 847522.875,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "5.0": 95,
+              "8.0": 34093,
+              "10.0": 7771
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "물류로봇03",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 15912,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 61.0,
+                "median": 85.0,
+                "q75": 118.0,
+                "max": 147.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 1.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1359.635009765625,
+                "q25": 81241.390625,
+                "median": 144196.578125,
+                "q75": 215468.16015625,
+                "max": 283100.625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 63,
+              "5.0": 113,
+              "7.0": 13,
+              "8.0": 10450,
+              "10.0": 5273
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "배송로봇01",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 31757,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 192.0,
+                "median": 342.0,
+                "q75": 493.0,
+                "max": 649.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 2.0,
+                "median": 4.0,
+                "q75": 4.0,
+                "max": 8.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 614.5579833984375,
+                "q25": 213554.734375,
+                "median": 317224.8125,
+                "q75": 420941.71875,
+                "max": 508581.40625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 27570,
+              "4.0": 1,
+              "10.0": 4186
+            }
+          },
+          "E-INF-E": {
+            "rows": 4563,
+            "usage": {
+              "batteryUse": {
+                "min": 32.0,
+                "q25": 66.0,
+                "median": 125.0,
+                "q75": 311.0,
+                "max": 501.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 4.0,
+                "max": 4.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 88744.7890625,
+                "q25": 130546.1328125,
+                "median": 174911.484375,
+                "q75": 281239.71875,
+                "max": 429953.78125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 4553,
+              "10.0": 10
+            }
+          }
+        }
+      },
+      {
+        "asset": "배송로봇02",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 44633,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 88.0,
+                "median": 138.0,
+                "q75": 286.0,
+                "max": 475.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 2.0,
+                "max": 2.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1313.7540283203125,
+                "q25": 215387.828125,
+                "median": 385102.78125,
+                "q75": 525434.3125,
+                "max": 691821.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 40188,
+              "3.0": 2,
+              "4.0": 10,
+              "10.0": 4433
+            }
+          },
+          "E-INF-E": {
+            "rows": 196,
+            "usage": {
+              "batteryUse": {
+                "min": 138.0,
+                "q25": 138.0,
+                "median": 138.0,
+                "q75": 138.0,
+                "max": 138.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 1.0,
+                "q25": 1.0,
+                "median": 1.0,
+                "q75": 1.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 373629.1875,
+                "q25": 374396.96875,
+                "median": 377266.46875,
+                "q75": 380998.4375,
+                "max": 382661.53125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 196
+            }
+          }
+        }
+      },
+      {
+        "asset": "배송로봇03",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 22777,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 55.0,
+                "median": 114.0,
+                "q75": 265.0,
+                "max": 330.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 3.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1814.51904296875,
+                "q25": 151716.3125,
+                "median": 265081.875,
+                "q75": 633502.0625,
+                "max": 717531.8125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 20472,
+              "3.0": 1,
+              "10.0": 2304
+            }
+          },
+          "E-INF-E": {
+            "rows": 9380,
+            "usage": {
+              "batteryUse": {
+                "min": 124.0,
+                "q25": 170.0,
+                "median": 228.0,
+                "q75": 237.0,
+                "max": 273.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 1.0,
+                "q25": 1.0,
+                "median": 3.0,
+                "q75": 3.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 295226.0,
+                "q25": 391201.09375,
+                "median": 479904.9375,
+                "q75": 559688.5625,
+                "max": 639978.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 9380
+            }
+          }
+        }
+      },
+      {
+        "asset": "배송로봇04",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 35978,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 140.0,
+                "median": 202.0,
+                "q75": 386.0,
+                "max": 499.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1925.8599853515625,
+                "q25": 459767.96875,
+                "median": 628066.625,
+                "q75": 877952.1875,
+                "max": 1041759.5625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "8.0": 30773,
+              "10.0": 5205
+            }
+          },
+          "E-INF-E": {
+            "rows": 134,
+            "usage": {
+              "batteryUse": {
+                "min": 65.0,
+                "q25": 65.0,
+                "median": 65.0,
+                "q75": 65.0,
+                "max": 65.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 228819.1875,
+                "q25": 229145.421875,
+                "median": 229268.75,
+                "q75": 229905.59375,
+                "max": 229949.90625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "8.0": 131,
+              "10.0": 3
+            }
+          }
+        }
+      },
+      {
+        "asset": "서빙로봇01",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 23513,
+            "usage": {
+              "batteryUse": {
+                "min": 72.0,
+                "q25": 160.0,
+                "median": 219.0,
+                "q75": 303.0,
+                "max": 440.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 30586.7421875,
+                "q25": 163072.375,
+                "median": 229532.828125,
+                "q75": 490075.625,
+                "max": 802779.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 11287,
+              "4.0": 23,
+              "10.0": 12203
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "서빙로봇02",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 57339,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 104.0,
+                "median": 382.0,
+                "q75": 561.0,
+                "max": 720.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 888.0789794921875,
+                "q25": 267512.5,
+                "median": 1251599.875,
+                "q75": 1597188.125,
+                "max": 1774743.375,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "2.0": 41356,
+              "3.0": 1,
+              "4.0": 17,
+              "10.0": 15965
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "서빙로봇03",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 33842,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 90.0,
+                "median": 180.0,
+                "q75": 294.0,
+                "max": 497.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 886.64501953125,
+                "q25": 444749.84375,
+                "median": 870901.375,
+                "q75": 1441100.9375,
+                "max": 2238860.25,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "4.0": 633,
+              "6.0": 16893,
+              "9.0": 8,
+              "10.0": 16308
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇01",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 20112,
+            "usage": {
+              "batteryUse": {
+                "min": 27.0,
+                "q25": 93.0,
+                "median": 138.0,
+                "q75": 362.0,
+                "max": 421.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 4.0,
+                "max": 6.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 44515.47265625,
+                "q25": 188216.1796875,
+                "median": 293890.84375,
+                "q75": 1831598.375,
+                "max": 2351788.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 219,
+              "3.0": 2,
+              "4.0": 1,
+              "6.0": 14546,
+              "7.0": 4,
+              "10.0": 5340
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇02",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 21819,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 74.0,
+                "median": 137.0,
+                "q75": 157.0,
+                "max": 220.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 2.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 723.8709716796875,
+                "q25": 60890.11328125,
+                "median": 173569.84375,
+                "q75": 199918.125,
+                "max": 230526.453125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 3154,
+              "4.0": 24,
+              "6.0": 7858,
+              "7.0": 5,
+              "10.0": 10778
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇03",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 43601,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 145.0,
+                "median": 215.0,
+                "q75": 407.0,
+                "max": 706.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 1.0,
+                "median": 2.0,
+                "q75": 5.0,
+                "max": 9.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 672.4010009765625,
+                "q25": 108945.0,
+                "median": 184732.78125,
+                "q75": 290667.15625,
+                "max": 809255.5,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 7798,
+              "4.0": 3,
+              "6.0": 24290,
+              "10.0": 11510
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇04",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 24654,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 85.25,
+                "median": 147.0,
+                "q75": 166.0,
+                "max": 264.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 1.0,
+                "median": 1.0,
+                "q75": 2.0,
+                "max": 3.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 142.60299682617188,
+                "q25": 61574.04296875,
+                "median": 101396.265625,
+                "q75": 108406.40625,
+                "max": 200691.84375,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 3731,
+              "4.0": 1,
+              "6.0": 8891,
+              "10.0": 12031
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇05",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 7761,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 78.0,
+                "median": 123.0,
+                "q75": 173.0,
+                "max": 210.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 2.0,
+                "max": 2.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 91.55400085449219,
+                "q25": 126328.640625,
+                "median": 235310.109375,
+                "q75": 329995.84375,
+                "max": 405325.0625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "3.0": 3,
+              "4.0": 8,
+              "6.0": 6819,
+              "7.0": 4,
+              "10.0": 927
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇06",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 29319,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 290.0,
+                "median": 444.0,
+                "q75": 606.0,
+                "max": 724.0,
+                "outside_fit_range_rows": 155
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 5.0,
+                "q75": 7.0,
+                "max": 7.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 43.207000732421875,
+                "q25": 344321.421875,
+                "median": 552267.4375,
+                "q75": 736729.75,
+                "max": 874390.1875,
+                "outside_fit_range_rows": 6
+              }
+            },
+            "mainstate_encoded_counts": {
+              "4.0": 1,
+              "6.0": 23858,
+              "10.0": 5460
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "안내로봇07",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 23367,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 61.0,
+                "median": 155.0,
+                "q75": 242.0,
+                "max": 319.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 1.0,
+                "q75": 1.0,
+                "max": 1.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 887.1950073242188,
+                "q25": 72113.8671875,
+                "median": 169914.578125,
+                "q75": 300310.140625,
+                "max": 373235.40625,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "4.0": 9,
+              "6.0": 19952,
+              "7.0": 7,
+              "10.0": 3399
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇03",
+        "split": "holdout",
+        "classes": {
+          "정상": {
+            "rows": 23886,
+            "usage": {
+              "batteryUse": {
+                "min": 3.0,
+                "q25": 162.0,
+                "median": 324.0,
+                "q75": 483.0,
+                "max": 646.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 2.0,
+                "median": 4.0,
+                "q75": 6.0,
+                "max": 9.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 928.2930297851562,
+                "q25": 128060.15625,
+                "median": 248976.328125,
+                "q75": 365865.90625,
+                "max": 492853.78125,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 14,
+              "1.0": 1078,
+              "6.0": 22108,
+              "7.0": 20,
+              "10.0": 666
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇05",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 22243,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 141.0,
+                "median": 278.0,
+                "q75": 418.0,
+                "max": 558.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 1.0,
+                "median": 3.0,
+                "q75": 5.0,
+                "max": 7.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 1040.385009765625,
+                "q25": 118781.296875,
+                "median": 247811.0,
+                "q75": 374967.34375,
+                "max": 505182.46875,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 174,
+              "1.0": 1658,
+              "6.0": 19516,
+              "7.0": 71,
+              "10.0": 824
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇06",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 11886,
+            "usage": {
+              "batteryUse": {
+                "min": 5.0,
+                "q25": 89.0,
+                "median": 184.0,
+                "q75": 280.0,
+                "max": 366.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 2.0,
+                "q75": 3.0,
+                "max": 5.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 500.5010070800781,
+                "q25": 15270.1259765625,
+                "median": 79322.5234375,
+                "q75": 144956.609375,
+                "max": 202636.1875,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 7,
+              "1.0": 612,
+              "6.0": 10116,
+              "7.0": 47,
+              "9.0": 7,
+              "10.0": 1097
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇11",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 32324,
+            "usage": {
+              "batteryUse": {
+                "min": 0.0,
+                "q25": 68.0,
+                "median": 107.0,
+                "q75": 161.0,
+                "max": 222.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 185.09100341796875,
+                "q25": 88807.064453125,
+                "median": 167880.1875,
+                "q75": 252249.234375,
+                "max": 331043.34375,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "0.0": 23,
+              "1.0": 3790,
+              "6.0": 16221,
+              "7.0": 33,
+              "10.0": 12257
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇12",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 41362,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 42.0,
+                "median": 88.0,
+                "q75": 132.0,
+                "max": 182.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 115.427001953125,
+                "q25": 67219.734375,
+                "median": 151504.859375,
+                "q75": 229969.65625,
+                "max": 342846.75,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "6.0": 9058,
+              "10.0": 32304
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      },
+      {
+        "asset": "청소로봇13",
+        "split": "fit",
+        "classes": {
+          "정상": {
+            "rows": 33625,
+            "usage": {
+              "batteryUse": {
+                "min": 1.0,
+                "q25": 38.0,
+                "median": 60.0,
+                "q75": 114.0,
+                "max": 130.0,
+                "outside_fit_range_rows": 0
+              },
+              "batteryCycleCount": {
+                "min": 0.0,
+                "q25": 0.0,
+                "median": 0.0,
+                "q75": 0.0,
+                "max": 0.0,
+                "outside_fit_range_rows": 0
+              },
+              "distance": {
+                "min": 738.1729736328125,
+                "q25": 188025.6875,
+                "median": 335548.9375,
+                "q75": 511090.0,
+                "max": 656982.0,
+                "outside_fit_range_rows": 0
+              }
+            },
+            "mainstate_encoded_counts": {
+              "5.0": 15,
+              "8.0": 27092,
+              "10.0": 6518
+            }
+          },
+          "E-INF-E": {
+            "rows": 0,
+            "usage": {
+              "batteryUse": null,
+              "batteryCycleCount": null,
+              "distance": null
+            },
+            "mainstate_encoded_counts": {}
+          }
+        }
+      }
+    ],
+    "normalization_fitted": false,
+    "feature_policy_selected_from_this_review": false,
+    "causal_claim": false,
+    "units_verified": false,
+    "limitations": [
+      "overlapping_windows_not_independent_events",
+      "descriptive_not_shortcut_proof",
+      "target_time_context_not_future_sensor_forecast"
+    ]
+  }
+}

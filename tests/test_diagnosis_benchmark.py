@@ -96,6 +96,8 @@ def test_real_fixed_budget_fits_preserve_support_limits_and_shared_split(inputs,
     {"normal_ratios": (2,)}, {"weight_modes": ("balanced",)},
     {"weight_modes": ("unweighted", "bad")}, {"data_kind": "fake"},
     {"split_seed": True}, {"split_seed": -1}, {"split_seed": 1.5}, {"split_seed": 2**32 - 63},
+    {"feature_policies": ()}, {"feature_policies": ("without_usage_context",)},
+    {"feature_policies": ("full", "full")}, {"feature_policies": ("full", "unknown")},
 ])
 def test_invalid_configuration_stops_before_io(tmp_path, monkeypatch, kwargs):
     monkeypatch.setattr(diagnostic, "file_sha256", lambda *a: pytest.fail("unexpected input read"))

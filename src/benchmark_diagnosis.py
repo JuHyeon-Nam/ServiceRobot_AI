@@ -17,6 +17,7 @@ import sklearn
 
 from diagnosis_evaluation import (asset_error_analysis, asset_holdout, class_support_audit,
                                   class_weights, classification_metrics)
+from diagnosis_features import FEATURE_POLICIES, apply_feature_policy, feature_policy_spec
 from pdm_runtime import FEATURE_BATCH_ROWS, make_feature_matrix_batched
 from train_diagnosis import (DATA_KINDS, NORMAL_RATIOS, ROOT, WEIGHT_MODES, dataset_support,
                              file_sha256, load_dataset, record_event, training_rows,
@@ -44,7 +45,8 @@ def write_json(path: Path, value: dict) -> None:
 def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 80,
               seed: int = 42, split_seed: int | None = None, data_kind: str = "unspecified",
               normal_ratios: tuple[int | None, ...] = NORMAL_RATIOS,
-              weight_modes: tuple[str, ...] = WEIGHT_MODES) -> dict:
+              weight_modes: tuple[str, ...] = WEIGHT_MODES,
+              feature_policies: tuple[str, ...] = ("full",)) -> dict:
     """Compare predeclared configurations even when diagnostic support is insufficient.
 
     The regular trainer's support, selection and promotion gates remain independent.
@@ -68,19 +70,24 @@ def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 
     if (not weight_modes or any(m not in WEIGHT_MODES for m in weight_modes)
             or len(set(weight_modes)) != len(weight_modes)):
         raise ValueError("weight modes must be unique supported values")
-    if None not in normal_ratios or "unweighted" not in weight_modes:
-        raise ValueError("diagnostics require the all-normal unweighted reference")
+    if (not feature_policies or any(p not in FEATURE_POLICIES for p in feature_policies)
+            or len(set(feature_policies)) != len(feature_policies) or "full" not in feature_policies):
+        raise ValueError("feature policies need unique supported values and the full-feature reference")
+    if None not in normal_ratios or ("unweighted" not in weight_modes and len(feature_policies) == 1):
+        raise ValueError("diagnostics require an all-normal unweighted or paired full-feature reference")
     validate_output(data_dir, output, serving_dir)
     inputs = {"training_windows": data_dir / "enhanced_train.npz",
               "dataset_metadata": data_dir / "enhanced_meta.json",
               "serving_dataset_metadata": serving_dir / "enhanced_meta.json",
               "serving_model_metadata": serving_dir / "robot_pdm_enhanced_meta.json"}
     inputs.update({name: ROOT / "src" / name for name in
-                   ("benchmark_diagnosis.py", "train_diagnosis.py", "diagnosis_evaluation.py", "pdm_runtime.py")})
+                   ("benchmark_diagnosis.py", "diagnosis_features.py", "train_diagnosis.py",
+                    "diagnosis_evaluation.py", "pdm_runtime.py")})
     hashes = {name: file_sha256(path) for name, path in inputs.items()}
     metadata, serving_dataset, serving_model = [json.loads(inputs[key].read_text(encoding="utf-8"))
         for key in ("dataset_metadata", "serving_dataset_metadata", "serving_model_metadata")]
     names = validate_metadata_contract(metadata, serving_dataset, serving_model)
+    policies = {name: feature_policy_spec(metadata, name) for name in feature_policies}
     train = load_dataset(inputs["training_windows"], with_features=False)
     validate_label_coverage(train["y"], names, "training")
     fit, holdout = asset_holdout(train["y"], train["groups"], split_seed, require_all_classes=True)
@@ -113,7 +120,9 @@ def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 
                               "scikit_learn": sklearn.__version__},
               "budget": {"rounds": rounds, "early_stopping": False, "fit_eval_set": False,
                          "normal_ratios": list(normal_ratios), "weight_modes": list(weight_modes),
-                         "planned_fits": len(normal_ratios) * len(weight_modes)},
+                         "feature_policies": list(feature_policies),
+                         "planned_fits": len(normal_ratios) * len(weight_modes) * len(policies)},
+              "feature_policies": policies,
               "feature_construction": {"n_features": 249, "dtype": "float32",
                                        "max_batch_rows": FEATURE_BATCH_ROWS},
               "limitations": ["holdout_scores_are_exploratory_not_official_validation",
@@ -126,44 +135,49 @@ def benchmark(data_dir: Path, output: Path, serving_dir: Path, *, rounds: int = 
     normal = names.index("정상")
     started = time.perf_counter()
     try:
-        for ratio in normal_ratios:
-            indices = training_rows(train["y"], fit, normal, seed, ratio)
-            fit_features, fit_labels = features.iloc[indices], train["y"][indices]
-            holdout_features = features.iloc[holdout]
-            for mode in weight_modes:
-                candidate_id = f"normal_{'all' if ratio is None else str(ratio) + 'x'}__{mode}"
-                record_event(output, "diagnostic_fit_started", candidate_id=candidate_id)
-                print(f"Fitting {candidate_id}: {len(indices)} rows, {rounds} rounds", flush=True)
-                fit_started = time.perf_counter()
-                model = lgb.LGBMClassifier(
-                    n_estimators=rounds, learning_rate=0.05, num_leaves=63, max_depth=8,
-                    min_child_samples=40, colsample_bytree=0.8, reg_lambda=1.0,
-                    objective="multiclass", metric="None", random_state=seed, n_jobs=2,
-                    verbosity=-1, deterministic=True, force_col_wise=True)
-                weights = class_weights(fit_labels, mode)
-                model.fit(fit_features, fit_labels, sample_weight=weights)
-                probabilities = model.predict_proba(holdout_features)
-                metrics = classification_metrics(train["y"][holdout], probabilities, names)
-                metrics["asset_error_analysis"] = asset_error_analysis(
-                    train["y"][holdout], probabilities.argmax(axis=1), train["groups"][holdout], names)
-                model_path = output / f"{candidate_id}.lgb.txt"
-                with model_path.open("x", encoding="utf-8") as stream:
-                    stream.write(model.booster_.model_to_string())
-                row = {"candidate_id": candidate_id, "normal_ratio": ratio, "weight_mode": mode,
-                       "fit_rows": len(indices),
-                       "fit_support": dataset_support(fit_labels, train["groups"][indices], names),
-                       "sample_weight": {"min": float(weights.min()), "max": float(weights.max()),
-                                         "mean": float(weights.mean())},
-                       "parameters": model.get_params(), "actual_iterations": model.booster_.current_iteration(),
-                       "model_file": model_path.name, "model_sha256": file_sha256(model_path),
-                       "holdout_metrics": metrics, "elapsed_sec": round(time.perf_counter() - fit_started, 4)}
-                write_json(output / f"{candidate_id}.json", row)
-                record_event(output, "diagnostic_fit_completed", **row)
-                report["experiments"].append(row)
-                print(f"Completed {candidate_id}: accuracy={metrics['accuracy']}, macro_f1={metrics['macro_f1']}",
-                      flush=True)
-                del model, probabilities
-            del fit_features, holdout_features
+        for policy, spec in policies.items():
+            policy_features = pd.DataFrame(apply_feature_policy(features.to_numpy(copy=False), spec))
+            for ratio in normal_ratios:
+                indices = training_rows(train["y"], fit, normal, seed, ratio)
+                fit_features, fit_labels = policy_features.iloc[indices], train["y"][indices]
+                holdout_features = policy_features.iloc[holdout]
+                for mode in weight_modes:
+                    candidate_id = f"normal_{'all' if ratio is None else str(ratio) + 'x'}__{mode}"
+                    if policy != "full":
+                        candidate_id = f"{policy}__{candidate_id}"
+                    record_event(output, "diagnostic_fit_started", candidate_id=candidate_id)
+                    print(f"Fitting {candidate_id}: {len(indices)} rows, {rounds} rounds", flush=True)
+                    fit_started = time.perf_counter()
+                    model = lgb.LGBMClassifier(
+                        n_estimators=rounds, learning_rate=0.05, num_leaves=63, max_depth=8,
+                        min_child_samples=40, colsample_bytree=0.8, reg_lambda=1.0,
+                        objective="multiclass", metric="None", random_state=seed, n_jobs=2,
+                        verbosity=-1, deterministic=True, force_col_wise=True)
+                    weights = class_weights(fit_labels, mode)
+                    model.fit(fit_features, fit_labels, sample_weight=weights)
+                    probabilities = model.predict_proba(holdout_features)
+                    metrics = classification_metrics(train["y"][holdout], probabilities, names)
+                    metrics["asset_error_analysis"] = asset_error_analysis(
+                        train["y"][holdout], probabilities.argmax(axis=1), train["groups"][holdout], names)
+                    model_path = output / f"{candidate_id}.lgb.txt"
+                    with model_path.open("x", encoding="utf-8") as stream:
+                        stream.write(model.booster_.model_to_string())
+                    row = {"candidate_id": candidate_id, "normal_ratio": ratio, "weight_mode": mode,
+                           "feature_policy": spec, "fit_rows": len(indices),
+                           "fit_support": dataset_support(fit_labels, train["groups"][indices], names),
+                           "sample_weight": {"min": float(weights.min()), "max": float(weights.max()),
+                                             "mean": float(weights.mean())},
+                           "parameters": model.get_params(), "actual_iterations": model.booster_.current_iteration(),
+                           "model_file": model_path.name, "model_sha256": file_sha256(model_path),
+                           "holdout_metrics": metrics, "elapsed_sec": round(time.perf_counter() - fit_started, 4)}
+                    write_json(output / f"{candidate_id}.json", row)
+                    record_event(output, "diagnostic_fit_completed", **row)
+                    report["experiments"].append(row)
+                    print(f"Completed {candidate_id}: accuracy={metrics['accuracy']}, macro_f1={metrics['macro_f1']}",
+                          flush=True)
+                    del model, probabilities
+                del fit_features, holdout_features
+            del policy_features
         after = {name: file_sha256(path) for name, path in inputs.items()}
         if hashes != after:
             raise ValueError("diagnostic inputs changed during execution")
@@ -188,9 +202,11 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--split-seed", type=int, help="holdout search start; defaults to --seed")
     parser.add_argument("--data-kind", choices=DATA_KINDS, default="unspecified")
+    parser.add_argument("--feature-policies", nargs="+", choices=FEATURE_POLICIES, default=["full"])
     args = parser.parse_args()
     benchmark(args.data_dir, args.output, args.serving_dir, rounds=args.rounds,
-              seed=args.seed, split_seed=args.split_seed, data_kind=args.data_kind)
+              seed=args.seed, split_seed=args.split_seed, data_kind=args.data_kind,
+              feature_policies=tuple(args.feature_policies))
 
 
 if __name__ == "__main__":
