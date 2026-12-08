@@ -1,0 +1,9 @@
+Predeclared 4 fits: paired full vs usage-context mask
+Fitting normal_all__sqrt_balanced: 618646 rows, 80 rounds
+Completed normal_all__sqrt_balanced: accuracy=0.909094, macro_f1=0.639874
+Fitting without_usage_context__normal_all__sqrt_balanced: 618646 rows, 80 rounds
+Completed without_usage_context__normal_all__sqrt_balanced: accuracy=0.898127, macro_f1=0.587831
+Fitting normal_all__sqrt_balanced: 628843 rows, 80 rounds
+Completed normal_all__sqrt_balanced: accuracy=0.965329, macro_f1=0.661094
+Fitting without_usage_context__normal_all__sqrt_balanced: 628843 rows, 80 rounds
+Completed without_usage_context__normal_all__sqrt_balanced: accuracy=0.971318, macro_f1=0.54358
