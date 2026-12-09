@@ -1,0 +1,146 @@
+{
+  "schema": "servicerobot.diagnosis.feature_conflicts.v1",
+  "rows": 618646,
+  "exact_input_patterns": 589324,
+  "repeated_rows_beyond_first": 29322,
+  "duplicated_patterns": 1674,
+  "conflicting_patterns": 74,
+  "rows_in_conflicting_patterns": 1301,
+  "within_robot_conflicting_patterns": 74,
+  "across_robot_conflicting_patterns": 0,
+  "class_rows_in_conflicting_patterns": {
+    "E-ENV-C": 314,
+    "E-ENV-O": 377,
+    "E-INF-A": 1,
+    "E-INF-E": 11,
+    "E-RBT-B": 229,
+    "E-RBT-E": 252,
+    "E-RBT-N": 1,
+    "E-RBT-S": 1,
+    "정상": 115
+  },
+  "digest_collision_patterns_separated": 0,
+  "focus_normal": {
+    "patterns": 0,
+    "rows": 0,
+    "within_robot_patterns": 0,
+    "across_robot_patterns": 0,
+    "class_rows": {
+      "E-INF-E": 0,
+      "정상": 0
+    },
+    "examples": []
+  },
+  "other_conflict_examples": [
+    {
+      "pattern_id": 163659,
+      "fingerprint_hex": "d400fb08169ea85ba7cadccf81a5eb7ece0fe10b7bb93a741c21f5e240fd348f",
+      "observations": [
+        {
+          "class_name": "E-INF-A",
+          "asset": "배송로봇02",
+          "rows": 1,
+          "first_dataset_row": 268843
+        },
+        {
+          "class_name": "E-INF-E",
+          "asset": "배송로봇02",
+          "rows": 11,
+          "first_dataset_row": 268832
+        }
+      ]
+    },
+    {
+      "pattern_id": 200369,
+      "fingerprint_hex": "707d45faf314b44201805ef07ac326f7403ba6214e7cc8972e877120d61502d7",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "배송로봇04",
+          "rows": 1,
+          "first_dataset_row": 337801
+        },
+        {
+          "class_name": "E-RBT-E",
+          "asset": "배송로봇04",
+          "rows": 1,
+          "first_dataset_row": 337800
+        }
+      ]
+    },
+    {
+      "pattern_id": 291923,
+      "fingerprint_hex": "d4f2d9d66e300718108a3acbd172efe160e33385f19886f45e81793f6053c6fd",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "청소로봇11",
+          "rows": 1,
+          "first_dataset_row": 458052
+        },
+        {
+          "class_name": "정상",
+          "asset": "청소로봇11",
+          "rows": 13,
+          "first_dataset_row": 458036
+        }
+      ]
+    },
+    {
+      "pattern_id": 346900,
+      "fingerprint_hex": "244e2b60379a126b12e2231d00f9609e0fc9f7275e5a5e315073f24986686736",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "청소로봇13",
+          "rows": 1,
+          "first_dataset_row": 513209
+        },
+        {
+          "class_name": "정상",
+          "asset": "청소로봇13",
+          "rows": 13,
+          "first_dataset_row": 513196
+        }
+      ]
+    },
+    {
+      "pattern_id": 552637,
+      "fingerprint_hex": "f7e14ca0edfbf673f73c8ce4eb998a94235670a7f0c961f99cb5f41918fdfa40",
+      "observations": [
+        {
+          "class_name": "E-ENV-C",
+          "asset": "물류로봇01",
+          "rows": 1,
+          "first_dataset_row": 719126
+        },
+        {
+          "class_name": "E-ENV-O",
+          "asset": "물류로봇01",
+          "rows": 1,
+          "first_dataset_row": 719164
+        }
+      ]
+    }
+  ],
+  "equality": "finite_float32_numeric_equality; little_endian_bytes; signed_zero_canonicalized; no_rounding",
+  "fingerprint": "sha256_bucket_then_full_payload_byte_verification",
+  "resources": {
+    "batch_rows": 4096,
+    "sqlite_cache_mib": 8,
+    "database_page_budget_bytes": 2147483648,
+    "hash_bucket_limit": 64,
+    "database_file_bytes": 845099008
+  },
+  "limitations": [
+    "counts_are_overlapping_windows_not_independent_failure_events",
+    "conflicting_targets_do_not_prove_label_errors_or_cause",
+    "no_conflict_does_not_prove_observability_or_generalization",
+    "no_model_metric_or_population_error_bound",
+    "cache_and_main_database_caps_not_peak_ram_or_total_disk_guarantees"
+  ],
+  "split_seed": 100,
+  "feature_policy": "full",
+  "database_file": "split-100-full.sqlite",
+  "database_sha256": "1b1667c16e6fce06c0c33f11d05c7c81dd046249d44e3481f80a2e2ac01845b2"
+}

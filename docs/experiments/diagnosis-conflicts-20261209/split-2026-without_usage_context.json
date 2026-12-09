@@ -1,0 +1,146 @@
+{
+  "schema": "servicerobot.diagnosis.feature_conflicts.v1",
+  "rows": 628843,
+  "exact_input_patterns": 610732,
+  "repeated_rows_beyond_first": 18111,
+  "duplicated_patterns": 1387,
+  "conflicting_patterns": 74,
+  "rows_in_conflicting_patterns": 1384,
+  "within_robot_conflicting_patterns": 74,
+  "across_robot_conflicting_patterns": 1,
+  "class_rows_in_conflicting_patterns": {
+    "E-ENV-C": 327,
+    "E-ENV-O": 381,
+    "E-INF-A": 0,
+    "E-INF-E": 0,
+    "E-RBT-B": 306,
+    "E-RBT-E": 252,
+    "E-RBT-N": 1,
+    "E-RBT-S": 1,
+    "정상": 116
+  },
+  "digest_collision_patterns_separated": 0,
+  "focus_normal": {
+    "patterns": 0,
+    "rows": 0,
+    "within_robot_patterns": 0,
+    "across_robot_patterns": 0,
+    "class_rows": {
+      "E-INF-E": 0,
+      "정상": 0
+    },
+    "examples": []
+  },
+  "other_conflict_examples": [
+    {
+      "pattern_id": 85325,
+      "fingerprint_hex": "f13292bb1925261b5330609178dca45a4530aa1dd0a7d512f44373984c6aa960",
+      "observations": [
+        {
+          "class_name": "E-ENV-C",
+          "asset": "안내로봇03",
+          "rows": 11,
+          "first_dataset_row": 93477
+        },
+        {
+          "class_name": "E-ENV-O",
+          "asset": "안내로봇03",
+          "rows": 1,
+          "first_dataset_row": 93488
+        }
+      ]
+    },
+    {
+      "pattern_id": 85423,
+      "fingerprint_hex": "5fba35b03429a52891d6dd3f5d84fc61391fdef07c8ea07663173f245309adc3",
+      "observations": [
+        {
+          "class_name": "E-ENV-C",
+          "asset": "안내로봇03",
+          "rows": 1,
+          "first_dataset_row": 93586
+        },
+        {
+          "class_name": "E-ENV-O",
+          "asset": "안내로봇03",
+          "rows": 1,
+          "first_dataset_row": 93587
+        }
+      ]
+    },
+    {
+      "pattern_id": 269464,
+      "fingerprint_hex": "9ec27252f3aaf24be6f2ff1b0176b6cc28c80aa170a38ee57da6c22ad21d217d",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "청소로봇11",
+          "rows": 1,
+          "first_dataset_row": 458052
+        },
+        {
+          "class_name": "정상",
+          "asset": "청소로봇11",
+          "rows": 13,
+          "first_dataset_row": 458036
+        }
+      ]
+    },
+    {
+      "pattern_id": 324439,
+      "fingerprint_hex": "bd2b2099a37525edf0196c729fdf6fac7a4a0b1321c130b5ca4b2e11582d03c0",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "청소로봇13",
+          "rows": 1,
+          "first_dataset_row": 513209
+        },
+        {
+          "class_name": "정상",
+          "asset": "청소로봇13",
+          "rows": 13,
+          "first_dataset_row": 513196
+        }
+      ]
+    },
+    {
+      "pattern_id": 530167,
+      "fingerprint_hex": "9288837687d2145a28c6df324db2fb575347c4671646f368f23dba39f93cf41c",
+      "observations": [
+        {
+          "class_name": "E-ENV-C",
+          "asset": "물류로봇01",
+          "rows": 1,
+          "first_dataset_row": 719126
+        },
+        {
+          "class_name": "E-ENV-O",
+          "asset": "물류로봇01",
+          "rows": 1,
+          "first_dataset_row": 719164
+        }
+      ]
+    }
+  ],
+  "equality": "finite_float32_numeric_equality; little_endian_bytes; signed_zero_canonicalized; no_rounding",
+  "fingerprint": "sha256_bucket_then_full_payload_byte_verification",
+  "resources": {
+    "batch_rows": 4096,
+    "sqlite_cache_mib": 8,
+    "database_page_budget_bytes": 2147483648,
+    "hash_bucket_limit": 64,
+    "database_file_bytes": 875732992
+  },
+  "limitations": [
+    "counts_are_overlapping_windows_not_independent_failure_events",
+    "conflicting_targets_do_not_prove_label_errors_or_cause",
+    "no_conflict_does_not_prove_observability_or_generalization",
+    "no_model_metric_or_population_error_bound",
+    "cache_and_main_database_caps_not_peak_ram_or_total_disk_guarantees"
+  ],
+  "split_seed": 2026,
+  "feature_policy": "without_usage_context",
+  "database_file": "split-2026-without_usage_context.sqlite",
+  "database_sha256": "43d3241adb67136a9ff325f2678e574336edebf570f8d13a41050dc7529b3abc"
+}

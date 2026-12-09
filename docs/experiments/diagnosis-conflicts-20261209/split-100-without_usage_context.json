@@ -1,0 +1,146 @@
+{
+  "schema": "servicerobot.diagnosis.feature_conflicts.v1",
+  "rows": 618646,
+  "exact_input_patterns": 588786,
+  "repeated_rows_beyond_first": 29860,
+  "duplicated_patterns": 1704,
+  "conflicting_patterns": 74,
+  "rows_in_conflicting_patterns": 1384,
+  "within_robot_conflicting_patterns": 74,
+  "across_robot_conflicting_patterns": 1,
+  "class_rows_in_conflicting_patterns": {
+    "E-ENV-C": 315,
+    "E-ENV-O": 380,
+    "E-INF-A": 1,
+    "E-INF-E": 11,
+    "E-RBT-B": 306,
+    "E-RBT-E": 253,
+    "E-RBT-N": 1,
+    "E-RBT-S": 1,
+    "정상": 116
+  },
+  "digest_collision_patterns_separated": 0,
+  "focus_normal": {
+    "patterns": 0,
+    "rows": 0,
+    "within_robot_patterns": 0,
+    "across_robot_patterns": 0,
+    "class_rows": {
+      "E-INF-E": 0,
+      "정상": 0
+    },
+    "examples": []
+  },
+  "other_conflict_examples": [
+    {
+      "pattern_id": 163458,
+      "fingerprint_hex": "300dd58f8024e28bab1f2c417e4098b5783d36e1007341d48c1c8a04cf981e02",
+      "observations": [
+        {
+          "class_name": "E-INF-A",
+          "asset": "배송로봇02",
+          "rows": 1,
+          "first_dataset_row": 268843
+        },
+        {
+          "class_name": "E-INF-E",
+          "asset": "배송로봇02",
+          "rows": 11,
+          "first_dataset_row": 268832
+        }
+      ]
+    },
+    {
+      "pattern_id": 200167,
+      "fingerprint_hex": "5817533be534d744a192b5307f1fcfce0745fb48b524ee84c5e75dc76a87b283",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "배송로봇04",
+          "rows": 1,
+          "first_dataset_row": 337801
+        },
+        {
+          "class_name": "E-RBT-E",
+          "asset": "배송로봇04",
+          "rows": 1,
+          "first_dataset_row": 337800
+        }
+      ]
+    },
+    {
+      "pattern_id": 291521,
+      "fingerprint_hex": "9ec27252f3aaf24be6f2ff1b0176b6cc28c80aa170a38ee57da6c22ad21d217d",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "청소로봇11",
+          "rows": 1,
+          "first_dataset_row": 458052
+        },
+        {
+          "class_name": "정상",
+          "asset": "청소로봇11",
+          "rows": 13,
+          "first_dataset_row": 458036
+        }
+      ]
+    },
+    {
+      "pattern_id": 346496,
+      "fingerprint_hex": "bd2b2099a37525edf0196c729fdf6fac7a4a0b1321c130b5ca4b2e11582d03c0",
+      "observations": [
+        {
+          "class_name": "E-ENV-O",
+          "asset": "청소로봇13",
+          "rows": 1,
+          "first_dataset_row": 513209
+        },
+        {
+          "class_name": "정상",
+          "asset": "청소로봇13",
+          "rows": 13,
+          "first_dataset_row": 513196
+        }
+      ]
+    },
+    {
+      "pattern_id": 552224,
+      "fingerprint_hex": "9288837687d2145a28c6df324db2fb575347c4671646f368f23dba39f93cf41c",
+      "observations": [
+        {
+          "class_name": "E-ENV-C",
+          "asset": "물류로봇01",
+          "rows": 1,
+          "first_dataset_row": 719126
+        },
+        {
+          "class_name": "E-ENV-O",
+          "asset": "물류로봇01",
+          "rows": 1,
+          "first_dataset_row": 719164
+        }
+      ]
+    }
+  ],
+  "equality": "finite_float32_numeric_equality; little_endian_bytes; signed_zero_canonicalized; no_rounding",
+  "fingerprint": "sha256_bucket_then_full_payload_byte_verification",
+  "resources": {
+    "batch_rows": 4096,
+    "sqlite_cache_mib": 8,
+    "database_page_budget_bytes": 2147483648,
+    "hash_bucket_limit": 64,
+    "database_file_bytes": 844304384
+  },
+  "limitations": [
+    "counts_are_overlapping_windows_not_independent_failure_events",
+    "conflicting_targets_do_not_prove_label_errors_or_cause",
+    "no_conflict_does_not_prove_observability_or_generalization",
+    "no_model_metric_or_population_error_bound",
+    "cache_and_main_database_caps_not_peak_ram_or_total_disk_guarantees"
+  ],
+  "split_seed": 100,
+  "feature_policy": "without_usage_context",
+  "database_file": "split-100-without_usage_context.sqlite",
+  "database_sha256": "fc5ec0c70caa3936dedfa6c09be1c035e92d1c81a22bd947559950b61d53c946"
+}

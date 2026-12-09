@@ -1,0 +1,46 @@
+{
+  "schema": "servicerobot.diagnosis.conflict_trace_verification.v1",
+  "audit_report_sha256": "5a3d2a1343e2a84c9c06671cb9fba21e61f9ed0839d17e1df84c64eb9560fa57",
+  "training_windows_sha256": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+  "input_hash_unchanged": true,
+  "checks": [
+    {
+      "split_seed": 100,
+      "feature_policy": "full",
+      "report_sha256": "13cba834ed14ec056a8df67df4dcb4599a296f70706ac571effb9d61bd3500ea",
+      "database_hash_verified": true,
+      "sql_count_totals_verified": true,
+      "conflicting_patterns_verified": 74,
+      "class_robot_representatives_recomputed": 149
+    },
+    {
+      "split_seed": 100,
+      "feature_policy": "without_usage_context",
+      "report_sha256": "92790a1156e91af04be89d1831b0b3adfd3f38f51d6a858891a6e84d4d6faadc",
+      "database_hash_verified": true,
+      "sql_count_totals_verified": true,
+      "conflicting_patterns_verified": 74,
+      "class_robot_representatives_recomputed": 150
+    },
+    {
+      "split_seed": 2026,
+      "feature_policy": "full",
+      "report_sha256": "f596ff2c3ac922df0e60a6e56883b6cd16fa426d4573ea71ccae8955e196539a",
+      "database_hash_verified": true,
+      "sql_count_totals_verified": true,
+      "conflicting_patterns_verified": 74,
+      "class_robot_representatives_recomputed": 149
+    },
+    {
+      "split_seed": 2026,
+      "feature_policy": "without_usage_context",
+      "report_sha256": "de6e65a7c1443bdba04577e833780f32221801c4f6c28f04d8ffb7542db6d139",
+      "database_hash_verified": true,
+      "sql_count_totals_verified": true,
+      "conflicting_patterns_verified": 74,
+      "class_robot_representatives_recomputed": 150
+    }
+  ],
+  "scope": "all conflicting pattern/class/robot first-row representatives; not all audited rows independently recomputed",
+  "model_trained": false
+}

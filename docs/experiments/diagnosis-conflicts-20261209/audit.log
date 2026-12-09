@@ -1,0 +1,24 @@
+Auditing split 100 / full: 618646 fit windows
+  processed 4096/618646
+  processed 135168/618646
+  processed 266240/618646
+  processed 397312/618646
+  processed 528384/618646
+Auditing split 100 / without_usage_context: 618646 fit windows
+  processed 4096/618646
+  processed 135168/618646
+  processed 266240/618646
+  processed 397312/618646
+  processed 528384/618646
+Auditing split 2026 / full: 628843 fit windows
+  processed 4096/628843
+  processed 135168/628843
+  processed 266240/628843
+  processed 397312/628843
+  processed 528384/628843
+Auditing split 2026 / without_usage_context: 628843 fit windows
+  processed 4096/628843
+  processed 135168/628843
+  processed 266240/628843
+  processed 397312/628843
+  processed 528384/628843
