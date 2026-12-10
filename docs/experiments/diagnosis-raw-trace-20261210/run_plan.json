@@ -1,0 +1,348 @@
+{
+  "schema": "servicerobot.diagnosis.raw_trace_plan.v1",
+  "created_at_utc": "2026-12-10T08:27:18.242790+00:00",
+  "scope": "first_three_split100_full_conflicts_two_labels_each_fit_only",
+  "cases": [
+    {
+      "source_row": 268843,
+      "asset": "배송로봇02",
+      "class_name": "E-INF-A",
+      "target_time": "2024-11-19T11:22:59.106000+0000",
+      "target_ns": 1732015379106000000,
+      "pattern_id": 163659,
+      "fingerprint_hex": "d400fb08169ea85ba7cadccf81a5eb7ece0fe10b7bb93a741c21f5e240fd348f"
+    },
+    {
+      "source_row": 268832,
+      "asset": "배송로봇02",
+      "class_name": "E-INF-E",
+      "target_time": "2024-11-19T11:22:08.967000+0000",
+      "target_ns": 1732015328967000000,
+      "pattern_id": 163659,
+      "fingerprint_hex": "d400fb08169ea85ba7cadccf81a5eb7ece0fe10b7bb93a741c21f5e240fd348f"
+    },
+    {
+      "source_row": 337801,
+      "asset": "배송로봇04",
+      "class_name": "E-ENV-O",
+      "target_time": "2024-11-21T08:16:25.734000+0000",
+      "target_ns": 1732176985734000000,
+      "pattern_id": 200369,
+      "fingerprint_hex": "707d45faf314b44201805ef07ac326f7403ba6214e7cc8972e877120d61502d7"
+    },
+    {
+      "source_row": 337800,
+      "asset": "배송로봇04",
+      "class_name": "E-RBT-E",
+      "target_time": "2024-11-21T08:16:22.571000+0000",
+      "target_ns": 1732176982571000000,
+      "pattern_id": 200369,
+      "fingerprint_hex": "707d45faf314b44201805ef07ac326f7403ba6214e7cc8972e877120d61502d7"
+    },
+    {
+      "source_row": 458052,
+      "asset": "청소로봇11",
+      "class_name": "E-ENV-O",
+      "target_time": "2024-11-18T11:31:32.656000+0000",
+      "target_ns": 1731929492656000000,
+      "pattern_id": 291923,
+      "fingerprint_hex": "d4f2d9d66e300718108a3acbd172efe160e33385f19886f45e81793f6053c6fd"
+    },
+    {
+      "source_row": 458036,
+      "asset": "청소로봇11",
+      "class_name": "정상",
+      "target_time": "2024-11-18T11:30:26.934000+0000",
+      "target_ns": 1731929426934000000,
+      "pattern_id": 291923,
+      "fingerprint_hex": "d4f2d9d66e300718108a3acbd172efe160e33385f19886f45e81793f6053c6fd"
+    }
+  ],
+  "lineage_sha256": {
+    "training_windows": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+    "dataset_metadata": "b0909566a59194c65a8126274fbecf253dbeeb6523a1f7e68fcdac967f169824",
+    "reference_report": "5a3d2a1343e2a84c9c06671cb9fba21e61f9ed0839d17e1df84c64eb9560fa57",
+    "conflict_view": "13cba834ed14ec056a8df67df4dcb4599a296f70706ac571effb9d61bd3500ea",
+    "conflict_database": "1b1667c16e6fce06c0c33f11d05c7c81dd046249d44e3481f80a2e2ac01845b2",
+    "trace_diagnosis_raw.py": "a9ee32626b5272e15563915ec5c5cc5a9a061359e95d719f4f1080e58307d476",
+    "diagnosis_raw_trace.py": "62c183545e86bdd54cdd82b07184697125758ce0e13335f90e7b00e3a348f4bd",
+    "build_enhanced_dataset.py": "e7d7972dbf0daf2fe53a7bdc8b946a102da0cefc808e0ad5d1fd30431173dd85",
+    "diagnosis_record_quality.py": "c308126a852bd2762ffacd836d39ac5a9e72214aa2ab350a9d87d53e24bec873",
+    "audit_diagnosis_source.py": "3d608d13c1c261c7c2a435933408a377c243dcfe05816c9ff9d69bc3963e1772",
+    "diagnosis_temporal.py": "1be716e059a82948ecdf40ac4a2baad1368224a6307c26a7e3a3a5135f38a8a6",
+    "audit_diagnosis_temporal.py": "aad1d6d6ae651b8f873e2e6d3c4ed455ebfc0f7db3503db256764140a8b4a3a8",
+    "inspect_diagnosis_dataset.py": "c436db56a033fc8852ad8f0147b00a693b9ce0329c7af119845563290159c56b",
+    "diagnosis_collisions.py": "c97f25f14710c8775514a045bf86032c81571bfe9b50065ca9d946796d7d9b98",
+    "pdm_runtime.py": "82cfe7bb8ec657c38e10711a9243fe2b39036b14ac769d88eae57169bd966f36",
+    "train_diagnosis.py": "820074345227ee7b78d866d83339ff326a956ba6af6c8ce189cf9e5838f17494"
+  },
+  "training_archives": [
+    {
+      "archive": "TL_1.안내로봇_1.안내로봇01_08.zip",
+      "bytes": 425147,
+      "sha256": "fe612da952575ea4a3fb7f0eca4775fa75d226cd54f6aa2af738502a308a4ed4"
+    },
+    {
+      "archive": "TL_1.안내로봇_1.안내로봇01_09.zip",
+      "bytes": 811641,
+      "sha256": "5195b88f80ca8bdb0d5a3b7b9ed28b9cd850001d5b63ef051e9b9de102765ff3"
+    },
+    {
+      "archive": "TL_1.안내로봇_1.안내로봇01_10.zip",
+      "bytes": 16142038,
+      "sha256": "7f77849bed00ab6a3133d04c0ff80e751778d93b9ed435df4683280d0a07fa31"
+    },
+    {
+      "archive": "TL_1.안내로봇_1.안내로봇01_11.zip",
+      "bytes": 37766464,
+      "sha256": "923504be5a14818a30de768c45a37f8899524ac53ddefbd15ff2bc4b1bdfdc6f"
+    },
+    {
+      "archive": "TL_1.안내로봇_2.안내로봇02_08.zip",
+      "bytes": 590696,
+      "sha256": "9949b283e8e3062f2b2b08cf7fedfb619386915133c2f2b92fd2411a093a7c2f"
+    },
+    {
+      "archive": "TL_1.안내로봇_2.안내로봇02_09.zip",
+      "bytes": 2624499,
+      "sha256": "de6f3dd10eac9fe36b20b6428aaf5aead3c0e32c6fc15065487e0f83b6ba0867"
+    },
+    {
+      "archive": "TL_1.안내로봇_2.안내로봇02_10.zip",
+      "bytes": 21750700,
+      "sha256": "bea83c37ac93a6e4435ed14e92d855041b2c00727dd124b9a7f1d90286ac3a5e"
+    },
+    {
+      "archive": "TL_1.안내로봇_2.안내로봇02_11.zip",
+      "bytes": 3650802,
+      "sha256": "99372d53417c3f75988026f11db5fab6e20cfdf9a2c1d01e91edcfba673eff67"
+    },
+    {
+      "archive": "TL_1.안내로봇_3.안내로봇03_08.zip",
+      "bytes": 575158,
+      "sha256": "822000b30aca642bdd0298710d3e6a31315a9295fc7f29115ea2a592e1e9a607"
+    },
+    {
+      "archive": "TL_1.안내로봇_3.안내로봇03_09.zip",
+      "bytes": 2507137,
+      "sha256": "739aea46384dc4f1b8d2c63d1595161bfda9a0d7b8b6d778664757b418b95862"
+    },
+    {
+      "archive": "TL_1.안내로봇_3.안내로봇03_10.zip",
+      "bytes": 43872201,
+      "sha256": "6bf8f5c792f998aefa4ee487a529c14368b0bc3612a72a48abef9f4ad037d2a7"
+    },
+    {
+      "archive": "TL_1.안내로봇_3.안내로봇03_11.zip",
+      "bytes": 28800005,
+      "sha256": "246d349aa381017bad020e860418936c0b0ca4157883c8e04dc03f0d959234e4"
+    },
+    {
+      "archive": "TL_1.안내로봇_4.안내로봇04_08.zip",
+      "bytes": 589346,
+      "sha256": "47c4bb31b05d76608395304b04c770185036b1701790565445dcf6ad667f9180"
+    },
+    {
+      "archive": "TL_1.안내로봇_4.안내로봇04_09.zip",
+      "bytes": 2518663,
+      "sha256": "7a7d06788f2ee88dd581eeac059efc5acc50c414ab20228bbf37279d3580ebf6"
+    },
+    {
+      "archive": "TL_1.안내로봇_4.안내로봇04_10.zip",
+      "bytes": 24572271,
+      "sha256": "e722b98022fcda5a4acd8dd7d739d5c0b6756066c65ef009f86485c1f71345a5"
+    },
+    {
+      "archive": "TL_1.안내로봇_4.안내로봇04_11.zip",
+      "bytes": 5548046,
+      "sha256": "254114651ed89110ac18c8c11c3cc000144ccb1744e0485d7885e2770b0aea0d"
+    },
+    {
+      "archive": "TL_1.안내로봇_5.안내로봇05_11.zip",
+      "bytes": 20786772,
+      "sha256": "43f6c02d42166ecbdf59017b08e26c5d5e5e25fbb5877bed523f139847e1d5ea"
+    },
+    {
+      "archive": "TL_1.안내로봇_6.안내로봇06_11.zip",
+      "bytes": 54666735,
+      "sha256": "1f488ae53299a627b3cc302a2214388b6a7425898f431d866e1dd7e84e5648fd"
+    },
+    {
+      "archive": "TL_1.안내로봇_7.안내로봇07_11.zip",
+      "bytes": 32546195,
+      "sha256": "406105c73abeb4d65e873e50e641423653dde3b18136b125e22431e150a0462b"
+    },
+    {
+      "archive": "TL_2.배송로봇_1.배송로봇01_09.zip",
+      "bytes": 1583857,
+      "sha256": "a73fd47d4a505b9f4f3cdcab0af524887d95f64f876aa3f3dd24231e532a6669"
+    },
+    {
+      "archive": "TL_2.배송로봇_1.배송로봇01_10.zip",
+      "bytes": 894153,
+      "sha256": "ffca00fe27d32d0bacb566e949c108780d2a4250ef8a192ea02cefc0f05bb6b9"
+    },
+    {
+      "archive": "TL_2.배송로봇_1.배송로봇01_11.zip",
+      "bytes": 49489824,
+      "sha256": "aca326c109dede3c74a3d01d17a38cc37181e315419ce5625740ede97be42805"
+    },
+    {
+      "archive": "TL_2.배송로봇_2.배송로봇02_09.zip",
+      "bytes": 1525356,
+      "sha256": "fa22e967826dbe760e6bd255af54b418f0a57094dc527586fc6e9a2d0da02738"
+    },
+    {
+      "archive": "TL_2.배송로봇_2.배송로봇02_10.zip",
+      "bytes": 10439304,
+      "sha256": "e4981508f1abee7c3c02e8eeb6aa907be810602c710b57f9334ddbdfa5f06d71"
+    },
+    {
+      "archive": "TL_2.배송로봇_2.배송로봇02_11.zip",
+      "bytes": 53853701,
+      "sha256": "96ad21131518b3a21d1544cea102c95e6f5102b7d31d025dd5cf8e736af490ce"
+    },
+    {
+      "archive": "TL_2.배송로봇_3.배송로봇03_09.zip",
+      "bytes": 2186197,
+      "sha256": "cfbd42927c40d67332addff1762e1b8958e9e5294a2c4c2f602572c424dbac20"
+    },
+    {
+      "archive": "TL_2.배송로봇_3.배송로봇03_10.zip",
+      "bytes": 14154926,
+      "sha256": "20750382b7d9c316b2b54c65d2270e5b8eea95674d9f45a6013493c75ad4266b"
+    },
+    {
+      "archive": "TL_2.배송로봇_3.배송로봇03_11.zip",
+      "bytes": 35430175,
+      "sha256": "5efc78bd21d5775e0a16e72c1ab87ae45b54d9c82f4a231d0217e0e026a14ccc"
+    },
+    {
+      "archive": "TL_2.배송로봇_4.배송로봇04_11.zip",
+      "bytes": 61402792,
+      "sha256": "ed953a42d621eab6240d7c549bc25ec1b0a0b5d33246c2fffd690eb834e61564"
+    },
+    {
+      "archive": "TL_3.청소로봇_1.청소로봇03_09.zip",
+      "bytes": 251067,
+      "sha256": "8f8bb122cbc370bee4f9b95c106bfc2335448249211f69340ff283292e2549bf"
+    },
+    {
+      "archive": "TL_3.청소로봇_1.청소로봇03_11.zip",
+      "bytes": 28868597,
+      "sha256": "eac1910e1211073621a0520925ef9b9c3d3036a7c7e100688dede85b956e08d1"
+    },
+    {
+      "archive": "TL_3.청소로봇_2.청소로봇05_09.zip",
+      "bytes": 212751,
+      "sha256": "f043210defa5a71cdfeb492d84d7241ba357110b1f41fc5c8382ccce8f8fa664"
+    },
+    {
+      "archive": "TL_3.청소로봇_2.청소로봇05_11.zip",
+      "bytes": 26977063,
+      "sha256": "8059d21a71e78836639e7d6f55bec8b1b1bfed16a08ee55c828869a3385ce5c9"
+    },
+    {
+      "archive": "TL_3.청소로봇_3.청소로봇06_09.zip",
+      "bytes": 222275,
+      "sha256": "fb71d26f78d9e11fff322fc89ce7b6431d7afa859cd132e6a87b7eca2fddd5b1"
+    },
+    {
+      "archive": "TL_3.청소로봇_3.청소로봇06_11.zip",
+      "bytes": 14558595,
+      "sha256": "4c4622510de175297757a7a5457a350810990b4ac5ef9cebcbea75737796f4cc"
+    },
+    {
+      "archive": "TL_3.청소로봇_4.청소로봇11_10.zip",
+      "bytes": 1881888,
+      "sha256": "08750d6b748516ba1c5e9617755bdc46fe8a3f92c5bd7f09d1aead116a8c6326"
+    },
+    {
+      "archive": "TL_3.청소로봇_4.청소로봇11_11.zip",
+      "bytes": 49092728,
+      "sha256": "0fe8a76d52968ad89b57efe12bf1b85d753b3d226f7a0f91222c197638d1ecb0"
+    },
+    {
+      "archive": "TL_3.청소로봇_5.청소로봇12_11.zip",
+      "bytes": 60937420,
+      "sha256": "39fae60b930695d26709e32db86c690a74e0ddca0d80ca4c26fc551e55cc08ac"
+    },
+    {
+      "archive": "TL_3.청소로봇_6.청소로봇13_11.zip",
+      "bytes": 48604136,
+      "sha256": "7fb62b68c6a930fb7c4c08a561f88bf94fdf84fb272095b1743af5f580755def"
+    },
+    {
+      "archive": "TL_4.서빙로봇_1.서빙로봇01_09.zip",
+      "bytes": 2347571,
+      "sha256": "58e38113b939d62606022a0eeb8af917bacf2d1d54be02aaefeeff83818a2067"
+    },
+    {
+      "archive": "TL_4.서빙로봇_1.서빙로봇01_10.zip",
+      "bytes": 3880237,
+      "sha256": "bcde7794713788b515db3568167e887a12b7127071a60d13fb2c78436ea6e3e2"
+    },
+    {
+      "archive": "TL_4.서빙로봇_1.서빙로봇01_11.zip",
+      "bytes": 43981503,
+      "sha256": "b37ce55e523bdf18b77a097253c26916b8e4dd2688f4c07554feee402fa95d49"
+    },
+    {
+      "archive": "TL_4.서빙로봇_2.서빙로봇02_10.zip",
+      "bytes": 17687382,
+      "sha256": "f52658c81819feb7735be966e16c89f39c31bdf54c509a720c35d3c9443c685d"
+    },
+    {
+      "archive": "TL_4.서빙로봇_2.서빙로봇02_11.zip",
+      "bytes": 88677677,
+      "sha256": "bf893e2a719e4f11a828c32949d82bcf51d9b352d81bbc4517e5190ec004fae2"
+    },
+    {
+      "archive": "TL_4.서빙로봇_3.서빙로봇03_10.zip",
+      "bytes": 22793766,
+      "sha256": "690a9233dc3197a4467ff1d2f9bb1c25913b06e2cbfa465e1b56b1b019d514ea"
+    },
+    {
+      "archive": "TL_4.서빙로봇_3.서빙로봇03_11.zip",
+      "bytes": 36772794,
+      "sha256": "3dce644ba85840974ec4145ae144b574266781ebfdfba85c040ef0367c5a9493"
+    },
+    {
+      "archive": "TL_5.물류로봇_1.물류로봇01_10.zip",
+      "bytes": 22152087,
+      "sha256": "ab0d08ad62b08702a79eda4c62d604d35b9ccf58b56fc75ac8628481afe4c92c"
+    },
+    {
+      "archive": "TL_5.물류로봇_1.물류로봇01_11.zip",
+      "bytes": 36843045,
+      "sha256": "26aad406f27eb2998c5aa343ab6d5ba6094cf776a9d188da706650737a8507e1"
+    },
+    {
+      "archive": "TL_5.물류로봇_2.물류로봇02_11.zip",
+      "bytes": 62394611,
+      "sha256": "39f3de421b47d2a73f2dbe2d7fc9cc0c5c24217d64912f50ec5580cf901e071e"
+    },
+    {
+      "archive": "TL_5.물류로봇_3.물류로봇03_11.zip",
+      "bytes": 52932623,
+      "sha256": "a2982b8602395f112e65ceed836dfa8e5d1f27184b8b34bb4291e8bb4d1430ae"
+    }
+  ],
+  "history_bound": {
+    "history_observations": 30,
+    "max_adjacent_gap_ns": 60000000000,
+    "history_span_upper_bound_ns": 1800000000000,
+    "basis": "declared_metadata_including_target_gap_not_independently_verified_history_times"
+  },
+  "archive_coverage": "entire_frozen_Training_manifest_streamed; only_declared_case_intervals_retained",
+  "max_raw_payload_bytes": 1610612736,
+  "descriptor_payload_bytes": 125995740,
+  "max_archives": 64,
+  "max_compressed_archive_bytes": 3221225472,
+  "max_json_bytes": 8388608,
+  "max_json_records": 1000000,
+  "max_candidates_per_case": 10000,
+  "max_retained_points_per_case": 31,
+  "source_archives_extracted": false,
+  "label_or_window_changed": false
+}
