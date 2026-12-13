@@ -1,0 +1,11 @@
+Predeclared four fits: numeric vs nominal context, splits 100/2026
+Fitting normal_all__sqrt_balanced: 618646 rows, 80 rounds
+Completed normal_all__sqrt_balanced: accuracy=0.909094, macro_f1=0.639874
+Fitting nominal_context__normal_all__sqrt_balanced: 618646 rows, 80 rounds
+Completed nominal_context__normal_all__sqrt_balanced: accuracy=0.907808, macro_f1=0.638801
+Fitting normal_all__sqrt_balanced: 628843 rows, 80 rounds
+Completed normal_all__sqrt_balanced: accuracy=0.965329, macro_f1=0.661094
+Fitting nominal_context__normal_all__sqrt_balanced: 628843 rows, 80 rounds
+Completed nominal_context__normal_all__sqrt_balanced: accuracy=0.95273, macro_f1=0.655103
+      369.63 real       698.71 user         5.20 sys
+time: sysctl kern.clockrate: Operation not permitted

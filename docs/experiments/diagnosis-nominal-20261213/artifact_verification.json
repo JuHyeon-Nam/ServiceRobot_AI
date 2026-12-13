@@ -1,0 +1,69 @@
+{
+  "schema": "servicerobot.diagnosis.nominal_artifacts.v1",
+  "verified_at_utc": "2026-12-13T07:10:38.755195+00:00",
+  "report_sha256": "d5ad22a401da12465a38369dd9c94315478856d812524fda63b83adf41eb9c97",
+  "code_commit": "eec75e4d10054de981d40ea8a0f03a59fa74840f",
+  "checks": [
+    {
+      "split_seed": 100,
+      "candidate_id": "normal_all__sqrt_balanced",
+      "model_sha256": "31235121f3f38c0d25f691f7ac61dd84322130f3f4abe6742cf07ff3de8a469c",
+      "model_hash_verified": true,
+      "model_feature_count": 249,
+      "boosting_iterations": 80,
+      "native_categorical_feature_indices": [],
+      "native_categorical_split_counts": {},
+      "model_file_bytes": 3389580
+    },
+    {
+      "split_seed": 100,
+      "candidate_id": "nominal_context__normal_all__sqrt_balanced",
+      "model_sha256": "09de32162babc3f7a6576b2483c28f23a3e699a6dad0b45215ead7e3b4fdd18c",
+      "model_hash_verified": true,
+      "model_feature_count": 249,
+      "boosting_iterations": 80,
+      "native_categorical_feature_indices": [
+        247,
+        248
+      ],
+      "native_categorical_split_counts": {
+        "248": 469,
+        "247": 445
+      },
+      "model_file_bytes": 3427838
+    },
+    {
+      "split_seed": 2026,
+      "candidate_id": "normal_all__sqrt_balanced",
+      "model_sha256": "05b915ff66edf7106798cfb5db10186b91760bf804b80dee98db0b14c7e367fc",
+      "model_hash_verified": true,
+      "model_feature_count": 249,
+      "boosting_iterations": 80,
+      "native_categorical_feature_indices": [],
+      "native_categorical_split_counts": {},
+      "model_file_bytes": 3131882
+    },
+    {
+      "split_seed": 2026,
+      "candidate_id": "nominal_context__normal_all__sqrt_balanced",
+      "model_sha256": "e667cc3ed8b35d54a261473ea25ba8ca2a049c2dd1b3d49fd93403c17b60596c",
+      "model_hash_verified": true,
+      "model_feature_count": 249,
+      "boosting_iterations": 80,
+      "native_categorical_feature_indices": [
+        247,
+        248
+      ],
+      "native_categorical_split_counts": {
+        "248": 405,
+        "247": 368
+      },
+      "model_file_bytes": 3196168
+    }
+  ],
+  "native_models_reloaded": 4,
+  "all_artifacts_matched": true,
+  "model_performance_recomputed": false,
+  "operating_model_read": false,
+  "scope": "native artifact structure and hashes only; no raw-data prediction recalculation"
+}
