@@ -1,0 +1,3184 @@
+{
+  "schema": "servicerobot.diagnosis.hierarchy_partition.v1",
+  "split": {
+    "split_seed": 2026,
+    "fit_assets": [
+      "물류로봇01",
+      "물류로봇02",
+      "물류로봇03",
+      "배송로봇01",
+      "배송로봇03",
+      "서빙로봇01",
+      "서빙로봇02",
+      "서빙로봇03",
+      "안내로봇01",
+      "안내로봇02",
+      "안내로봇03",
+      "안내로봇05",
+      "안내로봇07",
+      "청소로봇05",
+      "청소로봇06",
+      "청소로봇11",
+      "청소로봇12",
+      "청소로봇13"
+    ],
+    "holdout_assets": [
+      "배송로봇02",
+      "배송로봇04",
+      "안내로봇04",
+      "안내로봇06",
+      "청소로봇03"
+    ],
+    "fit_rows": 628843,
+    "holdout_rows": 178822,
+    "fit_index_sha256": "1e71bdd8746b91d99539c1bef4fbdae31000cc1b44de5e92fd98418885335fc3",
+    "holdout_index_sha256": "04d187854e6414d972d70dc1ec9d7d7de0ae4db50b81081e258564802b8d8ae5",
+    "holdout_support": {
+      "schema": "servicerobot.diagnosis.class_support.v1",
+      "class_order": [
+        "E-ENV-C",
+        "E-ENV-O",
+        "E-INF-A",
+        "E-INF-E",
+        "E-RBT-B",
+        "E-RBT-E",
+        "E-RBT-N",
+        "E-RBT-S",
+        "정상"
+      ],
+      "unit": "sensor_windows",
+      "policy": {
+        "min_rows_per_class": 20,
+        "min_assets_per_class": 2
+      },
+      "rows": 178822,
+      "assets": 5,
+      "per_class": {
+        "E-ENV-C": {
+          "rows": 3533,
+          "assets": 3
+        },
+        "E-ENV-O": {
+          "rows": 7307,
+          "assets": 4
+        },
+        "E-INF-A": {
+          "rows": 3147,
+          "assets": 1
+        },
+        "E-INF-E": {
+          "rows": 330,
+          "assets": 2
+        },
+        "E-RBT-B": {
+          "rows": 2629,
+          "assets": 3
+        },
+        "E-RBT-E": {
+          "rows": 3384,
+          "assets": 1
+        },
+        "E-RBT-N": {
+          "rows": 4,
+          "assets": 3
+        },
+        "E-RBT-S": {
+          "rows": 18,
+          "assets": 3
+        },
+        "정상": {
+          "rows": 158470,
+          "assets": 5
+        }
+      },
+      "sufficient_support": false,
+      "issues": [
+        {
+          "code": "insufficient_class_assets",
+          "class_name": "E-INF-A",
+          "actual": 1,
+          "minimum": 2
+        },
+        {
+          "code": "insufficient_class_assets",
+          "class_name": "E-RBT-E",
+          "actual": 1,
+          "minimum": 2
+        },
+        {
+          "code": "insufficient_class_rows",
+          "class_name": "E-RBT-N",
+          "actual": 4,
+          "minimum": 20
+        },
+        {
+          "code": "insufficient_class_rows",
+          "class_name": "E-RBT-S",
+          "actual": 18,
+          "minimum": 20
+        }
+      ],
+      "policy_basis": "declared_engineering_minima_not_statistical_power",
+      "limitations": [
+        "overlapping_windows_not_independent_failure_episodes",
+        "robot_identity_not_independently_verified",
+        "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+      ]
+    }
+  },
+  "models": [
+    {
+      "role": "flat",
+      "fit_rows": 628843,
+      "class_order": [
+        "E-ENV-C",
+        "E-ENV-O",
+        "E-INF-A",
+        "E-INF-E",
+        "E-RBT-B",
+        "E-RBT-E",
+        "E-RBT-N",
+        "E-RBT-S",
+        "정상"
+      ],
+      "fit_support": {
+        "E-ENV-C": {
+          "rows": 31633,
+          "assets": 13
+        },
+        "E-ENV-O": {
+          "rows": 43458,
+          "assets": 13
+        },
+        "E-INF-A": {
+          "rows": 1,
+          "assets": 1
+        },
+        "E-INF-E": {
+          "rows": 13943,
+          "assets": 2
+        },
+        "E-RBT-B": {
+          "rows": 9201,
+          "assets": 10
+        },
+        "E-RBT-E": {
+          "rows": 13193,
+          "assets": 13
+        },
+        "E-RBT-N": {
+          "rows": 20,
+          "assets": 10
+        },
+        "E-RBT-S": {
+          "rows": 114,
+          "assets": 8
+        },
+        "정상": {
+          "rows": 517280,
+          "assets": 18
+        }
+      },
+      "fit_index_sha256": "1e71bdd8746b91d99539c1bef4fbdae31000cc1b44de5e92fd98418885335fc3",
+      "fit_labels_sha256": "a2aeec5eaeecaf10a6ce7a2c39207d5d2650a164798c5d0bcb97ff3884aca6b9",
+      "sample_weight": {
+        "mode": "sqrt_balanced",
+        "source": "this_head_fit_labels_only",
+        "min": 0.6073839389343915,
+        "max": 16.526324901552513,
+        "mean": 1.0,
+        "sha256": "086d22696753f91ddb725c9521f370ed69c809c096148d96e5ab2efe17af6285"
+      },
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8,
+        "importance_type": "split",
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 80,
+        "n_jobs": 2,
+        "num_leaves": 63,
+        "objective": "multiclass",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "metric": "None",
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "actual_iterations": 80,
+      "model_file": "flat.lgb.txt",
+      "model_sha256": "05b915ff66edf7106798cfb5db10186b91760bf804b80dee98db0b14c7e367fc",
+      "elapsed_sec": 96.6634
+    },
+    {
+      "role": "binary",
+      "fit_rows": 628843,
+      "class_order": [
+        "정상",
+        "고장"
+      ],
+      "fit_support": {
+        "정상": {
+          "rows": 517280,
+          "assets": 18
+        },
+        "고장": {
+          "rows": 111563,
+          "assets": 15
+        }
+      },
+      "fit_index_sha256": "1e71bdd8746b91d99539c1bef4fbdae31000cc1b44de5e92fd98418885335fc3",
+      "fit_labels_sha256": "9df76bdec6b31959f3385620d554ee2c325a9b483232801a898a81b1301a2f35",
+      "sample_weight": {
+        "mode": "sqrt_balanced",
+        "source": "this_head_fit_labels_only",
+        "min": 0.8301474265459227,
+        "max": 1.7875490906153946,
+        "mean": 1.0,
+        "sha256": "f5abfae332827ef75336e3a4b4f8eb9c6ea169e25c41ad137972ed4d601dda1d"
+      },
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8,
+        "importance_type": "split",
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 80,
+        "n_jobs": 2,
+        "num_leaves": 63,
+        "objective": "binary",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "metric": "None",
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "actual_iterations": 80,
+      "model_file": "binary.lgb.txt",
+      "model_sha256": "62db3086712b23e461400ab59eeda45a56d824061e20c9a47622b79d4d17b188",
+      "elapsed_sec": 14.6226
+    },
+    {
+      "role": "fault_type",
+      "fit_rows": 111563,
+      "class_order": [
+        "E-ENV-C",
+        "E-ENV-O",
+        "E-INF-A",
+        "E-INF-E",
+        "E-RBT-B",
+        "E-RBT-E",
+        "E-RBT-N",
+        "E-RBT-S"
+      ],
+      "fit_support": {
+        "E-ENV-C": {
+          "rows": 31633,
+          "assets": 13
+        },
+        "E-ENV-O": {
+          "rows": 43458,
+          "assets": 13
+        },
+        "E-INF-A": {
+          "rows": 1,
+          "assets": 1
+        },
+        "E-INF-E": {
+          "rows": 13943,
+          "assets": 2
+        },
+        "E-RBT-B": {
+          "rows": 9201,
+          "assets": 10
+        },
+        "E-RBT-E": {
+          "rows": 13193,
+          "assets": 13
+        },
+        "E-RBT-N": {
+          "rows": 20,
+          "assets": 10
+        },
+        "E-RBT-S": {
+          "rows": 114,
+          "assets": 8
+        }
+      },
+      "fit_index_sha256": "c7ede62b324a44631656c79771805778b706b8fd50c376caaa125ca4febc7d6e",
+      "fit_labels_sha256": "a2f7112935a2915cc25b28bf3ef728134d5ba640f91b62d278820270ae71aa36",
+      "sample_weight": {
+        "mode": "sqrt_balanced",
+        "source": "this_head_fit_labels_only",
+        "min": 0.7365113576449354,
+        "max": 13.001672357656606,
+        "mean": 1.0,
+        "sha256": "ec9433905632162352bb01a0ec4b0d3893d25c52ce2ec629dd83d96de5f7decf"
+      },
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8,
+        "importance_type": "split",
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 80,
+        "n_jobs": 2,
+        "num_leaves": 63,
+        "objective": "multiclass",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "metric": "None",
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "actual_iterations": 80,
+      "model_file": "fault_type.lgb.txt",
+      "model_sha256": "85c94185736b783593bc8c2a1755ae51cb3d289f28c06724e5cba42aacc127c7",
+      "elapsed_sec": 16.2132
+    }
+  ],
+  "contract": {
+    "schema": "servicerobot.diagnosis.hierarchy_contract.v1",
+    "class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S",
+      "정상"
+    ],
+    "normal_index": 8,
+    "binary_class_order": [
+      "정상",
+      "고장"
+    ],
+    "fault_local_to_global": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fault_class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S"
+    ],
+    "fusion": "soft_joint_product",
+    "decision": "argmax_original_class_order",
+    "input_features": 249,
+    "feature_policy": "full_numeric",
+    "window_contract": "30_observations_before_target_context_at_target",
+    "score_semantics": "uncalibrated_weighted_head_joint_scores",
+    "calibration_fitted": false,
+    "serving_contract_modified": false
+  },
+  "flat_metrics": {
+    "rows": 178822,
+    "accuracy": 0.965329,
+    "macro_f1": 0.661094,
+    "normal_false_alarm_rate": 0.012791,
+    "fault_miss_rate": 0.173251,
+    "log_loss": 0.289418,
+    "ece_10_bins": 0.004565,
+    "calibration_bins": [
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "rows": 165,
+        "mean_confidence": 0.492914,
+        "accuracy": 0.357576
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6000000000000001,
+        "rows": 1551,
+        "mean_confidence": 0.553076,
+        "accuracy": 0.544165
+      },
+      {
+        "lower": 0.6000000000000001,
+        "upper": 0.7000000000000001,
+        "rows": 3122,
+        "mean_confidence": 0.65754,
+        "accuracy": 0.646381
+      },
+      {
+        "lower": 0.7000000000000001,
+        "upper": 0.8,
+        "rows": 6732,
+        "mean_confidence": 0.753995,
+        "accuracy": 0.821301
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "rows": 7750,
+        "mean_confidence": 0.851708,
+        "accuracy": 0.866581
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "rows": 159502,
+        "mean_confidence": 0.986063,
+        "accuracy": 0.987173
+      }
+    ],
+    "class_coverage": 9,
+    "per_class": {
+      "E-ENV-C": {
+        "precision": 0.9556722076407116,
+        "recall": 0.927540333993773,
+        "f1-score": 0.9413961505314565,
+        "support": 3533.0
+      },
+      "E-ENV-O": {
+        "precision": 0.9511043200444507,
+        "recall": 0.9370466675790338,
+        "f1-score": 0.9440231628291741,
+        "support": 7307.0
+      },
+      "E-INF-A": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3147.0
+      },
+      "E-INF-E": {
+        "precision": 0.06517775752051048,
+        "recall": 0.43333333333333335,
+        "f1-score": 0.1133122028526149,
+        "support": 330.0
+      },
+      "E-RBT-B": {
+        "precision": 0.9783029833397908,
+        "recall": 0.9604412324077596,
+        "f1-score": 0.9692898272552783,
+        "support": 2629.0
+      },
+      "E-RBT-E": {
+        "precision": 0.998819013876587,
+        "recall": 0.9997044917257684,
+        "f1-score": 0.9992615566386058,
+        "support": 3384.0
+      },
+      "E-RBT-N": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "E-RBT-S": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 18.0
+      },
+      "정상": {
+        "precision": 0.9779582294069475,
+        "recall": 0.9872089354451947,
+        "f1-score": 0.982561809326119,
+        "support": 158470.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3277,
+        22,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        220
+      ],
+      [
+        0,
+        6847,
+        0,
+        0,
+        38,
+        2,
+        0,
+        0,
+        420
+      ],
+      [
+        0,
+        4,
+        0,
+        502,
+        0,
+        2,
+        0,
+        0,
+        2639
+      ],
+      [
+        0,
+        5,
+        0,
+        143,
+        0,
+        0,
+        0,
+        0,
+        182
+      ],
+      [
+        12,
+        27,
+        0,
+        0,
+        2525,
+        0,
+        0,
+        0,
+        65
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        3383,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        15,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        139,
+        278,
+        0,
+        1549,
+        2,
+        0,
+        0,
+        59,
+        156443
+      ]
+    ],
+    "class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S",
+      "정상"
+    ],
+    "asset_error_analysis": {
+      "schema": "servicerobot.diagnosis.asset_errors.v1",
+      "class_order": [
+        "E-ENV-C",
+        "E-ENV-O",
+        "E-INF-A",
+        "E-INF-E",
+        "E-RBT-B",
+        "E-RBT-E",
+        "E-RBT-N",
+        "E-RBT-S",
+        "정상"
+      ],
+      "unit": "sensor_windows",
+      "grouping": "dataset_robot_id",
+      "used_for_selection": false,
+      "asset_count": 5,
+      "overall": {
+        "rows": 178822,
+        "correct_rows": 172622,
+        "accuracy": 0.965329,
+        "normal_rows": 158470,
+        "normal_false_alarm_rows": 2027,
+        "normal_false_alarm_rate": 0.012791,
+        "fault_rows": 20352,
+        "fault_miss_rows": 3526,
+        "fault_miss_rate": 0.173251,
+        "class_support": {
+          "E-ENV-C": 3533,
+          "E-ENV-O": 7307,
+          "E-INF-A": 3147,
+          "E-INF-E": 330,
+          "E-RBT-B": 2629,
+          "E-RBT-E": 3384,
+          "E-RBT-N": 4,
+          "E-RBT-S": 18,
+          "정상": 158470
+        },
+        "fault_misses_by_class": {
+          "E-ENV-C": {
+            "actual_rows": 3533,
+            "missed_as_normal_rows": 220,
+            "miss_rate": 0.06227
+          },
+          "E-ENV-O": {
+            "actual_rows": 7307,
+            "missed_as_normal_rows": 420,
+            "miss_rate": 0.057479
+          },
+          "E-INF-A": {
+            "actual_rows": 3147,
+            "missed_as_normal_rows": 2639,
+            "miss_rate": 0.838576
+          },
+          "E-INF-E": {
+            "actual_rows": 330,
+            "missed_as_normal_rows": 182,
+            "miss_rate": 0.551515
+          },
+          "E-RBT-B": {
+            "actual_rows": 2629,
+            "missed_as_normal_rows": 65,
+            "miss_rate": 0.024724
+          },
+          "E-RBT-E": {
+            "actual_rows": 3384,
+            "missed_as_normal_rows": 0,
+            "miss_rate": 0.0
+          },
+          "E-RBT-N": {
+            "actual_rows": 4,
+            "missed_as_normal_rows": 0,
+            "miss_rate": 0.0
+          },
+          "E-RBT-S": {
+            "actual_rows": 18,
+            "missed_as_normal_rows": 0,
+            "miss_rate": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3277,
+            22,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            220
+          ],
+          [
+            0,
+            6847,
+            0,
+            0,
+            38,
+            2,
+            0,
+            0,
+            420
+          ],
+          [
+            0,
+            4,
+            0,
+            502,
+            0,
+            2,
+            0,
+            0,
+            2639
+          ],
+          [
+            0,
+            5,
+            0,
+            143,
+            0,
+            0,
+            0,
+            0,
+            182
+          ],
+          [
+            12,
+            27,
+            0,
+            0,
+            2525,
+            0,
+            0,
+            0,
+            65
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            3383,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            1,
+            15,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            139,
+            278,
+            0,
+            1549,
+            2,
+            0,
+            0,
+            59,
+            156443
+          ]
+        ]
+      },
+      "per_asset": {
+        "배송로봇02": {
+          "rows": 48197,
+          "correct_rows": 43446,
+          "accuracy": 0.901425,
+          "normal_rows": 44633,
+          "normal_false_alarm_rows": 1549,
+          "normal_false_alarm_rate": 0.034705,
+          "fault_rows": 3564,
+          "fault_miss_rows": 2694,
+          "fault_miss_rate": 0.755892,
+          "class_support": {
+            "E-ENV-C": 0,
+            "E-ENV-O": 2,
+            "E-INF-A": 3147,
+            "E-INF-E": 196,
+            "E-RBT-B": 218,
+            "E-RBT-E": 0,
+            "E-RBT-N": 1,
+            "E-RBT-S": 0,
+            "정상": 44633
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-ENV-O": {
+              "actual_rows": 2,
+              "missed_as_normal_rows": 1,
+              "miss_rate": 0.5
+            },
+            "E-INF-A": {
+              "actual_rows": 3147,
+              "missed_as_normal_rows": 2639,
+              "miss_rate": 0.838576
+            },
+            "E-INF-E": {
+              "actual_rows": 196,
+              "missed_as_normal_rows": 53,
+              "miss_rate": 0.270408
+            },
+            "E-RBT-B": {
+              "actual_rows": 218,
+              "missed_as_normal_rows": 1,
+              "miss_rate": 0.004587
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 1,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            },
+            "E-RBT-S": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              502,
+              0,
+              2,
+              0,
+              0,
+              2639
+            ],
+            [
+              0,
+              0,
+              0,
+              143,
+              0,
+              0,
+              0,
+              0,
+              53
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              217,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1549,
+              0,
+              0,
+              0,
+              0,
+              43084
+            ]
+          ]
+        },
+        "배송로봇04": {
+          "rows": 43428,
+          "correct_rows": 43066,
+          "accuracy": 0.991664,
+          "normal_rows": 35978,
+          "normal_false_alarm_rows": 96,
+          "normal_false_alarm_rate": 0.002668,
+          "fault_rows": 7450,
+          "fault_miss_rows": 236,
+          "fault_miss_rate": 0.031678,
+          "class_support": {
+            "E-ENV-C": 1233,
+            "E-ENV-O": 2642,
+            "E-INF-A": 0,
+            "E-INF-E": 134,
+            "E-RBT-B": 52,
+            "E-RBT-E": 3384,
+            "E-RBT-N": 2,
+            "E-RBT-S": 3,
+            "정상": 35978
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 1233,
+              "missed_as_normal_rows": 36,
+              "miss_rate": 0.029197
+            },
+            "E-ENV-O": {
+              "actual_rows": 2642,
+              "missed_as_normal_rows": 55,
+              "miss_rate": 0.020818
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 134,
+              "missed_as_normal_rows": 129,
+              "miss_rate": 0.962687
+            },
+            "E-RBT-B": {
+              "actual_rows": 52,
+              "missed_as_normal_rows": 16,
+              "miss_rate": 0.307692
+            },
+            "E-RBT-E": {
+              "actual_rows": 3384,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            },
+            "E-RBT-N": {
+              "actual_rows": 2,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            },
+            "E-RBT-S": {
+              "actual_rows": 3,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              1178,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              36
+            ],
+            [
+              0,
+              2585,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              55
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              36,
+              0,
+              0,
+              0,
+              16
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              3383,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              17,
+              30,
+              0,
+              0,
+              1,
+              0,
+              0,
+              48,
+              35882
+            ]
+          ]
+        },
+        "안내로봇04": {
+          "rows": 25008,
+          "correct_rows": 24960,
+          "accuracy": 0.998081,
+          "normal_rows": 24654,
+          "normal_false_alarm_rows": 22,
+          "normal_false_alarm_rate": 0.000892,
+          "fault_rows": 354,
+          "fault_miss_rows": 25,
+          "fault_miss_rate": 0.070621,
+          "class_support": {
+            "E-ENV-C": 20,
+            "E-ENV-O": 333,
+            "E-INF-A": 0,
+            "E-INF-E": 0,
+            "E-RBT-B": 0,
+            "E-RBT-E": 0,
+            "E-RBT-N": 0,
+            "E-RBT-S": 1,
+            "정상": 24654
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 20,
+              "missed_as_normal_rows": 3,
+              "miss_rate": 0.15
+            },
+            "E-ENV-O": {
+              "actual_rows": 333,
+              "missed_as_normal_rows": 22,
+              "miss_rate": 0.066066
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-B": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-S": {
+              "actual_rows": 1,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              311,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              22
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              24632
+            ]
+          ]
+        },
+        "안내로봇06": {
+          "rows": 38303,
+          "correct_rows": 37275,
+          "accuracy": 0.973161,
+          "normal_rows": 29319,
+          "normal_false_alarm_rows": 349,
+          "normal_false_alarm_rate": 0.011904,
+          "fault_rows": 8984,
+          "fault_miss_rows": 571,
+          "fault_miss_rate": 0.063557,
+          "class_support": {
+            "E-ENV-C": 2280,
+            "E-ENV-O": 4330,
+            "E-INF-A": 0,
+            "E-INF-E": 0,
+            "E-RBT-B": 2359,
+            "E-RBT-E": 0,
+            "E-RBT-N": 1,
+            "E-RBT-S": 14,
+            "정상": 29319
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 2280,
+              "missed_as_normal_rows": 181,
+              "miss_rate": 0.079386
+            },
+            "E-ENV-O": {
+              "actual_rows": 4330,
+              "missed_as_normal_rows": 342,
+              "miss_rate": 0.078984
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-B": {
+              "actual_rows": 2359,
+              "missed_as_normal_rows": 48,
+              "miss_rate": 0.020348
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 1,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            },
+            "E-RBT-S": {
+              "actual_rows": 14,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              2082,
+              3,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              181
+            ],
+            [
+              0,
+              3950,
+              0,
+              0,
+              38,
+              0,
+              0,
+              0,
+              342
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              27,
+              0,
+              0,
+              2272,
+              0,
+              0,
+              0,
+              48
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              119,
+              229,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              28970
+            ]
+          ]
+        },
+        "청소로봇03": {
+          "rows": 23886,
+          "correct_rows": 23875,
+          "accuracy": 0.999539,
+          "normal_rows": 23886,
+          "normal_false_alarm_rows": 11,
+          "normal_false_alarm_rate": 0.000461,
+          "fault_rows": 0,
+          "fault_miss_rows": 0,
+          "fault_miss_rate": null,
+          "class_support": {
+            "E-ENV-C": 0,
+            "E-ENV-O": 0,
+            "E-INF-A": 0,
+            "E-INF-E": 0,
+            "E-RBT-B": 0,
+            "E-RBT-E": 0,
+            "E-RBT-N": 0,
+            "E-RBT-S": 0,
+            "정상": 23886
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-ENV-O": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-B": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-S": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              23875
+            ]
+          ]
+        }
+      },
+      "assets_with_fault_misses": 4,
+      "assets_with_normal_false_alarms": 5,
+      "limitations": [
+        "window_counts_not_independent_failure_episodes",
+        "robot_ids_not_independently_verified",
+        "descriptive_not_causal_or_significance_test"
+      ]
+    }
+  },
+  "hierarchical_metrics": {
+    "rows": 178822,
+    "accuracy": 0.970882,
+    "macro_f1": 0.629894,
+    "normal_false_alarm_rate": 0.006153,
+    "fault_miss_rate": 0.191824,
+    "log_loss": 0.307716,
+    "ece_10_bins": 0.022812,
+    "calibration_bins": [
+      {
+        "lower": 0.4,
+        "upper": 0.5,
+        "rows": 89,
+        "mean_confidence": 0.492187,
+        "accuracy": 0.370787
+      },
+      {
+        "lower": 0.5,
+        "upper": 0.6000000000000001,
+        "rows": 2451,
+        "mean_confidence": 0.549157,
+        "accuracy": 0.52142
+      },
+      {
+        "lower": 0.6000000000000001,
+        "upper": 0.7000000000000001,
+        "rows": 2137,
+        "mean_confidence": 0.653649,
+        "accuracy": 0.787553
+      },
+      {
+        "lower": 0.7000000000000001,
+        "upper": 0.8,
+        "rows": 5591,
+        "mean_confidence": 0.758351,
+        "accuracy": 0.859417
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "rows": 16647,
+        "mean_confidence": 0.854778,
+        "accuracy": 0.919745
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "rows": 151907,
+        "mean_confidence": 0.977158,
+        "accuracy": 0.990771
+      }
+    ],
+    "class_coverage": 9,
+    "per_class": {
+      "E-ENV-C": {
+        "precision": 0.9561531715872552,
+        "recall": 0.925842060571752,
+        "f1-score": 0.9407535231521427,
+        "support": 3533.0
+      },
+      "E-ENV-O": {
+        "precision": 0.9506944444444444,
+        "recall": 0.9367729574380731,
+        "f1-score": 0.9436823602398842,
+        "support": 7307.0
+      },
+      "E-INF-A": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3147.0
+      },
+      "E-INF-E": {
+        "precision": 0.11483253588516747,
+        "recall": 0.2909090909090909,
+        "f1-score": 0.1646655231560892,
+        "support": 330.0
+      },
+      "E-RBT-B": {
+        "precision": 0.9790454016298021,
+        "recall": 0.9596804868771396,
+        "f1-score": 0.9692662312716097,
+        "support": 2629.0
+      },
+      "E-RBT-E": {
+        "precision": 0.998819013876587,
+        "recall": 0.9997044917257684,
+        "f1-score": 0.9992615566386058,
+        "support": 3384.0
+      },
+      "E-RBT-N": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 4.0
+      },
+      "E-RBT-S": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 18.0
+      },
+      "정상": {
+        "precision": 0.9758114982125045,
+        "recall": 0.9938474159146842,
+        "f1-score": 0.9847468807543088,
+        "support": 158470.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3271,
+        22,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        226
+      ],
+      [
+        0,
+        6845,
+        0,
+        0,
+        37,
+        2,
+        0,
+        0,
+        423
+      ],
+      [
+        0,
+        4,
+        0,
+        182,
+        0,
+        2,
+        0,
+        0,
+        2959
+      ],
+      [
+        0,
+        5,
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        229
+      ],
+      [
+        12,
+        29,
+        0,
+        0,
+        2523,
+        0,
+        0,
+        0,
+        65
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        3383,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2
+      ],
+      [
+        1,
+        15,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        137,
+        279,
+        0,
+        558,
+        1,
+        0,
+        0,
+        0,
+        157495
+      ]
+    ],
+    "class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S",
+      "정상"
+    ],
+    "asset_error_analysis": {
+      "schema": "servicerobot.diagnosis.asset_errors.v1",
+      "class_order": [
+        "E-ENV-C",
+        "E-ENV-O",
+        "E-INF-A",
+        "E-INF-E",
+        "E-RBT-B",
+        "E-RBT-E",
+        "E-RBT-N",
+        "E-RBT-S",
+        "정상"
+      ],
+      "unit": "sensor_windows",
+      "grouping": "dataset_robot_id",
+      "used_for_selection": false,
+      "asset_count": 5,
+      "overall": {
+        "rows": 178822,
+        "correct_rows": 173615,
+        "accuracy": 0.970882,
+        "normal_rows": 158470,
+        "normal_false_alarm_rows": 975,
+        "normal_false_alarm_rate": 0.006153,
+        "fault_rows": 20352,
+        "fault_miss_rows": 3904,
+        "fault_miss_rate": 0.191824,
+        "class_support": {
+          "E-ENV-C": 3533,
+          "E-ENV-O": 7307,
+          "E-INF-A": 3147,
+          "E-INF-E": 330,
+          "E-RBT-B": 2629,
+          "E-RBT-E": 3384,
+          "E-RBT-N": 4,
+          "E-RBT-S": 18,
+          "정상": 158470
+        },
+        "fault_misses_by_class": {
+          "E-ENV-C": {
+            "actual_rows": 3533,
+            "missed_as_normal_rows": 226,
+            "miss_rate": 0.063968
+          },
+          "E-ENV-O": {
+            "actual_rows": 7307,
+            "missed_as_normal_rows": 423,
+            "miss_rate": 0.05789
+          },
+          "E-INF-A": {
+            "actual_rows": 3147,
+            "missed_as_normal_rows": 2959,
+            "miss_rate": 0.940261
+          },
+          "E-INF-E": {
+            "actual_rows": 330,
+            "missed_as_normal_rows": 229,
+            "miss_rate": 0.693939
+          },
+          "E-RBT-B": {
+            "actual_rows": 2629,
+            "missed_as_normal_rows": 65,
+            "miss_rate": 0.024724
+          },
+          "E-RBT-E": {
+            "actual_rows": 3384,
+            "missed_as_normal_rows": 0,
+            "miss_rate": 0.0
+          },
+          "E-RBT-N": {
+            "actual_rows": 4,
+            "missed_as_normal_rows": 2,
+            "miss_rate": 0.5
+          },
+          "E-RBT-S": {
+            "actual_rows": 18,
+            "missed_as_normal_rows": 0,
+            "miss_rate": 0.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3271,
+            22,
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            226
+          ],
+          [
+            0,
+            6845,
+            0,
+            0,
+            37,
+            2,
+            0,
+            0,
+            423
+          ],
+          [
+            0,
+            4,
+            0,
+            182,
+            0,
+            2,
+            0,
+            0,
+            2959
+          ],
+          [
+            0,
+            5,
+            0,
+            96,
+            0,
+            0,
+            0,
+            0,
+            229
+          ],
+          [
+            12,
+            29,
+            0,
+            0,
+            2523,
+            0,
+            0,
+            0,
+            65
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            3383,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            1,
+            15,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            137,
+            279,
+            0,
+            558,
+            1,
+            0,
+            0,
+            0,
+            157495
+          ]
+        ]
+      },
+      "per_asset": {
+        "배송로봇02": {
+          "rows": 48197,
+          "correct_rows": 44389,
+          "accuracy": 0.920991,
+          "normal_rows": 44633,
+          "normal_false_alarm_rows": 558,
+          "normal_false_alarm_rate": 0.012502,
+          "fault_rows": 3564,
+          "fault_miss_rows": 3062,
+          "fault_miss_rate": 0.859147,
+          "class_support": {
+            "E-ENV-C": 0,
+            "E-ENV-O": 2,
+            "E-INF-A": 3147,
+            "E-INF-E": 196,
+            "E-RBT-B": 218,
+            "E-RBT-E": 0,
+            "E-RBT-N": 1,
+            "E-RBT-S": 0,
+            "정상": 44633
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-ENV-O": {
+              "actual_rows": 2,
+              "missed_as_normal_rows": 1,
+              "miss_rate": 0.5
+            },
+            "E-INF-A": {
+              "actual_rows": 3147,
+              "missed_as_normal_rows": 2959,
+              "miss_rate": 0.940261
+            },
+            "E-INF-E": {
+              "actual_rows": 196,
+              "missed_as_normal_rows": 100,
+              "miss_rate": 0.510204
+            },
+            "E-RBT-B": {
+              "actual_rows": 218,
+              "missed_as_normal_rows": 1,
+              "miss_rate": 0.004587
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 1,
+              "missed_as_normal_rows": 1,
+              "miss_rate": 1.0
+            },
+            "E-RBT-S": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              0,
+              182,
+              0,
+              2,
+              0,
+              0,
+              2959
+            ],
+            [
+              0,
+              0,
+              0,
+              96,
+              0,
+              0,
+              0,
+              0,
+              100
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              217,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              558,
+              0,
+              0,
+              0,
+              0,
+              44075
+            ]
+          ]
+        },
+        "배송로봇04": {
+          "rows": 43428,
+          "correct_rows": 43107,
+          "accuracy": 0.992608,
+          "normal_rows": 35978,
+          "normal_false_alarm_rows": 46,
+          "normal_false_alarm_rate": 0.001279,
+          "fault_rows": 7450,
+          "fault_miss_rows": 245,
+          "fault_miss_rate": 0.032886,
+          "class_support": {
+            "E-ENV-C": 1233,
+            "E-ENV-O": 2642,
+            "E-INF-A": 0,
+            "E-INF-E": 134,
+            "E-RBT-B": 52,
+            "E-RBT-E": 3384,
+            "E-RBT-N": 2,
+            "E-RBT-S": 3,
+            "정상": 35978
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 1233,
+              "missed_as_normal_rows": 42,
+              "miss_rate": 0.034063
+            },
+            "E-ENV-O": {
+              "actual_rows": 2642,
+              "missed_as_normal_rows": 58,
+              "miss_rate": 0.021953
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 134,
+              "missed_as_normal_rows": 129,
+              "miss_rate": 0.962687
+            },
+            "E-RBT-B": {
+              "actual_rows": 52,
+              "missed_as_normal_rows": 16,
+              "miss_rate": 0.307692
+            },
+            "E-RBT-E": {
+              "actual_rows": 3384,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            },
+            "E-RBT-N": {
+              "actual_rows": 2,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            },
+            "E-RBT-S": {
+              "actual_rows": 3,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              1172,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              42
+            ],
+            [
+              0,
+              2582,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              58
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              129
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              36,
+              0,
+              0,
+              0,
+              16
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              3383,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              15,
+              30,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              35932
+            ]
+          ]
+        },
+        "안내로봇04": {
+          "rows": 25008,
+          "correct_rows": 24960,
+          "accuracy": 0.998081,
+          "normal_rows": 24654,
+          "normal_false_alarm_rows": 22,
+          "normal_false_alarm_rate": 0.000892,
+          "fault_rows": 354,
+          "fault_miss_rows": 25,
+          "fault_miss_rate": 0.070621,
+          "class_support": {
+            "E-ENV-C": 20,
+            "E-ENV-O": 333,
+            "E-INF-A": 0,
+            "E-INF-E": 0,
+            "E-RBT-B": 0,
+            "E-RBT-E": 0,
+            "E-RBT-N": 0,
+            "E-RBT-S": 1,
+            "정상": 24654
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 20,
+              "missed_as_normal_rows": 3,
+              "miss_rate": 0.15
+            },
+            "E-ENV-O": {
+              "actual_rows": 333,
+              "missed_as_normal_rows": 22,
+              "miss_rate": 0.066066
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-B": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-S": {
+              "actual_rows": 1,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              311,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              22
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              24632
+            ]
+          ]
+        },
+        "안내로봇06": {
+          "rows": 38303,
+          "correct_rows": 37273,
+          "accuracy": 0.973109,
+          "normal_rows": 29319,
+          "normal_false_alarm_rows": 349,
+          "normal_false_alarm_rate": 0.011904,
+          "fault_rows": 8984,
+          "fault_miss_rows": 572,
+          "fault_miss_rate": 0.063669,
+          "class_support": {
+            "E-ENV-C": 2280,
+            "E-ENV-O": 4330,
+            "E-INF-A": 0,
+            "E-INF-E": 0,
+            "E-RBT-B": 2359,
+            "E-RBT-E": 0,
+            "E-RBT-N": 1,
+            "E-RBT-S": 14,
+            "정상": 29319
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 2280,
+              "missed_as_normal_rows": 181,
+              "miss_rate": 0.079386
+            },
+            "E-ENV-O": {
+              "actual_rows": 4330,
+              "missed_as_normal_rows": 342,
+              "miss_rate": 0.078984
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-B": {
+              "actual_rows": 2359,
+              "missed_as_normal_rows": 48,
+              "miss_rate": 0.020348
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 1,
+              "missed_as_normal_rows": 1,
+              "miss_rate": 1.0
+            },
+            "E-RBT-S": {
+              "actual_rows": 14,
+              "missed_as_normal_rows": 0,
+              "miss_rate": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              2082,
+              3,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              181
+            ],
+            [
+              0,
+              3951,
+              0,
+              0,
+              37,
+              0,
+              0,
+              0,
+              342
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              29,
+              0,
+              0,
+              2270,
+              0,
+              0,
+              0,
+              48
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              119,
+              230,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              28970
+            ]
+          ]
+        },
+        "청소로봇03": {
+          "rows": 23886,
+          "correct_rows": 23886,
+          "accuracy": 1.0,
+          "normal_rows": 23886,
+          "normal_false_alarm_rows": 0,
+          "normal_false_alarm_rate": 0.0,
+          "fault_rows": 0,
+          "fault_miss_rows": 0,
+          "fault_miss_rate": null,
+          "class_support": {
+            "E-ENV-C": 0,
+            "E-ENV-O": 0,
+            "E-INF-A": 0,
+            "E-INF-E": 0,
+            "E-RBT-B": 0,
+            "E-RBT-E": 0,
+            "E-RBT-N": 0,
+            "E-RBT-S": 0,
+            "정상": 23886
+          },
+          "fault_misses_by_class": {
+            "E-ENV-C": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-ENV-O": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-A": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-INF-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-B": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-E": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-N": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            },
+            "E-RBT-S": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              23886
+            ]
+          ]
+        }
+      },
+      "assets_with_fault_misses": 4,
+      "assets_with_normal_false_alarms": 4,
+      "limitations": [
+        "window_counts_not_independent_failure_episodes",
+        "robot_ids_not_independently_verified",
+        "descriptive_not_causal_or_significance_test"
+      ]
+    }
+  },
+  "binary_metrics": {
+    "rows": 178822,
+    "accuracy": 0.97271,
+    "macro_f1": 0.927851,
+    "normal_false_alarm_rate": 0.006291,
+    "fault_miss_rate": 0.190792,
+    "log_loss": 0.099079,
+    "ece_10_bins": 0.022582,
+    "calibration_bins": [
+      {
+        "lower": 0.5,
+        "upper": 0.6000000000000001,
+        "rows": 2470,
+        "mean_confidence": 0.550312,
+        "accuracy": 0.58502
+      },
+      {
+        "lower": 0.6000000000000001,
+        "upper": 0.7000000000000001,
+        "rows": 2133,
+        "mean_confidence": 0.653163,
+        "accuracy": 0.783872
+      },
+      {
+        "lower": 0.7000000000000001,
+        "upper": 0.8,
+        "rows": 5507,
+        "mean_confidence": 0.75835,
+        "accuracy": 0.858907
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "rows": 16352,
+        "mean_confidence": 0.854683,
+        "accuracy": 0.919765
+      },
+      {
+        "lower": 0.9,
+        "upper": 1.0,
+        "rows": 152360,
+        "mean_confidence": 0.977943,
+        "accuracy": 0.991435
+      }
+    ],
+    "class_coverage": 2,
+    "per_class": {
+      "정상": {
+        "precision": 0.9759351991868911,
+        "recall": 0.9937085883763488,
+        "f1-score": 0.9847417033011701,
+        "support": 158470.0
+      },
+      "고장": {
+        "precision": 0.9429176686133058,
+        "recall": 0.8092079402515723,
+        "f1-score": 0.8709609180813369,
+        "support": 20352.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        157473,
+        997
+      ],
+      [
+        3883,
+        16469
+      ]
+    ],
+    "class_order": [
+      "정상",
+      "고장"
+    ],
+    "asset_error_analysis": {
+      "schema": "servicerobot.diagnosis.asset_errors.v1",
+      "class_order": [
+        "정상",
+        "고장"
+      ],
+      "unit": "sensor_windows",
+      "grouping": "dataset_robot_id",
+      "used_for_selection": false,
+      "asset_count": 5,
+      "overall": {
+        "rows": 178822,
+        "correct_rows": 173942,
+        "accuracy": 0.97271,
+        "normal_rows": 158470,
+        "normal_false_alarm_rows": 997,
+        "normal_false_alarm_rate": 0.006291,
+        "fault_rows": 20352,
+        "fault_miss_rows": 3883,
+        "fault_miss_rate": 0.190792,
+        "class_support": {
+          "정상": 158470,
+          "고장": 20352
+        },
+        "fault_misses_by_class": {
+          "고장": {
+            "actual_rows": 20352,
+            "missed_as_normal_rows": 3883,
+            "miss_rate": 0.190792
+          }
+        },
+        "confusion_matrix": [
+          [
+            157473,
+            997
+          ],
+          [
+            3883,
+            16469
+          ]
+        ]
+      },
+      "per_asset": {
+        "배송로봇02": {
+          "rows": 48197,
+          "correct_rows": 44574,
+          "accuracy": 0.924829,
+          "normal_rows": 44633,
+          "normal_false_alarm_rows": 579,
+          "normal_false_alarm_rate": 0.012972,
+          "fault_rows": 3564,
+          "fault_miss_rows": 3044,
+          "fault_miss_rate": 0.854097,
+          "class_support": {
+            "정상": 44633,
+            "고장": 3564
+          },
+          "fault_misses_by_class": {
+            "고장": {
+              "actual_rows": 3564,
+              "missed_as_normal_rows": 3044,
+              "miss_rate": 0.854097
+            }
+          },
+          "confusion_matrix": [
+            [
+              44054,
+              579
+            ],
+            [
+              3044,
+              520
+            ]
+          ]
+        },
+        "배송로봇04": {
+          "rows": 43428,
+          "correct_rows": 43139,
+          "accuracy": 0.993345,
+          "normal_rows": 35978,
+          "normal_false_alarm_rows": 47,
+          "normal_false_alarm_rate": 0.001306,
+          "fault_rows": 7450,
+          "fault_miss_rows": 242,
+          "fault_miss_rate": 0.032483,
+          "class_support": {
+            "정상": 35978,
+            "고장": 7450
+          },
+          "fault_misses_by_class": {
+            "고장": {
+              "actual_rows": 7450,
+              "missed_as_normal_rows": 242,
+              "miss_rate": 0.032483
+            }
+          },
+          "confusion_matrix": [
+            [
+              35931,
+              47
+            ],
+            [
+              242,
+              7208
+            ]
+          ]
+        },
+        "안내로봇04": {
+          "rows": 25008,
+          "correct_rows": 24961,
+          "accuracy": 0.998121,
+          "normal_rows": 24654,
+          "normal_false_alarm_rows": 22,
+          "normal_false_alarm_rate": 0.000892,
+          "fault_rows": 354,
+          "fault_miss_rows": 25,
+          "fault_miss_rate": 0.070621,
+          "class_support": {
+            "정상": 24654,
+            "고장": 354
+          },
+          "fault_misses_by_class": {
+            "고장": {
+              "actual_rows": 354,
+              "missed_as_normal_rows": 25,
+              "miss_rate": 0.070621
+            }
+          },
+          "confusion_matrix": [
+            [
+              24632,
+              22
+            ],
+            [
+              25,
+              329
+            ]
+          ]
+        },
+        "안내로봇06": {
+          "rows": 38303,
+          "correct_rows": 37382,
+          "accuracy": 0.975955,
+          "normal_rows": 29319,
+          "normal_false_alarm_rows": 349,
+          "normal_false_alarm_rate": 0.011904,
+          "fault_rows": 8984,
+          "fault_miss_rows": 572,
+          "fault_miss_rate": 0.063669,
+          "class_support": {
+            "정상": 29319,
+            "고장": 8984
+          },
+          "fault_misses_by_class": {
+            "고장": {
+              "actual_rows": 8984,
+              "missed_as_normal_rows": 572,
+              "miss_rate": 0.063669
+            }
+          },
+          "confusion_matrix": [
+            [
+              28970,
+              349
+            ],
+            [
+              572,
+              8412
+            ]
+          ]
+        },
+        "청소로봇03": {
+          "rows": 23886,
+          "correct_rows": 23886,
+          "accuracy": 1.0,
+          "normal_rows": 23886,
+          "normal_false_alarm_rows": 0,
+          "normal_false_alarm_rate": 0.0,
+          "fault_rows": 0,
+          "fault_miss_rows": 0,
+          "fault_miss_rate": null,
+          "class_support": {
+            "정상": 23886,
+            "고장": 0
+          },
+          "fault_misses_by_class": {
+            "고장": {
+              "actual_rows": 0,
+              "missed_as_normal_rows": 0,
+              "miss_rate": null
+            }
+          },
+          "confusion_matrix": [
+            [
+              23886,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "assets_with_fault_misses": 4,
+      "assets_with_normal_false_alarms": 4,
+      "limitations": [
+        "window_counts_not_independent_failure_episodes",
+        "robot_ids_not_independently_verified",
+        "descriptive_not_causal_or_significance_test"
+      ]
+    }
+  },
+  "binary_fault_but_joint_normal_rows": 43,
+  "bundle_file": "hierarchy_bundle.json",
+  "bundle_sha256": "626bfe431a0a4a64eaddd6e6f9b68ad09a284796cf3e812db838e02b65a20c3a",
+  "reloaded_bundle_scores_exactly_match": true,
+  "flat_control_reproduces_previous_metrics": true
+}

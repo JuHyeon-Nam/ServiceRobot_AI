@@ -1,0 +1,65 @@
+{
+  "schema": "servicerobot.diagnosis.hierarchy_artifacts.v1",
+  "verified_at_utc": "2026-12-14T07:24:35.491696+00:00",
+  "report_sha256": "905a9c259b5d75b97c5cd284dc66333f040af756ddd5ae61064d27fedf7b7a2f",
+  "checks": [
+    {
+      "split_seed": 100,
+      "role": "flat",
+      "model_sha256": "31235121f3f38c0d25f691f7ac61dd84322130f3f4abe6742cf07ff3de8a469c",
+      "model_feature_count": 249,
+      "models_per_iteration": 9,
+      "actual_iterations": 80,
+      "model_hash_verified": true
+    },
+    {
+      "split_seed": 100,
+      "role": "binary",
+      "model_sha256": "e6c7fbf783d3b5a1a7cdd9b71f640998f534daee1ee85d246143df9577228cf2",
+      "model_feature_count": 249,
+      "models_per_iteration": 1,
+      "actual_iterations": 80,
+      "model_hash_verified": true
+    },
+    {
+      "split_seed": 100,
+      "role": "fault_type",
+      "model_sha256": "e4f58072d171e10a79f8cff63ced2bf7c32397ae2558fd3aa4f57137eae683c2",
+      "model_feature_count": 249,
+      "models_per_iteration": 8,
+      "actual_iterations": 80,
+      "model_hash_verified": true
+    },
+    {
+      "split_seed": 2026,
+      "role": "flat",
+      "model_sha256": "05b915ff66edf7106798cfb5db10186b91760bf804b80dee98db0b14c7e367fc",
+      "model_feature_count": 249,
+      "models_per_iteration": 9,
+      "actual_iterations": 80,
+      "model_hash_verified": true
+    },
+    {
+      "split_seed": 2026,
+      "role": "binary",
+      "model_sha256": "62db3086712b23e461400ab59eeda45a56d824061e20c9a47622b79d4d17b188",
+      "model_feature_count": 249,
+      "models_per_iteration": 1,
+      "actual_iterations": 80,
+      "model_hash_verified": true
+    },
+    {
+      "split_seed": 2026,
+      "role": "fault_type",
+      "model_sha256": "85c94185736b783593bc8c2a1755ae51cb3d289f28c06724e5cba42aacc127c7",
+      "model_feature_count": 249,
+      "models_per_iteration": 8,
+      "actual_iterations": 80,
+      "model_hash_verified": true
+    }
+  ],
+  "native_models_reloaded": 6,
+  "all_artifacts_matched": true,
+  "independent_performance_recomputed": false,
+  "operating_model_read": false
+}

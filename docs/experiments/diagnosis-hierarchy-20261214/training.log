@@ -1,0 +1,9 @@
+Predeclared six native fits: flat/binary/fault_type, splits 100/2026
+Fitting flat: 618646 rows, 80 rounds
+Fitting binary: 618646 rows, 80 rounds
+Fitting fault_type: 106876 rows, 80 rounds
+Completed split 100: flat=0.639874, hierarchy=0.521645
+Fitting flat: 628843 rows, 80 rounds
+Fitting binary: 628843 rows, 80 rounds
+Fitting fault_type: 111563 rows, 80 rounds
+Completed split 2026: flat=0.661094, hierarchy=0.629894

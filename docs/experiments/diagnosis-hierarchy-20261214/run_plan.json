@@ -1,0 +1,343 @@
+{
+  "schema": "servicerobot.diagnosis.hierarchy_plan.v1",
+  "created_at_utc": "2026-12-14T07:18:42.764419+00:00",
+  "lineage_sha256": {
+    "training_windows": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+    "dataset_metadata": "b0909566a59194c65a8126274fbecf253dbeeb6523a1f7e68fcdac967f169824",
+    "reference_report": "d5ad22a401da12465a38369dd9c94315478856d812524fda63b83adf41eb9c97",
+    "serving_dataset_metadata": "8bb5a6e3b228cdb0ab63745903d9bd38b145546d1808beab6287b0fb9dda4ec0",
+    "serving_model_metadata": "2f6419dd86c915cda5fbb664d9fd8230dbfc57da9e75dd176d4014281c7ebd09",
+    "benchmark_hierarchy.py": "18e5ce4ef69cedcb9f11a34e9dd8d1ffef626ee469f20207ca4241dbf6bb6750",
+    "diagnosis_hierarchy.py": "8eac1ee897cb188c24a44030fcf2396b1599e9b4c85b34b647b5299176782e12",
+    "benchmark_diagnosis.py": "dee00313e4d0172ddf21908714d0bb4390dc7b364bb8479017f114958e4cfef1",
+    "diagnosis_features.py": "d1eb41119d39623941bcef0b79a48ba9349f3d2c3255e67338b79e9efe9b0a9a",
+    "diagnosis_nominal.py": "f56b7c74bdfad111718c93c3215c41a482d1d4700a2d512429b529b9e64f69f2",
+    "train_diagnosis.py": "820074345227ee7b78d866d83339ff326a956ba6af6c8ce189cf9e5838f17494",
+    "diagnosis_evaluation.py": "70960d8b9e9e56e49cd63da016aa3e397726508fcb16245352f86889a07d6b6f",
+    "pdm_runtime.py": "82cfe7bb8ec657c38e10711a9243fe2b39036b14ac769d88eae57169bd966f36",
+    "reference_split_100": "d412c2889a9cc6f70b9c4f5a1c9dc275c399921a117c12c4575c348ca7e9a3f8",
+    "reference_split_2026": "c033186a5d5c65fec38d8e99e254f10cc6d8b6b26b315c0473fe6f05a36bdfc4"
+  },
+  "contract": {
+    "schema": "servicerobot.diagnosis.hierarchy_contract.v1",
+    "class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S",
+      "정상"
+    ],
+    "normal_index": 8,
+    "binary_class_order": [
+      "정상",
+      "고장"
+    ],
+    "fault_local_to_global": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fault_class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S"
+    ],
+    "fusion": "soft_joint_product",
+    "decision": "argmax_original_class_order",
+    "input_features": 249,
+    "feature_policy": "full_numeric",
+    "window_contract": "30_observations_before_target_context_at_target",
+    "score_semantics": "uncalibrated_weighted_head_joint_scores",
+    "calibration_fitted": false,
+    "serving_contract_modified": false
+  },
+  "partitions": [
+    {
+      "split_seed": 100,
+      "fit_assets": [
+        "물류로봇01",
+        "물류로봇03",
+        "배송로봇02",
+        "배송로봇04",
+        "서빙로봇01",
+        "서빙로봇02",
+        "서빙로봇03",
+        "안내로봇01",
+        "안내로봇02",
+        "안내로봇04",
+        "안내로봇05",
+        "안내로봇06",
+        "안내로봇07",
+        "청소로봇05",
+        "청소로봇06",
+        "청소로봇11",
+        "청소로봇12",
+        "청소로봇13"
+      ],
+      "holdout_assets": [
+        "물류로봇02",
+        "배송로봇01",
+        "배송로봇03",
+        "안내로봇03",
+        "청소로봇03"
+      ],
+      "fit_rows": 618646,
+      "holdout_rows": 189019,
+      "fit_index_sha256": "629f00d28a4dcf20e6cb36ff9c53d04c87c1e13ee9552517c24ae7c8223398bc",
+      "holdout_index_sha256": "3c30f58a78bf4cdc02f7497a184715ec4901bf162e5711c63290d792343ecef2",
+      "holdout_support": {
+        "schema": "servicerobot.diagnosis.class_support.v1",
+        "class_order": [
+          "E-ENV-C",
+          "E-ENV-O",
+          "E-INF-A",
+          "E-INF-E",
+          "E-RBT-B",
+          "E-RBT-E",
+          "E-RBT-N",
+          "E-RBT-S",
+          "정상"
+        ],
+        "unit": "sensor_windows",
+        "policy": {
+          "min_rows_per_class": 20,
+          "min_assets_per_class": 2
+        },
+        "rows": 189019,
+        "assets": 5,
+        "per_class": {
+          "E-ENV-C": {
+            "rows": 1324,
+            "assets": 2
+          },
+          "E-ENV-O": {
+            "rows": 6671,
+            "assets": 2
+          },
+          "E-INF-A": {
+            "rows": 1,
+            "assets": 1
+          },
+          "E-INF-E": {
+            "rows": 13943,
+            "assets": 2
+          },
+          "E-RBT-B": {
+            "rows": 1922,
+            "assets": 2
+          },
+          "E-RBT-E": {
+            "rows": 1169,
+            "assets": 3
+          },
+          "E-RBT-N": {
+            "rows": 5,
+            "assets": 3
+          },
+          "E-RBT-S": {
+            "rows": 4,
+            "assets": 2
+          },
+          "정상": {
+            "rows": 163980,
+            "assets": 5
+          }
+        },
+        "sufficient_support": false,
+        "issues": [
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-N",
+            "actual": 5,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-S",
+            "actual": 4,
+            "minimum": 20
+          }
+        ],
+        "policy_basis": "declared_engineering_minima_not_statistical_power",
+        "limitations": [
+          "overlapping_windows_not_independent_failure_episodes",
+          "robot_identity_not_independently_verified",
+          "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+        ]
+      }
+    },
+    {
+      "split_seed": 2026,
+      "fit_assets": [
+        "물류로봇01",
+        "물류로봇02",
+        "물류로봇03",
+        "배송로봇01",
+        "배송로봇03",
+        "서빙로봇01",
+        "서빙로봇02",
+        "서빙로봇03",
+        "안내로봇01",
+        "안내로봇02",
+        "안내로봇03",
+        "안내로봇05",
+        "안내로봇07",
+        "청소로봇05",
+        "청소로봇06",
+        "청소로봇11",
+        "청소로봇12",
+        "청소로봇13"
+      ],
+      "holdout_assets": [
+        "배송로봇02",
+        "배송로봇04",
+        "안내로봇04",
+        "안내로봇06",
+        "청소로봇03"
+      ],
+      "fit_rows": 628843,
+      "holdout_rows": 178822,
+      "fit_index_sha256": "1e71bdd8746b91d99539c1bef4fbdae31000cc1b44de5e92fd98418885335fc3",
+      "holdout_index_sha256": "04d187854e6414d972d70dc1ec9d7d7de0ae4db50b81081e258564802b8d8ae5",
+      "holdout_support": {
+        "schema": "servicerobot.diagnosis.class_support.v1",
+        "class_order": [
+          "E-ENV-C",
+          "E-ENV-O",
+          "E-INF-A",
+          "E-INF-E",
+          "E-RBT-B",
+          "E-RBT-E",
+          "E-RBT-N",
+          "E-RBT-S",
+          "정상"
+        ],
+        "unit": "sensor_windows",
+        "policy": {
+          "min_rows_per_class": 20,
+          "min_assets_per_class": 2
+        },
+        "rows": 178822,
+        "assets": 5,
+        "per_class": {
+          "E-ENV-C": {
+            "rows": 3533,
+            "assets": 3
+          },
+          "E-ENV-O": {
+            "rows": 7307,
+            "assets": 4
+          },
+          "E-INF-A": {
+            "rows": 3147,
+            "assets": 1
+          },
+          "E-INF-E": {
+            "rows": 330,
+            "assets": 2
+          },
+          "E-RBT-B": {
+            "rows": 2629,
+            "assets": 3
+          },
+          "E-RBT-E": {
+            "rows": 3384,
+            "assets": 1
+          },
+          "E-RBT-N": {
+            "rows": 4,
+            "assets": 3
+          },
+          "E-RBT-S": {
+            "rows": 18,
+            "assets": 3
+          },
+          "정상": {
+            "rows": 158470,
+            "assets": 5
+          }
+        },
+        "sufficient_support": false,
+        "issues": [
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-RBT-E",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-N",
+            "actual": 4,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-S",
+            "actual": 18,
+            "minimum": 20
+          }
+        ],
+        "policy_basis": "declared_engineering_minima_not_statistical_power",
+        "limitations": [
+          "overlapping_windows_not_independent_failure_episodes",
+          "robot_identity_not_independently_verified",
+          "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+        ]
+      }
+    }
+  ],
+  "planned_fits": 6,
+  "training_seed": 42,
+  "rounds": 80,
+  "normal_ratio": null,
+  "weight_mode": "sqrt_balanced_per_head",
+  "data_kind": "aihub_recorded",
+  "data_kind_source": "caller_declared",
+  "early_stopping": false,
+  "fit_eval_set": false,
+  "policy_or_seed_search": false,
+  "window_or_label_changed": false,
+  "previously_used_training_holdouts": true,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "lightgbm": "4.6.0",
+    "scikit_learn": "1.8.0"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "schema": "servicerobot.diagnosis.hierarchy_bundle.v1",
+  "contract": {
+    "schema": "servicerobot.diagnosis.hierarchy_contract.v1",
+    "class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S",
+      "정상"
+    ],
+    "normal_index": 8,
+    "binary_class_order": [
+      "정상",
+      "고장"
+    ],
+    "fault_local_to_global": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fault_class_order": [
+      "E-ENV-C",
+      "E-ENV-O",
+      "E-INF-A",
+      "E-INF-E",
+      "E-RBT-B",
+      "E-RBT-E",
+      "E-RBT-N",
+      "E-RBT-S"
+    ],
+    "fusion": "soft_joint_product",
+    "decision": "argmax_original_class_order",
+    "input_features": 249,
+    "feature_policy": "full_numeric",
+    "window_contract": "30_observations_before_target_context_at_target",
+    "score_semantics": "uncalibrated_weighted_head_joint_scores",
+    "calibration_fitted": false,
+    "serving_contract_modified": false
+  },
+  "models": {
+    "binary": {
+      "role": "binary",
+      "fit_rows": 618646,
+      "class_order": [
+        "정상",
+        "고장"
+      ],
+      "fit_support": {
+        "정상": {
+          "rows": 511770,
+          "assets": 18
+        },
+        "고장": {
+          "rows": 106876,
+          "assets": 15
+        }
+      },
+      "fit_index_sha256": "629f00d28a4dcf20e6cb36ff9c53d04c87c1e13ee9552517c24ae7c8223398bc",
+      "fit_labels_sha256": "ecb458a544d662b17ee5562011c11efe66d2ed58459cc29993eb6e0b889d0522",
+      "sample_weight": {
+        "mode": "sqrt_balanced",
+        "source": "this_head_fit_labels_only",
+        "min": 0.8296827734892014,
+        "max": 1.8155549142130267,
+        "mean": 1.0000000000000002,
+        "sha256": "dbca70220e3902b2d71d95dac0465222490ff8cc68b9d72f5d4a731ca3df79b9"
+      },
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8,
+        "importance_type": "split",
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 80,
+        "n_jobs": 2,
+        "num_leaves": 63,
+        "objective": "binary",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "metric": "None",
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "actual_iterations": 80,
+      "model_file": "binary.lgb.txt",
+      "model_sha256": "e6c7fbf783d3b5a1a7cdd9b71f640998f534daee1ee85d246143df9577228cf2",
+      "elapsed_sec": 12.1902
+    },
+    "fault_type": {
+      "role": "fault_type",
+      "fit_rows": 106876,
+      "class_order": [
+        "E-ENV-C",
+        "E-ENV-O",
+        "E-INF-A",
+        "E-INF-E",
+        "E-RBT-B",
+        "E-RBT-E",
+        "E-RBT-N",
+        "E-RBT-S"
+      ],
+      "fit_support": {
+        "E-ENV-C": {
+          "rows": 33842,
+          "assets": 14
+        },
+        "E-ENV-O": {
+          "rows": 44094,
+          "assets": 15
+        },
+        "E-INF-A": {
+          "rows": 3147,
+          "assets": 1
+        },
+        "E-INF-E": {
+          "rows": 330,
+          "assets": 2
+        },
+        "E-RBT-B": {
+          "rows": 9908,
+          "assets": 11
+        },
+        "E-RBT-E": {
+          "rows": 15408,
+          "assets": 11
+        },
+        "E-RBT-N": {
+          "rows": 19,
+          "assets": 10
+        },
+        "E-RBT-S": {
+          "rows": 128,
+          "assets": 9
+        }
+      },
+      "fit_index_sha256": "c6566477454bbe301a6e6411c55ed7930592367af63ddc7236587dff9eac61b2",
+      "fit_labels_sha256": "daaaaaa1b24673f170d7236c1749a3cfbfdc9e5761b6ab3ffe4dbd3c5c3e6d9c",
+      "sample_weight": {
+        "mode": "sqrt_balanced",
+        "source": "this_head_fit_labels_only",
+        "min": 0.7223525692406155,
+        "max": 13.123324524067923,
+        "mean": 1.0,
+        "sha256": "bab89ce020a20c50ff5c1eea0de18e51b2c093c2c34df341eb942af63ff58bf4"
+      },
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.8,
+        "importance_type": "split",
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "min_child_samples": 40,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 80,
+        "n_jobs": 2,
+        "num_leaves": 63,
+        "objective": "multiclass",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "metric": "None",
+        "verbosity": -1,
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "actual_iterations": 80,
+      "model_file": "fault_type.lgb.txt",
+      "model_sha256": "e4f58072d171e10a79f8cff63ced2bf7c32397ae2558fd3aa4f57137eae683c2",
+      "elapsed_sec": 15.7012
+    }
+  }
+}
