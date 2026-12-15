@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import benchmark_centered as run
 import benchmark_hierarchy as hierarchy
 import diagnosis_features as policies
+from audit_centered_transitions import audit, transitions
 from diagnosis_features import CENTERED_HISTORY, apply_feature_policy, feature_policy_spec
 from pdm_runtime import make_feature_matrix
 
@@ -262,3 +263,42 @@ def test_failure_preserves_plan_and_first_model(args, monkeypatch):
     assert json.loads((out / "training_events.jsonl").read_text().splitlines()[-1])["event"] == "run_failed"
     with pytest.raises(ValueError, match="new directory"):
         run.benchmark(**args)
+
+
+def test_paired_error_changes_distinguish_detection_and_type():
+    rows, old, new = transitions([1, 1, 1, 1, 0], [2, 0, 1, 2, 0], [0, 1, 2, 2, 1], ["정상", "A", "B"])
+    np.testing.assert_array_equal(old, [[1, 0, 0], [1, 1, 2], [0, 0, 0]])
+    np.testing.assert_array_equal(new, [[0, 1, 0], [1, 1, 2], [0, 0, 0]])
+    assert rows["A"] == {"support": 4, "same_prediction": 1, "corrected_type": 1, "lost_correct_type": 1,
+                         "changed_to_normal": 1, "changed_from_normal": 1, "changed_predictions": [
+                             {"from": "정상", "to": "A", "rows": 1}, {"from": "A", "to": "B", "rows": 1},
+                             {"from": "B", "to": "정상", "rows": 1}]}
+    assert rows["정상"]["changed_from_normal"] == 1 and rows["B"]["support"] == 0
+
+
+@pytest.mark.parametrize("bad", [[-1], [2], [1.0], [[1]], [0, 1], []])
+def test_malformed_paired_predictions_rejected(bad):
+    with pytest.raises(ValueError, match="aligned"):
+        transitions([0], bad, [1], ["A", "정상"])
+
+
+def test_replay_does_not_fit_overwrite_or_accept_modified_inputs(args, monkeypatch):
+    run.benchmark(**args)
+    monkeypatch.setattr(lgb.LGBMClassifier, "fit", lambda *a, **kw: pytest.fail("unexpected fit"))
+    data, folder = args["data_dir"], args["output"]
+    path = folder / "transitions.json"
+    result = audit(data, folder, path)
+    assert result == read(path) and result["additional_fits"] == 0
+    assert all(p["all_marginals_match"] for p in result["partitions"])
+    for bad in (path, data / "overwrite.json", folder / "not-json"):
+        with pytest.raises(ValueError, match="new separate"):
+            audit(data, folder, bad)
+    for file in (folder / "split-100/full.lgb.txt", folder / "split-2026/window_centered_history.json",
+                 folder / "split-100/centered_partition.json", data / "enhanced_meta.json"):
+        original = file.read_bytes()
+        file.write_bytes(original + b" ")
+        with pytest.raises(ValueError, match="mismatch|invalid centered"):
+            audit(data, folder, folder / "invalid.json")
+        file.write_bytes(original)
+        assert not (folder / "invalid.json").exists()
+    assert result == read(path)

@@ -1,0 +1,6 @@
+split=100 policy=full fit=618646 holdout=189019
+split=100 policy=window_centered_history fit=618646 holdout=189019
+Completed 100: {'full': 0.639874, 'window_centered_history': 0.638242}
+split=2026 policy=full fit=628843 holdout=178822
+split=2026 policy=window_centered_history fit=628843 holdout=178822
+Completed 2026: {'full': 0.661094, 'window_centered_history': 0.660771}

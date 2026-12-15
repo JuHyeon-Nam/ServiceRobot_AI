@@ -1,0 +1,1722 @@
+{
+  "schema": "servicerobot.diagnosis.centered_transitions.v1",
+  "source_sha256": "53b1648d22431a29d0d397f86dad55937e8950b51760826a81260c4e077e66dc",
+  "created_at_utc": "2026-12-15T07:17:42.825818+00:00",
+  "audit_sha256": "7c3ac38475e781defca13a20211251d8e48ce8712b07fdeb92b4a632bb480ef9",
+  "from_policy": "full",
+  "to_policy": "window_centered_history",
+  "data_kind": "aihub_recorded",
+  "unit": "paired_training_holdout_windows",
+  "additional_fits": 0,
+  "independent_evaluation": false,
+  "automatic_promotion": false,
+  "partitions": [
+    {
+      "split_seed": 100,
+      "rows": 189019,
+      "holdout_index_sha256": "3c30f58a78bf4cdc02f7497a184715ec4901bf162e5711c63290d792343ecef2",
+      "model_sha256": {
+        "full": "31235121f3f38c0d25f691f7ac61dd84322130f3f4abe6742cf07ff3de8a469c",
+        "window_centered_history": "8ffe0a271b3913a2ed0c390aecefe1ee6b9195883986257f35e6db072ea1c072"
+      },
+      "per_actual_class": {
+        "E-ENV-C": {
+          "support": 1324,
+          "same_prediction": 1318,
+          "corrected_type": 1,
+          "lost_correct_type": 3,
+          "changed_to_normal": 3,
+          "changed_from_normal": 2,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-C",
+              "to": "정상",
+              "rows": 3
+            },
+            {
+              "from": "E-ENV-O",
+              "to": "E-ENV-C",
+              "rows": 1
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-O",
+              "rows": 2
+            }
+          ]
+        },
+        "E-ENV-O": {
+          "support": 6671,
+          "same_prediction": 6650,
+          "corrected_type": 6,
+          "lost_correct_type": 13,
+          "changed_to_normal": 5,
+          "changed_from_normal": 6,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-C",
+              "to": "E-ENV-O",
+              "rows": 2
+            },
+            {
+              "from": "E-ENV-O",
+              "to": "E-RBT-B",
+              "rows": 8
+            },
+            {
+              "from": "E-ENV-O",
+              "to": "정상",
+              "rows": 5
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-C",
+              "rows": 2
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-O",
+              "rows": 4
+            }
+          ]
+        },
+        "E-INF-A": {
+          "support": 1,
+          "same_prediction": 0,
+          "corrected_type": 0,
+          "lost_correct_type": 1,
+          "changed_to_normal": 1,
+          "changed_from_normal": 0,
+          "changed_predictions": [
+            {
+              "from": "E-INF-A",
+              "to": "정상",
+              "rows": 1
+            }
+          ]
+        },
+        "E-INF-E": {
+          "support": 13943,
+          "same_prediction": 11451,
+          "corrected_type": 134,
+          "lost_correct_type": 77,
+          "changed_to_normal": 2087,
+          "changed_from_normal": 334,
+          "changed_predictions": [
+            {
+              "from": "E-INF-A",
+              "to": "E-INF-E",
+              "rows": 48
+            },
+            {
+              "from": "E-INF-A",
+              "to": "정상",
+              "rows": 2033
+            },
+            {
+              "from": "E-INF-E",
+              "to": "E-INF-A",
+              "rows": 23
+            },
+            {
+              "from": "E-INF-E",
+              "to": "정상",
+              "rows": 54
+            },
+            {
+              "from": "정상",
+              "to": "E-INF-A",
+              "rows": 248
+            },
+            {
+              "from": "정상",
+              "to": "E-INF-E",
+              "rows": 86
+            }
+          ]
+        },
+        "E-RBT-B": {
+          "support": 1922,
+          "same_prediction": 1919,
+          "corrected_type": 3,
+          "lost_correct_type": 0,
+          "changed_to_normal": 0,
+          "changed_from_normal": 1,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-O",
+              "to": "E-RBT-B",
+              "rows": 2
+            },
+            {
+              "from": "정상",
+              "to": "E-RBT-B",
+              "rows": 1
+            }
+          ]
+        },
+        "E-RBT-E": {
+          "support": 1169,
+          "same_prediction": 1169,
+          "corrected_type": 0,
+          "lost_correct_type": 0,
+          "changed_to_normal": 0,
+          "changed_from_normal": 0,
+          "changed_predictions": []
+        },
+        "E-RBT-N": {
+          "support": 5,
+          "same_prediction": 5,
+          "corrected_type": 0,
+          "lost_correct_type": 0,
+          "changed_to_normal": 0,
+          "changed_from_normal": 0,
+          "changed_predictions": []
+        },
+        "E-RBT-S": {
+          "support": 4,
+          "same_prediction": 4,
+          "corrected_type": 0,
+          "lost_correct_type": 0,
+          "changed_to_normal": 0,
+          "changed_from_normal": 0,
+          "changed_predictions": []
+        },
+        "정상": {
+          "support": 163980,
+          "same_prediction": 162171,
+          "corrected_type": 814,
+          "lost_correct_type": 946,
+          "changed_to_normal": 814,
+          "changed_from_normal": 946,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-C",
+              "to": "정상",
+              "rows": 2
+            },
+            {
+              "from": "E-ENV-O",
+              "to": "E-ENV-C",
+              "rows": 1
+            },
+            {
+              "from": "E-ENV-O",
+              "to": "정상",
+              "rows": 16
+            },
+            {
+              "from": "E-INF-A",
+              "to": "E-INF-E",
+              "rows": 31
+            },
+            {
+              "from": "E-INF-A",
+              "to": "정상",
+              "rows": 783
+            },
+            {
+              "from": "E-INF-E",
+              "to": "E-INF-A",
+              "rows": 17
+            },
+            {
+              "from": "E-INF-E",
+              "to": "정상",
+              "rows": 10
+            },
+            {
+              "from": "E-RBT-B",
+              "to": "정상",
+              "rows": 3
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-C",
+              "rows": 22
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-O",
+              "rows": 56
+            },
+            {
+              "from": "정상",
+              "to": "E-INF-A",
+              "rows": 835
+            },
+            {
+              "from": "정상",
+              "to": "E-INF-E",
+              "rows": 12
+            },
+            {
+              "from": "정상",
+              "to": "E-RBT-B",
+              "rows": 21
+            }
+          ]
+        }
+      },
+      "per_robot": {
+        "물류로봇02": {
+          "E-ENV-C": {
+            "support": 514,
+            "same_prediction": 513,
+            "corrected_type": 1,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-O",
+                "to": "E-ENV-C",
+                "rows": 1
+              }
+            ]
+          },
+          "E-ENV-O": {
+            "support": 558,
+            "same_prediction": 556,
+            "corrected_type": 0,
+            "lost_correct_type": 2,
+            "changed_to_normal": 2,
+            "changed_from_normal": 0,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-O",
+                "to": "정상",
+                "rows": 2
+              }
+            ]
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-B": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-E": {
+            "support": 1167,
+            "same_prediction": 1167,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 1,
+            "same_prediction": 1,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 2,
+            "same_prediction": 2,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 41959,
+            "same_prediction": 41950,
+            "corrected_type": 3,
+            "lost_correct_type": 5,
+            "changed_to_normal": 3,
+            "changed_from_normal": 5,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-C",
+                "to": "정상",
+                "rows": 2
+              },
+              {
+                "from": "E-ENV-O",
+                "to": "E-ENV-C",
+                "rows": 1
+              },
+              {
+                "from": "E-ENV-O",
+                "to": "정상",
+                "rows": 1
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-C",
+                "rows": 5
+              }
+            ]
+          }
+        },
+        "배송로봇01": {
+          "E-ENV-C": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-ENV-O": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 4563,
+            "same_prediction": 4497,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 12,
+            "changed_from_normal": 54,
+            "changed_predictions": [
+              {
+                "from": "E-INF-A",
+                "to": "정상",
+                "rows": 12
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-A",
+                "rows": 54
+              }
+            ]
+          },
+          "E-RBT-B": {
+            "support": 368,
+            "same_prediction": 368,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 1,
+            "same_prediction": 1,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 31757,
+            "same_prediction": 31510,
+            "corrected_type": 36,
+            "lost_correct_type": 211,
+            "changed_to_normal": 36,
+            "changed_from_normal": 211,
+            "changed_predictions": [
+              {
+                "from": "E-INF-A",
+                "to": "정상",
+                "rows": 36
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-A",
+                "rows": 203
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-E",
+                "rows": 8
+              }
+            ]
+          }
+        },
+        "배송로봇03": {
+          "E-ENV-C": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-ENV-O": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-A": {
+            "support": 1,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 1,
+            "changed_to_normal": 1,
+            "changed_from_normal": 0,
+            "changed_predictions": [
+              {
+                "from": "E-INF-A",
+                "to": "정상",
+                "rows": 1
+              }
+            ]
+          },
+          "E-INF-E": {
+            "support": 9380,
+            "same_prediction": 6954,
+            "corrected_type": 134,
+            "lost_correct_type": 77,
+            "changed_to_normal": 2075,
+            "changed_from_normal": 280,
+            "changed_predictions": [
+              {
+                "from": "E-INF-A",
+                "to": "E-INF-E",
+                "rows": 48
+              },
+              {
+                "from": "E-INF-A",
+                "to": "정상",
+                "rows": 2021
+              },
+              {
+                "from": "E-INF-E",
+                "to": "E-INF-A",
+                "rows": 23
+              },
+              {
+                "from": "E-INF-E",
+                "to": "정상",
+                "rows": 54
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-A",
+                "rows": 194
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-E",
+                "rows": 86
+              }
+            ]
+          },
+          "E-RBT-B": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-E": {
+            "support": 1,
+            "same_prediction": 1,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 3,
+            "same_prediction": 3,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 22777,
+            "same_prediction": 21336,
+            "corrected_type": 757,
+            "lost_correct_type": 636,
+            "changed_to_normal": 757,
+            "changed_from_normal": 636,
+            "changed_predictions": [
+              {
+                "from": "E-INF-A",
+                "to": "E-INF-E",
+                "rows": 31
+              },
+              {
+                "from": "E-INF-A",
+                "to": "정상",
+                "rows": 747
+              },
+              {
+                "from": "E-INF-E",
+                "to": "E-INF-A",
+                "rows": 17
+              },
+              {
+                "from": "E-INF-E",
+                "to": "정상",
+                "rows": 10
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-A",
+                "rows": 632
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-E",
+                "rows": 4
+              }
+            ]
+          }
+        },
+        "안내로봇03": {
+          "E-ENV-C": {
+            "support": 810,
+            "same_prediction": 805,
+            "corrected_type": 0,
+            "lost_correct_type": 3,
+            "changed_to_normal": 3,
+            "changed_from_normal": 2,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-C",
+                "to": "정상",
+                "rows": 3
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-O",
+                "rows": 2
+              }
+            ]
+          },
+          "E-ENV-O": {
+            "support": 6113,
+            "same_prediction": 6094,
+            "corrected_type": 6,
+            "lost_correct_type": 11,
+            "changed_to_normal": 3,
+            "changed_from_normal": 6,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-C",
+                "to": "E-ENV-O",
+                "rows": 2
+              },
+              {
+                "from": "E-ENV-O",
+                "to": "E-RBT-B",
+                "rows": 8
+              },
+              {
+                "from": "E-ENV-O",
+                "to": "정상",
+                "rows": 3
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-C",
+                "rows": 2
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-O",
+                "rows": 4
+              }
+            ]
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-B": {
+            "support": 1554,
+            "same_prediction": 1551,
+            "corrected_type": 3,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 1,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-O",
+                "to": "E-RBT-B",
+                "rows": 2
+              },
+              {
+                "from": "정상",
+                "to": "E-RBT-B",
+                "rows": 1
+              }
+            ]
+          },
+          "E-RBT-E": {
+            "support": 1,
+            "same_prediction": 1,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 2,
+            "same_prediction": 2,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 43601,
+            "same_prediction": 43489,
+            "corrected_type": 18,
+            "lost_correct_type": 94,
+            "changed_to_normal": 18,
+            "changed_from_normal": 94,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-O",
+                "to": "정상",
+                "rows": 15
+              },
+              {
+                "from": "E-RBT-B",
+                "to": "정상",
+                "rows": 3
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-C",
+                "rows": 17
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-O",
+                "rows": 56
+              },
+              {
+                "from": "정상",
+                "to": "E-RBT-B",
+                "rows": 21
+              }
+            ]
+          }
+        },
+        "청소로봇03": {
+          "E-ENV-C": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-ENV-O": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-B": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 23886,
+            "same_prediction": 23886,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          }
+        }
+      },
+      "all_marginals_match": true
+    },
+    {
+      "split_seed": 2026,
+      "rows": 178822,
+      "holdout_index_sha256": "04d187854e6414d972d70dc1ec9d7d7de0ae4db50b81081e258564802b8d8ae5",
+      "model_sha256": {
+        "full": "05b915ff66edf7106798cfb5db10186b91760bf804b80dee98db0b14c7e367fc",
+        "window_centered_history": "6eea12fe88f320d1692b695f13d75845c426b7bf14b90a3808cd28a02e6e9524"
+      },
+      "per_actual_class": {
+        "E-ENV-C": {
+          "support": 3533,
+          "same_prediction": 3511,
+          "corrected_type": 10,
+          "lost_correct_type": 12,
+          "changed_to_normal": 8,
+          "changed_from_normal": 7,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-C",
+              "to": "E-ENV-O",
+              "rows": 3
+            },
+            {
+              "from": "E-ENV-C",
+              "to": "E-RBT-B",
+              "rows": 1
+            },
+            {
+              "from": "E-ENV-C",
+              "to": "정상",
+              "rows": 8
+            },
+            {
+              "from": "E-RBT-B",
+              "to": "E-ENV-C",
+              "rows": 3
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-C",
+              "rows": 7
+            }
+          ]
+        },
+        "E-ENV-O": {
+          "support": 7307,
+          "same_prediction": 7255,
+          "corrected_type": 38,
+          "lost_correct_type": 13,
+          "changed_to_normal": 2,
+          "changed_from_normal": 33,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-O",
+              "to": "E-ENV-C",
+              "rows": 1
+            },
+            {
+              "from": "E-ENV-O",
+              "to": "E-RBT-B",
+              "rows": 11
+            },
+            {
+              "from": "E-ENV-O",
+              "to": "정상",
+              "rows": 1
+            },
+            {
+              "from": "E-RBT-B",
+              "to": "E-ENV-O",
+              "rows": 5
+            },
+            {
+              "from": "E-RBT-B",
+              "to": "정상",
+              "rows": 1
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-O",
+              "rows": 33
+            }
+          ]
+        },
+        "E-INF-A": {
+          "support": 3147,
+          "same_prediction": 2929,
+          "corrected_type": 0,
+          "lost_correct_type": 0,
+          "changed_to_normal": 137,
+          "changed_from_normal": 81,
+          "changed_predictions": [
+            {
+              "from": "E-INF-E",
+              "to": "정상",
+              "rows": 137
+            },
+            {
+              "from": "정상",
+              "to": "E-INF-E",
+              "rows": 81
+            }
+          ]
+        },
+        "E-INF-E": {
+          "support": 330,
+          "same_prediction": 289,
+          "corrected_type": 29,
+          "lost_correct_type": 10,
+          "changed_to_normal": 10,
+          "changed_from_normal": 31,
+          "changed_predictions": [
+            {
+              "from": "E-INF-E",
+              "to": "정상",
+              "rows": 10
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-O",
+              "rows": 2
+            },
+            {
+              "from": "정상",
+              "to": "E-INF-E",
+              "rows": 29
+            }
+          ]
+        },
+        "E-RBT-B": {
+          "support": 2629,
+          "same_prediction": 2614,
+          "corrected_type": 11,
+          "lost_correct_type": 4,
+          "changed_to_normal": 3,
+          "changed_from_normal": 10,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-O",
+              "to": "E-RBT-B",
+              "rows": 1
+            },
+            {
+              "from": "E-RBT-B",
+              "to": "E-ENV-C",
+              "rows": 1
+            },
+            {
+              "from": "E-RBT-B",
+              "to": "정상",
+              "rows": 3
+            },
+            {
+              "from": "정상",
+              "to": "E-RBT-B",
+              "rows": 10
+            }
+          ]
+        },
+        "E-RBT-E": {
+          "support": 3384,
+          "same_prediction": 3384,
+          "corrected_type": 0,
+          "lost_correct_type": 0,
+          "changed_to_normal": 0,
+          "changed_from_normal": 0,
+          "changed_predictions": []
+        },
+        "E-RBT-N": {
+          "support": 4,
+          "same_prediction": 4,
+          "corrected_type": 0,
+          "lost_correct_type": 0,
+          "changed_to_normal": 0,
+          "changed_from_normal": 0,
+          "changed_predictions": []
+        },
+        "E-RBT-S": {
+          "support": 18,
+          "same_prediction": 18,
+          "corrected_type": 0,
+          "lost_correct_type": 0,
+          "changed_to_normal": 0,
+          "changed_from_normal": 0,
+          "changed_predictions": []
+        },
+        "정상": {
+          "support": 158470,
+          "same_prediction": 156791,
+          "corrected_type": 679,
+          "lost_correct_type": 1000,
+          "changed_to_normal": 679,
+          "changed_from_normal": 1000,
+          "changed_predictions": [
+            {
+              "from": "E-ENV-C",
+              "to": "정상",
+              "rows": 3
+            },
+            {
+              "from": "E-INF-E",
+              "to": "정상",
+              "rows": 616
+            },
+            {
+              "from": "E-RBT-B",
+              "to": "정상",
+              "rows": 1
+            },
+            {
+              "from": "E-RBT-S",
+              "to": "정상",
+              "rows": 59
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-C",
+              "rows": 22
+            },
+            {
+              "from": "정상",
+              "to": "E-ENV-O",
+              "rows": 11
+            },
+            {
+              "from": "정상",
+              "to": "E-INF-E",
+              "rows": 957
+            },
+            {
+              "from": "정상",
+              "to": "E-RBT-B",
+              "rows": 10
+            }
+          ]
+        }
+      },
+      "per_robot": {
+        "배송로봇02": {
+          "E-ENV-C": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-ENV-O": {
+            "support": 2,
+            "same_prediction": 2,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-A": {
+            "support": 3147,
+            "same_prediction": 2929,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 137,
+            "changed_from_normal": 81,
+            "changed_predictions": [
+              {
+                "from": "E-INF-E",
+                "to": "정상",
+                "rows": 137
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-E",
+                "rows": 81
+              }
+            ]
+          },
+          "E-INF-E": {
+            "support": 196,
+            "same_prediction": 157,
+            "corrected_type": 29,
+            "lost_correct_type": 10,
+            "changed_to_normal": 10,
+            "changed_from_normal": 29,
+            "changed_predictions": [
+              {
+                "from": "E-INF-E",
+                "to": "정상",
+                "rows": 10
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-E",
+                "rows": 29
+              }
+            ]
+          },
+          "E-RBT-B": {
+            "support": 218,
+            "same_prediction": 218,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 1,
+            "same_prediction": 1,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 44633,
+            "same_prediction": 43060,
+            "corrected_type": 616,
+            "lost_correct_type": 957,
+            "changed_to_normal": 616,
+            "changed_from_normal": 957,
+            "changed_predictions": [
+              {
+                "from": "E-INF-E",
+                "to": "정상",
+                "rows": 616
+              },
+              {
+                "from": "정상",
+                "to": "E-INF-E",
+                "rows": 957
+              }
+            ]
+          }
+        },
+        "배송로봇04": {
+          "E-ENV-C": {
+            "support": 1233,
+            "same_prediction": 1226,
+            "corrected_type": 7,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 7,
+            "changed_predictions": [
+              {
+                "from": "정상",
+                "to": "E-ENV-C",
+                "rows": 7
+              }
+            ]
+          },
+          "E-ENV-O": {
+            "support": 2642,
+            "same_prediction": 2608,
+            "corrected_type": 33,
+            "lost_correct_type": 1,
+            "changed_to_normal": 0,
+            "changed_from_normal": 33,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-O",
+                "to": "E-ENV-C",
+                "rows": 1
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-O",
+                "rows": 33
+              }
+            ]
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 134,
+            "same_prediction": 132,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 2,
+            "changed_predictions": [
+              {
+                "from": "정상",
+                "to": "E-ENV-O",
+                "rows": 2
+              }
+            ]
+          },
+          "E-RBT-B": {
+            "support": 52,
+            "same_prediction": 43,
+            "corrected_type": 9,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 9,
+            "changed_predictions": [
+              {
+                "from": "정상",
+                "to": "E-RBT-B",
+                "rows": 9
+              }
+            ]
+          },
+          "E-RBT-E": {
+            "support": 3384,
+            "same_prediction": 3384,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 2,
+            "same_prediction": 2,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 3,
+            "same_prediction": 3,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 35978,
+            "same_prediction": 35906,
+            "corrected_type": 50,
+            "lost_correct_type": 22,
+            "changed_to_normal": 50,
+            "changed_from_normal": 22,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-C",
+                "to": "정상",
+                "rows": 2
+              },
+              {
+                "from": "E-RBT-S",
+                "to": "정상",
+                "rows": 48
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-C",
+                "rows": 8
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-O",
+                "rows": 9
+              },
+              {
+                "from": "정상",
+                "to": "E-RBT-B",
+                "rows": 5
+              }
+            ]
+          }
+        },
+        "안내로봇04": {
+          "E-ENV-C": {
+            "support": 20,
+            "same_prediction": 20,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-ENV-O": {
+            "support": 333,
+            "same_prediction": 333,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-B": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 1,
+            "same_prediction": 1,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 24654,
+            "same_prediction": 24654,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          }
+        },
+        "안내로봇06": {
+          "E-ENV-C": {
+            "support": 2280,
+            "same_prediction": 2265,
+            "corrected_type": 3,
+            "lost_correct_type": 12,
+            "changed_to_normal": 8,
+            "changed_from_normal": 0,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-C",
+                "to": "E-ENV-O",
+                "rows": 3
+              },
+              {
+                "from": "E-ENV-C",
+                "to": "E-RBT-B",
+                "rows": 1
+              },
+              {
+                "from": "E-ENV-C",
+                "to": "정상",
+                "rows": 8
+              },
+              {
+                "from": "E-RBT-B",
+                "to": "E-ENV-C",
+                "rows": 3
+              }
+            ]
+          },
+          "E-ENV-O": {
+            "support": 4330,
+            "same_prediction": 4312,
+            "corrected_type": 5,
+            "lost_correct_type": 12,
+            "changed_to_normal": 2,
+            "changed_from_normal": 0,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-O",
+                "to": "E-RBT-B",
+                "rows": 11
+              },
+              {
+                "from": "E-ENV-O",
+                "to": "정상",
+                "rows": 1
+              },
+              {
+                "from": "E-RBT-B",
+                "to": "E-ENV-O",
+                "rows": 5
+              },
+              {
+                "from": "E-RBT-B",
+                "to": "정상",
+                "rows": 1
+              }
+            ]
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-B": {
+            "support": 2359,
+            "same_prediction": 2353,
+            "corrected_type": 2,
+            "lost_correct_type": 4,
+            "changed_to_normal": 3,
+            "changed_from_normal": 1,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-O",
+                "to": "E-RBT-B",
+                "rows": 1
+              },
+              {
+                "from": "E-RBT-B",
+                "to": "E-ENV-C",
+                "rows": 1
+              },
+              {
+                "from": "E-RBT-B",
+                "to": "정상",
+                "rows": 3
+              },
+              {
+                "from": "정상",
+                "to": "E-RBT-B",
+                "rows": 1
+              }
+            ]
+          },
+          "E-RBT-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 1,
+            "same_prediction": 1,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 14,
+            "same_prediction": 14,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 29319,
+            "same_prediction": 29296,
+            "corrected_type": 2,
+            "lost_correct_type": 21,
+            "changed_to_normal": 2,
+            "changed_from_normal": 21,
+            "changed_predictions": [
+              {
+                "from": "E-ENV-C",
+                "to": "정상",
+                "rows": 1
+              },
+              {
+                "from": "E-RBT-B",
+                "to": "정상",
+                "rows": 1
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-C",
+                "rows": 14
+              },
+              {
+                "from": "정상",
+                "to": "E-ENV-O",
+                "rows": 2
+              },
+              {
+                "from": "정상",
+                "to": "E-RBT-B",
+                "rows": 5
+              }
+            ]
+          }
+        },
+        "청소로봇03": {
+          "E-ENV-C": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-ENV-O": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-A": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-INF-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-B": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-E": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-N": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "E-RBT-S": {
+            "support": 0,
+            "same_prediction": 0,
+            "corrected_type": 0,
+            "lost_correct_type": 0,
+            "changed_to_normal": 0,
+            "changed_from_normal": 0,
+            "changed_predictions": []
+          },
+          "정상": {
+            "support": 23886,
+            "same_prediction": 23875,
+            "corrected_type": 11,
+            "lost_correct_type": 0,
+            "changed_to_normal": 11,
+            "changed_from_normal": 0,
+            "changed_predictions": [
+              {
+                "from": "E-RBT-S",
+                "to": "정상",
+                "rows": 11
+              }
+            ]
+          }
+        }
+      },
+      "all_marginals_match": true
+    }
+  ]
+}

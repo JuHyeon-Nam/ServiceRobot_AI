@@ -1,0 +1,4 @@
+{"event": "fit_started", "time_utc": "2026-12-15T07:10:32.422130+00:00", "policy": "full", "feature_policy_sha256": "6d1f0f579ccbad8720cb7a37f2847fe66b944926fc6a0cf12b8aaf04afd82b9f"}
+{"event": "fit_completed", "time_utc": "2026-12-15T07:11:57.749918+00:00", "policy": "full", "model_sha256": "31235121f3f38c0d25f691f7ac61dd84322130f3f4abe6742cf07ff3de8a469c", "macro_f1": 0.639874, "actual_iterations": 80}
+{"event": "fit_started", "time_utc": "2026-12-15T07:11:57.750739+00:00", "policy": "window_centered_history", "feature_policy_sha256": "3f10f5922ae5ffb540ceb78483f33817733a74c35707036aea8282b13238df06"}
+{"event": "fit_completed", "time_utc": "2026-12-15T07:13:02.504461+00:00", "policy": "window_centered_history", "model_sha256": "8ffe0a271b3913a2ed0c390aecefe1ee6b9195883986257f35e6db072ea1c072", "macro_f1": 0.638242, "actual_iterations": 80}

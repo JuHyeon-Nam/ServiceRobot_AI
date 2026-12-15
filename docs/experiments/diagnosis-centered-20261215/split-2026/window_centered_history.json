@@ -1,0 +1,84 @@
+{
+  "model_file": "window_centered_history.lgb.txt",
+  "model_sha256": "6eea12fe88f320d1692b695f13d75845c426b7bf14b90a3808cd28a02e6e9524",
+  "actual_iterations": 80,
+  "parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 0.8,
+    "importance_type": "split",
+    "learning_rate": 0.05,
+    "max_depth": 8,
+    "min_child_samples": 40,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 80,
+    "n_jobs": 2,
+    "num_leaves": 63,
+    "objective": "multiclass",
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "metric": "None",
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "class_order": [
+    "E-ENV-C",
+    "E-ENV-O",
+    "E-INF-A",
+    "E-INF-E",
+    "E-RBT-B",
+    "E-RBT-E",
+    "E-RBT-N",
+    "E-RBT-S",
+    "정상"
+  ],
+  "feature_policy": {
+    "schema": "servicerobot.diagnosis.window_centered_history.v1",
+    "policy": "window_centered_history",
+    "operation": "subtract_same_row_sensor_means",
+    "input_features": 249,
+    "output_features": 249,
+    "dtype": "float32",
+    "history_shape": [
+      30,
+      5
+    ],
+    "order": "time_then_sensor",
+    "sensors": [
+      "batteryLevel",
+      "speed",
+      "degree",
+      "collision",
+      "obstacle"
+    ],
+    "mean_indices": [
+      150,
+      151,
+      152,
+      153,
+      154
+    ],
+    "unchanged_slice": [
+      150,
+      249
+    ],
+    "masked_indices": [],
+    "statistics_fitted": false,
+    "uses_labels": false,
+    "serving_contract_modified": false,
+    "requires_same_policy_at_inference": true,
+    "units_verified": false
+  },
+  "feature_policy_sha256": "3f10f5922ae5ffb540ceb78483f33817733a74c35707036aea8282b13238df06",
+  "diagnostic_only": true,
+  "automatic_promotion": false,
+  "fit_index_sha256": "1e71bdd8746b91d99539c1bef4fbdae31000cc1b44de5e92fd98418885335fc3",
+  "fit_labels_sha256": "a2aeec5eaeecaf10a6ce7a2c39207d5d2650a164798c5d0bcb97ff3884aca6b9",
+  "sample_weight_sha256": "086d22696753f91ddb725c9521f370ed69c809c096148d96e5ab2efe17af6285"
+}
