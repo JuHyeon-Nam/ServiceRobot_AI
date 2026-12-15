@@ -4,13 +4,15 @@ from __future__ import annotations
 import numpy as np
 
 from diagnosis_evaluation import class_support_audit
-from pdm_runtime import MODEL_DYN_IDX
+from pdm_runtime import FEATURE_BATCH_ROWS, MODEL_DYN_IDX
 
 DYNAMIC_FIELDS = ["batteryLevel", "speed", "x", "y", "degree", "collision", "obstacle"]
 CONTEXT_FIELDS = ["isOffline", "nowCharging", "emergencyStop", "batteryUse",
                   "batteryCycleCount", "distance", "crowd", "deviceType", "mainState"]
 USAGE_FIELDS = ("batteryUse", "batteryCycleCount", "distance")
 FEATURE_POLICIES = ("full", "without_usage_context")
+# Kept out of the generic ablation grid: only the fixed paired runner uses this policy.
+CENTERED_HISTORY = "window_centered_history"
 
 
 def feature_names(metadata: dict) -> list[str]:
@@ -25,9 +27,19 @@ def feature_names(metadata: dict) -> list[str]:
 
 
 def feature_policy_spec(metadata: dict, policy: str) -> dict:
-    if policy not in FEATURE_POLICIES:
+    if policy not in (*FEATURE_POLICIES, CENTERED_HISTORY):
         raise ValueError("unknown offline feature policy")
     names = feature_names(metadata)
+    if policy == CENTERED_HISTORY:
+        return {"schema": "servicerobot.diagnosis.window_centered_history.v1",
+                "policy": policy, "operation": "subtract_same_row_sensor_means",
+                "input_features": 249, "output_features": 249, "dtype": "float32",
+                "history_shape": [30, 5], "order": "time_then_sensor",
+                "sensors": [DYNAMIC_FIELDS[i] for i in MODEL_DYN_IDX],
+                "mean_indices": list(range(150, 155)), "unchanged_slice": [150, 249],
+                "masked_indices": [], "statistics_fitted": False, "uses_labels": False,
+                "serving_contract_modified": False, "requires_same_policy_at_inference": True,
+                "units_verified": False}
     masked = [] if policy == "full" else [names.index(f"context.{name}") for name in USAGE_FIELDS]
     return {"policy": policy, "input_features": 249, "output_features": 249,
             "operation": "identity" if not masked else "constant_zero_mask",
@@ -39,12 +51,27 @@ def feature_policy_spec(metadata: dict, policy: str) -> dict:
 
 
 def apply_feature_policy(features: np.ndarray, spec: dict) -> np.ndarray:
-    if (features.ndim != 2 or features.shape[1] != 249 or features.dtype != np.float32
-            or not np.isfinite(features).all()):
+    if (not isinstance(features, np.ndarray) or features.ndim != 2
+            or features.shape[1] != 249 or features.dtype != np.float32):
         raise ValueError("offline policies require a finite float32 (n, 249) matrix")
+    if not isinstance(spec, dict):
+        raise ValueError("expected a feature policy specification")
     expected = feature_policy_spec({"dyn": DYNAMIC_FIELDS, "stat": CONTEXT_FIELDS}, spec.get("policy"))
     if spec != expected:
         raise ValueError("feature policy specification does not match its named contract")
+    for start in range(0, len(features), FEATURE_BATCH_ROWS):
+        if not np.isfinite(features[start:start + FEATURE_BATCH_ROWS]).all():
+            raise ValueError("offline policies require a finite float32 (n, 249) matrix")
+    if spec["policy"] == CENTERED_HISTORY:
+        result = features.copy(order="C")
+        for start in range(0, len(result), FEATURE_BATCH_ROWS):
+            batch = result[start:start + FEATURE_BATCH_ROWS]
+            history = batch[:, :150].reshape(len(batch), 30, 5)
+            with np.errstate(over="ignore", invalid="ignore"):
+                history -= batch[:, None, 150:155]
+            if not np.isfinite(history).all():
+                raise ValueError("centered history is not finite in float32")
+        return result
     if not spec["masked_indices"]:
         return features
     result = features.copy()
