@@ -1,0 +1,2180 @@
+{
+  "schema": "servicerobot.diagnosis.robot_weights_plan.v1",
+  "data_kind": "aihub_recorded",
+  "rounds": 80,
+  "training_seed": 42,
+  "parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 0.8,
+    "importance_type": "split",
+    "learning_rate": 0.05,
+    "max_depth": 8,
+    "min_child_samples": 40,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 80,
+    "n_jobs": 2,
+    "num_leaves": 63,
+    "objective": "multiclass",
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "metric": "None",
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "normal_ratio": null,
+  "early_stopping": false,
+  "fit_eval_set": false,
+  "context_encoding": "numeric",
+  "window_or_label_changed": false,
+  "policy_or_seed_search": false,
+  "reused_training_holdouts": true,
+  "diagnostic_only": true,
+  "official_validation_evaluated": false,
+  "operating_model_evaluated": false,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "created_at_utc": "2026-12-16T07:05:09.013646+00:00",
+  "lineage_sha256": {
+    "training_windows": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+    "dataset_metadata": "b0909566a59194c65a8126274fbecf253dbeeb6523a1f7e68fcdac967f169824",
+    "serving_dataset_metadata": "8bb5a6e3b228cdb0ab63745903d9bd38b145546d1808beab6287b0fb9dda4ec0",
+    "serving_model_metadata": "2f6419dd86c915cda5fbb664d9fd8230dbfc57da9e75dd176d4014281c7ebd09",
+    "reference_report": "53b1648d22431a29d0d397f86dad55937e8950b51760826a81260c4e077e66dc",
+    "reference_plan": "57a498fb54e7f9d10e1e29fd7dd57500a6f735804d417e9ccf3e5a3ae70f52c8",
+    "reference_split_100": "9520f763f4b9bab4c1cc28a78d442247adee3f7f60a66c6301ad63cf1da56cff",
+    "reference_manifest_100": "2a32843b0ffbefb91503cf137c5b574c1980039a6a2d65c43efcfd941735178f",
+    "reference_split_2026": "cfab9fc2e6a79ad42e660b9c56cfd82d041f8e7949d50069c37b04c77cc0c9e0",
+    "reference_manifest_2026": "a45465c014a1d904199760b73d7da79c4abe77006a53beede39c15fe6bd50834",
+    "benchmark_robot_weights.py": "0eaf95fd732a88b169e05cce36e3393c8780e88b1823f3054de7aa17128a1c18",
+    "diagnosis_robot_weights.py": "923d0123b762e25d553a43cd1b30f8354e5bcbb997e2c5d80adbd3a6d51765ea",
+    "benchmark_centered.py": "19de915a5852fd8e77971385e01234176bcefd4f0dd06b24c47ef768cb6cc8da",
+    "benchmark_diagnosis.py": "dee00313e4d0172ddf21908714d0bb4390dc7b364bb8479017f114958e4cfef1",
+    "benchmark_hierarchy.py": "18e5ce4ef69cedcb9f11a34e9dd8d1ffef626ee469f20207ca4241dbf6bb6750",
+    "diagnosis_evaluation.py": "70960d8b9e9e56e49cd63da016aa3e397726508fcb16245352f86889a07d6b6f",
+    "diagnosis_features.py": "bf03ba52fbefd77458317682202c23efe686287d5c45eacd658c92cbef564f46",
+    "train_diagnosis.py": "820074345227ee7b78d866d83339ff326a956ba6af6c8ce189cf9e5838f17494",
+    "pdm_runtime.py": "82cfe7bb8ec657c38e10711a9243fe2b39036b14ac769d88eae57169bd966f36"
+  },
+  "feature_policy": {
+    "policy": "full",
+    "input_features": 249,
+    "output_features": 249,
+    "operation": "identity",
+    "masked_indices": [],
+    "masked_names": [],
+    "statistics_fitted": false,
+    "uses_labels": false,
+    "serving_contract_modified": false,
+    "raw_paths": {
+      "batteryUse": "deviceData.totalOperationData.batteryUse",
+      "batteryCycleCount": "deviceData.totalOperationData.batteryCycleCount",
+      "distance": "deviceData.totalOperationData.distance"
+    },
+    "units_verified": false
+  },
+  "feature_policy_sha256": "6d1f0f579ccbad8720cb7a37f2847fe66b944926fc6a0cf12b8aaf04afd82b9f",
+  "weight_policies": {
+    "sqrt_balanced": {
+      "source": "fit_labels",
+      "mode": "sqrt_balanced"
+    },
+    "within_class_robot_sqrt": {
+      "source": "fit_labels_and_robot_ids",
+      "base": "sqrt_balanced",
+      "factor": "sqrt(class_rows / (class_robots * robot_class_rows))",
+      "clip_before_normalization": [
+        0.5,
+        2.0
+      ],
+      "normalization": "divide_by_class_row_mean_of_clipped_factor",
+      "include_normal": true,
+      "inference_transform": null
+    }
+  },
+  "weight_policy_sha256": {
+    "sqrt_balanced": "ff9273bae90f4b9f1f3471756078e9417598fa46410883ca3f9bdaf2b8a9847a",
+    "within_class_robot_sqrt": "30d01c96c851946202de54ce3da014736a52e27623c47e0932f87da671002c74"
+  },
+  "partitions": [
+    {
+      "split_seed": 100,
+      "fit_assets": [
+        "물류로봇01",
+        "물류로봇03",
+        "배송로봇02",
+        "배송로봇04",
+        "서빙로봇01",
+        "서빙로봇02",
+        "서빙로봇03",
+        "안내로봇01",
+        "안내로봇02",
+        "안내로봇04",
+        "안내로봇05",
+        "안내로봇06",
+        "안내로봇07",
+        "청소로봇05",
+        "청소로봇06",
+        "청소로봇11",
+        "청소로봇12",
+        "청소로봇13"
+      ],
+      "holdout_assets": [
+        "물류로봇02",
+        "배송로봇01",
+        "배송로봇03",
+        "안내로봇03",
+        "청소로봇03"
+      ],
+      "fit_rows": 618646,
+      "holdout_rows": 189019,
+      "fit_index_sha256": "629f00d28a4dcf20e6cb36ff9c53d04c87c1e13ee9552517c24ae7c8223398bc",
+      "holdout_index_sha256": "3c30f58a78bf4cdc02f7497a184715ec4901bf162e5711c63290d792343ecef2",
+      "holdout_support": {
+        "schema": "servicerobot.diagnosis.class_support.v1",
+        "class_order": [
+          "E-ENV-C",
+          "E-ENV-O",
+          "E-INF-A",
+          "E-INF-E",
+          "E-RBT-B",
+          "E-RBT-E",
+          "E-RBT-N",
+          "E-RBT-S",
+          "정상"
+        ],
+        "unit": "sensor_windows",
+        "policy": {
+          "min_rows_per_class": 20,
+          "min_assets_per_class": 2
+        },
+        "rows": 189019,
+        "assets": 5,
+        "per_class": {
+          "E-ENV-C": {
+            "rows": 1324,
+            "assets": 2
+          },
+          "E-ENV-O": {
+            "rows": 6671,
+            "assets": 2
+          },
+          "E-INF-A": {
+            "rows": 1,
+            "assets": 1
+          },
+          "E-INF-E": {
+            "rows": 13943,
+            "assets": 2
+          },
+          "E-RBT-B": {
+            "rows": 1922,
+            "assets": 2
+          },
+          "E-RBT-E": {
+            "rows": 1169,
+            "assets": 3
+          },
+          "E-RBT-N": {
+            "rows": 5,
+            "assets": 3
+          },
+          "E-RBT-S": {
+            "rows": 4,
+            "assets": 2
+          },
+          "정상": {
+            "rows": 163980,
+            "assets": 5
+          }
+        },
+        "sufficient_support": false,
+        "issues": [
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-N",
+            "actual": 5,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-S",
+            "actual": 4,
+            "minimum": 20
+          }
+        ],
+        "policy_basis": "declared_engineering_minima_not_statistical_power",
+        "limitations": [
+          "overlapping_windows_not_independent_failure_episodes",
+          "robot_identity_not_independently_verified",
+          "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+        ]
+      },
+      "fit_labels_sha256": "bd6f08f02d1c618f490d28b5be511e6b7f56c0d0fbe0e482e1981d452029fd4b",
+      "sample_weight_sha256": "85048f54b44c55dbb9047c4cd3b071eff36e84e54cf13ce6aa56c9961f34599b",
+      "reference_flat_metrics_sha256": "b2d2e04c40d0a990c0e3b328e75870f2e76543ea4e46f776d067c69f97f0cb78",
+      "reference_model_sha256": "31235121f3f38c0d25f691f7ac61dd84322130f3f4abe6742cf07ff3de8a469c",
+      "weight_sha256": {
+        "sqrt_balanced": "85048f54b44c55dbb9047c4cd3b071eff36e84e54cf13ce6aa56c9961f34599b",
+        "within_class_robot_sqrt": "74c5c4a6f31b28d605bc0187d5ce9669211ee64bdfbf9cfc9ccd6769f5f2d03a"
+      },
+      "fit_contributions": {
+        "E-ENV-C": {
+          "rows": 33842,
+          "robots": 14,
+          "weight_before": 80869.94352374709,
+          "weight_after": 80869.94352374709,
+          "max_share_before": 0.1904142781159506,
+          "max_share_after": 0.13037945488007707,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 2189,
+              "clipped_factor": 1.0508509276423883,
+              "multiplier": 1.1748016163768646,
+              "weight_before": 5230.905572173109,
+              "weight_after": 6145.276321303717,
+              "share_before": 0.06468293836061699,
+              "share_after": 0.07598962053805794
+            },
+            "물류로봇03": {
+              "rows": 6444,
+              "clipped_factor": 0.6124719826989666,
+              "multiplier": 0.6847146977112923,
+              "weight_before": 15398.791917351995,
+              "weight_after": 10543.779152808764,
+              "share_before": 0.1904142781159506,
+              "share_after": 0.13037945488007707
+            },
+            "배송로봇04": {
+              "rows": 1233,
+              "clipped_factor": 1.4001754363157695,
+              "multiplier": 1.5653298888790894,
+              "weight_before": 2946.416889213999,
+              "weight_after": 4612.114421784821,
+              "share_before": 0.036434016902074345,
+              "share_after": 0.057031255628742894
+            },
+            "서빙로봇01": {
+              "rows": 2258,
+              "clipped_factor": 1.034670397680349,
+              "multiplier": 1.156712549456702,
+              "weight_before": 5395.790215608443,
+              "weight_after": 6241.378256629971,
+              "share_before": 0.06672182495124401,
+              "share_after": 0.07717797224375726
+            },
+            "서빙로봇02": {
+              "rows": 4371,
+              "clipped_factor": 0.7436585739758813,
+              "multiplier": 0.8313750997008102,
+              "weight_before": 10445.08371675133,
+              "weight_after": 8683.782516397447,
+              "share_before": 0.1291590331540689,
+              "share_after": 0.10737960406572429
+            },
+            "서빙로봇03": {
+              "rows": 2572,
+              "clipped_factor": 0.9694569101992984,
+              "multiplier": 1.0838069560114036,
+              "weight_before": 6146.1348248648865,
+              "weight_after": 6661.223675772494,
+              "share_before": 0.07600023639264819,
+              "share_after": 0.08236958486086313
+            },
+            "안내로봇01": {
+              "rows": 6085,
+              "clipped_factor": 0.630280254118948,
+              "multiplier": 0.7046235025652874,
+              "weight_before": 14540.91384498555,
+              "weight_after": 10245.8696439538,
+              "share_before": 0.17980615802848532,
+              "share_after": 0.12669564485283888
+            },
+            "안내로봇04": {
+              "rows": 20,
+              "clipped_factor": 2.0,
+              "multiplier": 2.235905370541116,
+              "weight_before": 47.79265027111109,
+              "weight_after": 106.8598434135706,
+              "share_before": 0.0005909816204716033,
+              "share_after": 0.0013213789791035491
+            },
+            "안내로봇05": {
+              "rows": 1424,
+              "clipped_factor": 1.3028937419178634,
+              "multiplier": 1.4565735573992806,
+              "weight_before": 3402.83669930311,
+              "weight_after": 4956.481956352757,
+              "share_before": 0.042077891377578155,
+              "share_after": 0.06128954393169953
+            },
+            "안내로봇06": {
+              "rows": 2280,
+              "clipped_factor": 1.0296664666684323,
+              "multiplier": 1.1511183913450211,
+              "weight_before": 5448.362130906665,
+              "weight_after": 6271.709851594412,
+              "share_before": 0.06737190473376278,
+              "share_after": 0.07755303859897902
+            },
+            "안내로봇07": {
+              "rows": 100,
+              "clipped_factor": 2.0,
+              "multiplier": 2.235905370541116,
+              "weight_before": 238.96325135555549,
+              "weight_after": 534.2992170678531,
+              "share_before": 0.0029549081023580166,
+              "share_after": 0.006606894895517746
+            },
+            "청소로봇11": {
+              "rows": 1668,
+              "clipped_factor": 1.2038322386961935,
+              "multiplier": 1.3458274838656767,
+              "weight_before": 3985.9070326106653,
+              "weight_after": 5364.343232620918,
+              "share_before": 0.049287867147331715,
+              "share_after": 0.0663329662279992
+            },
+            "청소로봇12": {
+              "rows": 1543,
+              "clipped_factor": 1.2516445990730227,
+              "multiplier": 1.3992794405380766,
+              "weight_before": 3687.2029684162208,
+              "weight_after": 5159.427306795785,
+              "share_before": 0.045594232019384194,
+              "share_after": 0.06379907147184717
+            },
+            "청소로봇13": {
+              "rows": 1655,
+              "clipped_factor": 1.2085510323340585,
+              "multiplier": 1.3511028718843654,
+              "weight_before": 3954.841809934443,
+              "weight_after": 5343.398127250787,
+              "share_before": 0.048903729094025176,
+              "share_after": 0.0660739688247924
+            }
+          }
+        },
+        "E-ENV-O": {
+          "rows": 44094,
+          "robots": 15,
+          "weight_before": 92310.0270293958,
+          "weight_after": 92310.02702939582,
+          "max_share_before": 0.17326620401868734,
+          "max_share_after": 0.12470173986695697,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 2242,
+              "clipped_factor": 1.1450549149501787,
+              "multiplier": 1.3285794395952277,
+              "weight_before": 4693.588256903557,
+              "weight_after": 6235.804856047669,
+              "share_before": 0.05084592007982946,
+              "share_after": 0.06755284400536356
+            },
+            "물류로봇03": {
+              "rows": 6326,
+              "clipped_factor": 0.6816783884129031,
+              "multiplier": 0.7909348970404604,
+              "weight_before": 13243.371682949108,
+              "weight_after": 10474.644818521901,
+              "share_before": 0.14346623123327437,
+              "share_after": 0.11347244882927275
+            },
+            "배송로봇02": {
+              "rows": 2,
+              "clipped_factor": 2.0,
+              "multiplier": 2.320551481416128,
+              "weight_before": 4.186965438807811,
+              "weight_after": 9.716068851663595,
+              "share_before": 4.5357645031069986e-05,
+              "share_after": 0.00010525475037039633
+            },
+            "배송로봇04": {
+              "rows": 2642,
+              "clipped_factor": 1.0548184383702315,
+              "multiplier": 1.2238802448925434,
+              "weight_before": 5530.981344665119,
+              "weight_after": 6769.258802604834,
+              "share_before": 0.059917449086043455,
+              "share_after": 0.07333178226076335
+            },
+            "서빙로봇01": {
+              "rows": 6339,
+              "clipped_factor": 0.6809790377928204,
+              "multiplier": 0.7901234574817293,
+              "weight_before": 13270.586958301357,
+              "weight_after": 10485.402050305014,
+              "share_before": 0.14376105592597632,
+              "share_after": 0.11358898255945665
+            },
+            "서빙로봇02": {
+              "rows": 7640,
+              "clipped_factor": 0.6202937996673505,
+              "multiplier": 0.7197118478656546,
+              "weight_before": 15994.20797624584,
+              "weight_after": 11511.220977731484,
+              "share_before": 0.17326620401868734,
+              "share_after": 0.12470173986695697
+            },
+            "서빙로봇03": {
+              "rows": 2062,
+              "clipped_factor": 1.1939875240409636,
+              "multiplier": 1.3853547588528163,
+              "weight_before": 4316.761367410853,
+              "weight_after": 5980.245903174617,
+              "share_before": 0.046763732027033156,
+              "share_after": 0.06478435870536824
+            },
+            "안내로봇01": {
+              "rows": 6348,
+              "clipped_factor": 0.680496130956677,
+              "multiplier": 0.7895631523947301,
+              "weight_before": 13289.428302775992,
+              "weight_after": 10492.84290426356,
+              "share_before": 0.14396516532861614,
+              "share_after": 0.11366958977189065
+            },
+            "안내로봇04": {
+              "rows": 333,
+              "clipped_factor": 2.0,
+              "multiplier": 2.320551481416128,
+              "weight_before": 697.1297455615006,
+              "weight_after": 1617.7254638019886,
+              "share_before": 0.007552047897673153,
+              "share_after": 0.01752491593667099
+            },
+            "안내로봇05": {
+              "rows": 2332,
+              "clipped_factor": 1.1227416822569594,
+              "multiplier": 1.3026899370045113,
+              "weight_before": 4882.001701649908,
+              "weight_after": 6359.734489178235,
+              "share_before": 0.052887014106227606,
+              "share_after": 0.06889538107439833
+            },
+            "안내로봇06": {
+              "rows": 4330,
+              "clipped_factor": 0.8239486968042112,
+              "multiplier": 0.9560076844899501,
+              "weight_before": 9064.780175018912,
+              "weight_after": 8665.999505530235,
+              "share_before": 0.09819930149226652,
+              "share_after": 0.09387928683815223
+            },
+            "안내로봇07": {
+              "rows": 259,
+              "clipped_factor": 2.0,
+              "multiplier": 2.320551481416128,
+              "weight_before": 542.2120243256115,
+              "weight_after": 1258.2309162904355,
+              "share_before": 0.005873815031523563,
+              "share_after": 0.013630490172966326
+            },
+            "청소로봇11": {
+              "rows": 1668,
+              "clipped_factor": 1.327535355425262,
+              "multiplier": 1.5403070678321886,
+              "weight_before": 3491.9291759657144,
+              "weight_after": 5378.64319010942,
+              "share_before": 0.03782827595591237,
+              "share_after": 0.05826716081879826
+            },
+            "청소로봇12": {
+              "rows": 619,
+              "clipped_factor": 2.0,
+              "multiplier": 2.320551481416128,
+              "weight_before": 1295.8658033110175,
+              "weight_after": 3007.1233095898824,
+              "share_before": 0.01403819113711616,
+              "share_after": 0.032576345239637663
+            },
+            "청소로봇13": {
+              "rows": 952,
+              "clipped_factor": 1.7572180075478456,
+              "multiplier": 2.038857425293125,
+              "weight_before": 1992.9955488725182,
+              "weight_after": 4063.4337733948805,
+              "share_before": 0.021590239034789314,
+              "share_after": 0.04401941916993366
+            }
+          }
+        },
+        "E-INF-A": {
+          "rows": 3147,
+          "robots": 1,
+          "weight_before": 24660.81928614829,
+          "weight_after": 24660.81928614829,
+          "max_share_before": 1.0,
+          "max_share_after": 1.0,
+          "per_robot": {
+            "배송로봇02": {
+              "rows": 3147,
+              "clipped_factor": 1.0,
+              "multiplier": 1.0,
+              "weight_before": 24660.81928614829,
+              "weight_after": 24660.81928614829,
+              "share_before": 1.0,
+              "share_after": 1.0
+            }
+          }
+        },
+        "E-INF-E": {
+          "rows": 330,
+          "robots": 2,
+          "weight_before": 5533.159879321434,
+          "weight_after": 5533.159879321434,
+          "max_share_before": 0.593939393939394,
+          "max_share_after": 0.5473916671118846,
+          "per_robot": {
+            "배송로봇02": {
+              "rows": 196,
+              "clipped_factor": 0.917516612761795,
+              "multiplier": 0.921628827280214,
+              "weight_before": 3286.3616252939423,
+              "weight_after": 3028.805610738354,
+              "share_before": 0.593939393939394,
+              "share_after": 0.5473916671118846
+            },
+            "배송로봇04": {
+              "rows": 134,
+              "clipped_factor": 1.1096590843957839,
+              "multiplier": 1.114632461590135,
+              "weight_before": 2246.798254027491,
+              "weight_after": 2504.35426858308,
+              "share_before": 0.40606060606060607,
+              "share_after": 0.45260833288811536
+            }
+          }
+        },
+        "E-RBT-B": {
+          "rows": 9908,
+          "robots": 11,
+          "weight_before": 43757.462392915455,
+          "weight_after": 43757.46239291546,
+          "max_share_before": 0.2380904319741623,
+          "max_share_after": 0.16778566702302644,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 1006,
+              "clipped_factor": 0.9462320761187588,
+              "multiplier": 1.0791402615023138,
+              "weight_before": 4442.875168275429,
+              "weight_after": 4794.485470914883,
+              "share_before": 0.10153411384739604,
+              "share_after": 0.10956955016868464
+            },
+            "물류로봇03": {
+              "rows": 1,
+              "clipped_factor": 2.0,
+              "multiplier": 2.280920904581286,
+              "weight_before": 4.416376906834422,
+              "weight_after": 10.073406409308673,
+              "share_before": 0.00010092854259184497,
+              "share_after": 0.00023021002266666182
+            },
+            "배송로봇02": {
+              "rows": 218,
+              "clipped_factor": 2.0,
+              "multiplier": 2.280920904581286,
+              "weight_before": 962.770165689904,
+              "weight_after": 2196.0025972292906,
+              "share_before": 0.022002422285022204,
+              "share_after": 0.05018578494133228
+            },
+            "배송로봇04": {
+              "rows": 52,
+              "clipped_factor": 2.0,
+              "multiplier": 2.280920904581286,
+              "weight_before": 229.65159915538996,
+              "weight_after": 523.8171332840509,
+              "share_before": 0.005248284214775939,
+              "share_after": 0.011970921178666412
+            },
+            "서빙로봇01": {
+              "rows": 724,
+              "clipped_factor": 1.1153916097019336,
+              "multiplier": 1.2720600196818554,
+              "weight_before": 3197.4568805481217,
+              "weight_after": 4067.357062401928,
+              "share_before": 0.07307226483649576,
+              "share_after": 0.09295230664611052
+            },
+            "서빙로봇02": {
+              "rows": 1096,
+              "clipped_factor": 0.9065492006605679,
+              "multiplier": 1.033883511409072,
+              "weight_before": 4840.349089890527,
+              "weight_after": 5004.357113501724,
+              "share_before": 0.11061768268066209,
+              "share_after": 0.11436579819381737
+            },
+            "서빙로봇03": {
+              "rows": 1054,
+              "clipped_factor": 0.9244349382997243,
+              "multiplier": 1.0542814878465763,
+              "weight_before": 4654.8612598034815,
+              "weight_after": 4907.534054705003,
+              "share_before": 0.1063786838918046,
+              "share_after": 0.11215307712861235
+            },
+            "안내로봇05": {
+              "rows": 1793,
+              "clipped_factor": 0.7087719333473841,
+              "multiplier": 0.8083263596762711,
+              "weight_before": 7918.563793954119,
+              "weight_after": 6400.783845431255,
+              "share_before": 0.18096487686717805,
+              "share_after": 0.14627868014731063
+            },
+            "안내로봇06": {
+              "rows": 2359,
+              "clipped_factor": 0.6179206172675313,
+              "multiplier": 0.704714026648642,
+              "weight_before": 10418.233123222402,
+              "weight_after": 7341.875014830317,
+              "share_before": 0.2380904319741623,
+              "share_after": 0.16778566702302644
+            },
+            "안내로봇07": {
+              "rows": 980,
+              "clipped_factor": 0.9587019672278788,
+              "multiplier": 1.0933616791566358,
+              "weight_before": 4328.049368697734,
+              "weight_after": 4732.123325232173,
+              "share_before": 0.09890997174000807,
+              "share_after": 0.10814437278699061
+            },
+            "청소로봇11": {
+              "rows": 625,
+              "clipped_factor": 1.2004847505752152,
+              "multiplier": 1.3691053816090295,
+              "weight_before": 2760.2355667715137,
+              "weight_after": 3779.0533689755293,
+              "share_before": 0.06308033911990311,
+              "share_after": 0.0863636317627819
+            }
+          }
+        },
+        "E-RBT-E": {
+          "rows": 15408,
+          "robots": 11,
+          "weight_before": 54567.274719771594,
+          "weight_after": 54567.274719771565,
+          "max_share_before": 0.3894080996884735,
+          "max_share_after": 0.3074151989504097,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 3018,
+              "clipped_factor": 0.6812667207783238,
+              "multiplier": 1.0756414397846732,
+              "weight_before": 10688.21619316398,
+              "weight_after": 11496.688254744762,
+              "share_before": 0.1958722741433022,
+              "share_after": 0.2106883349733998
+            },
+            "물류로봇03": {
+              "rows": 6000,
+              "clipped_factor": 0.5,
+              "multiplier": 0.7894422309046519,
+              "weight_before": 21248.93875380513,
+              "weight_after": 16774.809614160236,
+              "share_before": 0.3894080996884735,
+              "share_after": 0.3074151989504097
+            },
+            "배송로봇04": {
+              "rows": 3384,
+              "clipped_factor": 0.6433711984794486,
+              "multiplier": 1.015808788454831,
+              "weight_before": 11984.401457146094,
+              "weight_after": 12173.860324539884,
+              "share_before": 0.21962616822429906,
+              "share_after": 0.22309819185690216
+            },
+            "서빙로봇02": {
+              "rows": 45,
+              "clipped_factor": 2.0,
+              "multiplier": 3.1577689236186077,
+              "weight_before": 159.36704065353848,
+              "weight_after": 503.2442884248071,
+              "share_before": 0.0029205607476635513,
+              "share_after": 0.00922245596851229
+            },
+            "서빙로봇03": {
+              "rows": 2719,
+              "clipped_factor": 0.7177483264131485,
+              "multiplier": 1.1332416800633525,
+              "weight_before": 9629.310745266024,
+              "weight_after": 10912.336286817363,
+              "share_before": 0.1764667705088266,
+              "share_after": 0.19997949948677674
+            },
+            "안내로봇01": {
+              "rows": 5,
+              "clipped_factor": 2.0,
+              "multiplier": 3.1577689236186077,
+              "weight_before": 17.707448961504276,
+              "weight_after": 55.916032047200794,
+              "share_before": 0.0003245067497403946,
+              "share_after": 0.0010247173298346991
+            },
+            "안내로봇05": {
+              "rows": 81,
+              "clipped_factor": 2.0,
+              "multiplier": 3.1577689236186077,
+              "weight_before": 286.86067317636923,
+              "weight_after": 905.8397191646527,
+              "share_before": 0.005257009345794392,
+              "share_after": 0.01660042074332212
+            },
+            "안내로봇07": {
+              "rows": 77,
+              "clipped_factor": 2.0,
+              "multiplier": 3.1577689236186077,
+              "weight_before": 272.6947140071658,
+              "weight_after": 861.1068935268921,
+              "share_before": 0.004997403946002077,
+              "share_after": 0.015780646879454362
+            },
+            "청소로봇11": {
+              "rows": 4,
+              "clipped_factor": 2.0,
+              "multiplier": 3.1577689236186077,
+              "weight_before": 14.16595916920342,
+              "weight_after": 44.732825637760634,
+              "share_before": 0.00025960539979231567,
+              "share_after": 0.0008197738638677592
+            },
+            "청소로봇12": {
+              "rows": 16,
+              "clipped_factor": 2.0,
+              "multiplier": 3.1577689236186077,
+              "weight_before": 56.66383667681368,
+              "weight_after": 178.93130255104253,
+              "share_before": 0.0010384215991692627,
+              "share_after": 0.003279095455471037
+            },
+            "청소로봇13": {
+              "rows": 59,
+              "clipped_factor": 2.0,
+              "multiplier": 3.1577689236186077,
+              "weight_before": 208.94789774575045,
+              "weight_after": 659.8091781569693,
+              "share_before": 0.0038291796469366564,
+              "share_after": 0.012091664492049448
+            }
+          }
+        },
+        "E-RBT-N": {
+          "rows": 19,
+          "robots": 10,
+          "weight_before": 318.57587183971884,
+          "weight_after": 318.5758718397189,
+          "max_share_before": 0.21052631578947367,
+          "max_share_after": 0.15046046084512446,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 2,
+              "clipped_factor": 0.9746794344808963,
+              "multiplier": 1.010720315558385,
+              "weight_before": 33.53430229891778,
+              "weight_after": 33.89380060159245,
+              "share_before": 0.10526315789473684,
+              "share_after": 0.10639161216404054
+            },
+            "물류로봇03": {
+              "rows": 3,
+              "clipped_factor": 0.7958224257542215,
+              "multiplier": 0.8252496819276137,
+              "weight_before": 50.30145344837667,
+              "weight_after": 41.51125845876952,
+              "share_before": 0.15789473684210525,
+              "share_after": 0.1303025813569917
+            },
+            "배송로봇02": {
+              "rows": 1,
+              "clipped_factor": 1.378404875209022,
+              "multiplier": 1.4293743780286823,
+              "weight_before": 16.76715114945889,
+              "weight_after": 23.966536245570705,
+              "share_before": 0.05263157894736842,
+              "share_after": 0.07523023042256223
+            },
+            "배송로봇04": {
+              "rows": 2,
+              "clipped_factor": 0.9746794344808963,
+              "multiplier": 1.010720315558385,
+              "weight_before": 33.53430229891778,
+              "weight_after": 33.89380060159245,
+              "share_before": 0.10526315789473684,
+              "share_after": 0.10639161216404054
+            },
+            "서빙로봇03": {
+              "rows": 1,
+              "clipped_factor": 1.378404875209022,
+              "multiplier": 1.4293743780286823,
+              "weight_before": 16.76715114945889,
+              "weight_after": 23.966536245570705,
+              "share_before": 0.05263157894736842,
+              "share_after": 0.07523023042256223
+            },
+            "안내로봇05": {
+              "rows": 4,
+              "clipped_factor": 0.689202437604511,
+              "multiplier": 0.7146871890143411,
+              "weight_before": 67.06860459783556,
+              "weight_after": 47.93307249114141,
+              "share_before": 0.21052631578947367,
+              "share_after": 0.15046046084512446
+            },
+            "안내로봇06": {
+              "rows": 1,
+              "clipped_factor": 1.378404875209022,
+              "multiplier": 1.4293743780286823,
+              "weight_before": 16.76715114945889,
+              "weight_after": 23.966536245570705,
+              "share_before": 0.05263157894736842,
+              "share_after": 0.07523023042256223
+            },
+            "안내로봇07": {
+              "rows": 1,
+              "clipped_factor": 1.378404875209022,
+              "multiplier": 1.4293743780286823,
+              "weight_before": 16.76715114945889,
+              "weight_after": 23.966536245570705,
+              "share_before": 0.05263157894736842,
+              "share_after": 0.07523023042256223
+            },
+            "청소로봇11": {
+              "rows": 3,
+              "clipped_factor": 0.7958224257542215,
+              "multiplier": 0.8252496819276137,
+              "weight_before": 50.30145344837667,
+              "weight_after": 41.51125845876952,
+              "share_before": 0.15789473684210525,
+              "share_after": 0.1303025813569917
+            },
+            "청소로봇13": {
+              "rows": 1,
+              "clipped_factor": 1.378404875209022,
+              "multiplier": 1.4293743780286823,
+              "weight_before": 16.76715114945889,
+              "weight_after": 23.966536245570705,
+              "share_before": 0.05263157894736842,
+              "share_after": 0.07523023042256223
+            }
+          }
+        },
+        "E-RBT-S": {
+          "rows": 128,
+          "robots": 9,
+          "weight_before": 2146.1953471307384,
+          "weight_after": 2146.195347130739,
+          "max_share_before": 0.5390625,
+          "max_share_after": 0.3454250927775292,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 27,
+              "clipped_factor": 0.7257747386024231,
+              "multiplier": 0.9301363252584963,
+              "weight_before": 452.71308103539,
+              "weight_after": 421.08488159070953,
+              "share_before": 0.2109375,
+              "share_after": 0.196200631109214
+            },
+            "배송로봇04": {
+              "rows": 3,
+              "clipped_factor": 2.0,
+              "multiplier": 2.563154311624565,
+              "weight_before": 50.30145344837667,
+              "weight_after": 128.930387287189,
+              "share_before": 0.0234375,
+              "share_after": 0.06007392917870073
+            },
+            "서빙로봇02": {
+              "rows": 1,
+              "clipped_factor": 2.0,
+              "multiplier": 2.563154311624565,
+              "weight_before": 16.76715114945889,
+              "weight_after": 42.976795762396335,
+              "share_before": 0.0078125,
+              "share_after": 0.02002464305956691
+            },
+            "서빙로봇03": {
+              "rows": 6,
+              "clipped_factor": 1.539600717839002,
+              "multiplier": 1.9731171090546569,
+              "weight_before": 100.60290689675334,
+              "weight_after": 198.50131681861674,
+              "share_before": 0.046875,
+              "share_after": 0.09248986448693702
+            },
+            "안내로봇01": {
+              "rows": 5,
+              "clipped_factor": 1.6865480854231356,
+              "multiplier": 2.1614414984572328,
+              "weight_before": 83.83575574729446,
+              "weight_after": 181.2060815267267,
+              "share_before": 0.0390625,
+              "share_after": 0.08443130853348566
+            },
+            "안내로봇04": {
+              "rows": 1,
+              "clipped_factor": 2.0,
+              "multiplier": 2.563154311624565,
+              "weight_before": 16.76715114945889,
+              "weight_after": 42.976795762396335,
+              "share_before": 0.0078125,
+              "share_after": 0.02002464305956691
+            },
+            "안내로봇06": {
+              "rows": 14,
+              "clipped_factor": 1.0079052613579393,
+              "multiplier": 1.2917083581793434,
+              "weight_before": 234.74011609242444,
+              "weight_after": 303.21576995657404,
+              "share_before": 0.109375,
+              "share_after": 0.14128060167586565
+            },
+            "안내로봇07": {
+              "rows": 2,
+              "clipped_factor": 2.0,
+              "multiplier": 2.563154311624565,
+              "weight_before": 33.53430229891778,
+              "weight_after": 85.95359152479267,
+              "share_before": 0.015625,
+              "share_after": 0.04004928611913382
+            },
+            "청소로봇11": {
+              "rows": 69,
+              "clipped_factor": 0.5,
+              "multiplier": 0.6407885779061413,
+              "weight_before": 1156.9334293126633,
+              "weight_after": 741.3497269013368,
+              "share_before": 0.5390625,
+              "share_after": 0.3454250927775292
+            }
+          }
+        },
+        "정상": {
+          "rows": 511770,
+          "robots": 18,
+          "weight_before": 314482.5419497299,
+          "weight_after": 314482.5419497298,
+          "max_share_before": 0.11204056509760243,
+          "max_share_after": 0.08072296035852254,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 32081,
+              "clipped_factor": 0.9414065394165151,
+              "multiplier": 0.9632142487848623,
+              "weight_before": 19713.76678642609,
+              "weight_after": 18988.581065907376,
+              "share_before": 0.06268636301463548,
+              "share_after": 0.060380398060197286
+            },
+            "물류로봇03": {
+              "rows": 15912,
+              "clipped_factor": 1.33671485477759,
+              "multiplier": 1.3676798925596834,
+              "weight_before": 9777.92017410966,
+              "weight_after": 13373.06481318346,
+              "share_before": 0.031092092150770852,
+              "share_after": 0.04252402925222206
+            },
+            "배송로봇02": {
+              "rows": 44633,
+              "clipped_factor": 0.7981290529344561,
+              "multiplier": 0.8166177352370209,
+              "weight_before": 27426.967768416067,
+              "weight_after": 22397.348303462695,
+              "share_before": 0.0872130058424683,
+              "share_after": 0.07121968731428953
+            },
+            "배송로봇04": {
+              "rows": 35978,
+              "clipped_factor": 0.8889608821315822,
+              "multiplier": 0.9095536863512881,
+              "weight_before": 22108.472349429194,
+              "weight_after": 20108.842525018845,
+              "share_before": 0.0703011118275788,
+              "share_after": 0.06394263541736843
+            },
+            "서빙로봇01": {
+              "rows": 23513,
+              "clipped_factor": 1.0996314122605844,
+              "multiplier": 1.1251044053266268,
+              "weight_before": 14448.732846520892,
+              "weight_after": 16256.332977008187,
+              "share_before": 0.04594446724114348,
+              "share_after": 0.05169232249339543
+            },
+            "서빙로봇02": {
+              "rows": 57339,
+              "clipped_factor": 0.7041677031414855,
+              "multiplier": 0.7204797680929399,
+              "weight_before": 35234.80171337819,
+              "weight_after": 25385.96176725544,
+              "share_before": 0.11204056509760243,
+              "share_after": 0.08072296035852254
+            },
+            "서빙로봇03": {
+              "rows": 33842,
+              "clipped_factor": 0.9165858508447295,
+              "multiplier": 0.9378185882535328,
+              "weight_before": 20795.90086301025,
+              "weight_after": 19502.782388808697,
+              "share_before": 0.0661273619008539,
+              "share_after": 0.06201546918278925
+            },
+            "안내로봇01": {
+              "rows": 20112,
+              "clipped_factor": 1.188977207206888,
+              "multiplier": 1.2165198981642162,
+              "weight_before": 12358.819164259268,
+              "weight_after": 15034.749431134649,
+              "share_before": 0.039298903804443404,
+              "share_after": 0.04780789845414682
+            },
+            "안내로봇02": {
+              "rows": 21819,
+              "clipped_factor": 1.1415205606825105,
+              "multiplier": 1.1679639170679317,
+              "weight_before": 13407.770253827217,
+              "weight_after": 15659.791864806934,
+              "share_before": 0.042634386540828885,
+              "share_after": 0.04979542510601482
+            },
+            "안내로봇04": {
+              "rows": 24654,
+              "clipped_factor": 1.0738842269792217,
+              "multiplier": 1.098760785762986,
+              "weight_before": 15149.877072178202,
+              "weight_after": 16646.090836039166,
+              "share_before": 0.048173984407057856,
+              "share_after": 0.052931684960432726
+            },
+            "안내로봇05": {
+              "rows": 7761,
+              "clipped_factor": 1.9140016934417692,
+              "multiplier": 1.9583395973264957,
+              "weight_before": 4769.132633940741,
+              "weight_after": 9339.58128194816,
+              "share_before": 0.01516501553432206,
+              "share_after": 0.02969825041493431
+            },
+            "안내로봇06": {
+              "rows": 29319,
+              "clipped_factor": 0.9847513450225964,
+              "multiplier": 1.0075631380505607,
+              "weight_before": 18016.518450522944,
+              "weight_after": 18152.779866754725,
+              "share_before": 0.057289407350958436,
+              "share_after": 0.05772269504758855
+            },
+            "안내로봇07": {
+              "rows": 23367,
+              "clipped_factor": 1.1030613816259915,
+              "multiplier": 1.12861383003033,
+              "weight_before": 14359.015881625215,
+              "weight_after": 16205.783909627367,
+              "share_before": 0.045659182836039626,
+              "share_after": 0.05153158521663778
+            },
+            "청소로봇05": {
+              "rows": 22243,
+              "clipped_factor": 1.1305882783248264,
+              "multiplier": 1.15677838807725,
+              "weight_before": 13668.318151880414,
+              "weight_after": 15811.21503945924,
+              "share_before": 0.04346288371729488,
+              "share_after": 0.05027692456768132
+            },
+            "청소로봇06": {
+              "rows": 11886,
+              "clipped_factor": 1.546618840899821,
+              "multiplier": 1.5824463105144446,
+              "weight_before": 7303.944142123392,
+              "weight_after": 11558.099459906753,
+              "share_before": 0.023225276979893312,
+              "share_after": 0.03675275386750824
+            },
+            "청소로봇11": {
+              "rows": 32324,
+              "clipped_factor": 0.937861288989375,
+              "multiplier": 0.9595868725303395,
+              "weight_before": 19863.090227999033,
+              "weight_after": 19060.36063067354,
+              "share_before": 0.06316118568888368,
+              "share_after": 0.06060864464050392
+            },
+            "청소로봇12": {
+              "rows": 41362,
+              "clipped_factor": 0.829087551262178,
+              "multiplier": 0.8482933880625539,
+              "weight_before": 25416.939054897168,
+              "weight_after": 21561.021345058165,
+              "share_before": 0.08082146276647713,
+              "share_after": 0.06856031247834643
+            },
+            "청소로봇13": {
+              "rows": 33625,
+              "clipped_factor": 0.9195387023018546,
+              "multiplier": 0.9408398425989837,
+              "weight_before": 20662.554415185852,
+              "weight_after": 19440.15444367639,
+              "share_before": 0.06570334329874748,
+              "share_after": 0.06181632316742056
+            }
+          }
+        }
+      },
+      "changed": true
+    },
+    {
+      "split_seed": 2026,
+      "fit_assets": [
+        "물류로봇01",
+        "물류로봇02",
+        "물류로봇03",
+        "배송로봇01",
+        "배송로봇03",
+        "서빙로봇01",
+        "서빙로봇02",
+        "서빙로봇03",
+        "안내로봇01",
+        "안내로봇02",
+        "안내로봇03",
+        "안내로봇05",
+        "안내로봇07",
+        "청소로봇05",
+        "청소로봇06",
+        "청소로봇11",
+        "청소로봇12",
+        "청소로봇13"
+      ],
+      "holdout_assets": [
+        "배송로봇02",
+        "배송로봇04",
+        "안내로봇04",
+        "안내로봇06",
+        "청소로봇03"
+      ],
+      "fit_rows": 628843,
+      "holdout_rows": 178822,
+      "fit_index_sha256": "1e71bdd8746b91d99539c1bef4fbdae31000cc1b44de5e92fd98418885335fc3",
+      "holdout_index_sha256": "04d187854e6414d972d70dc1ec9d7d7de0ae4db50b81081e258564802b8d8ae5",
+      "holdout_support": {
+        "schema": "servicerobot.diagnosis.class_support.v1",
+        "class_order": [
+          "E-ENV-C",
+          "E-ENV-O",
+          "E-INF-A",
+          "E-INF-E",
+          "E-RBT-B",
+          "E-RBT-E",
+          "E-RBT-N",
+          "E-RBT-S",
+          "정상"
+        ],
+        "unit": "sensor_windows",
+        "policy": {
+          "min_rows_per_class": 20,
+          "min_assets_per_class": 2
+        },
+        "rows": 178822,
+        "assets": 5,
+        "per_class": {
+          "E-ENV-C": {
+            "rows": 3533,
+            "assets": 3
+          },
+          "E-ENV-O": {
+            "rows": 7307,
+            "assets": 4
+          },
+          "E-INF-A": {
+            "rows": 3147,
+            "assets": 1
+          },
+          "E-INF-E": {
+            "rows": 330,
+            "assets": 2
+          },
+          "E-RBT-B": {
+            "rows": 2629,
+            "assets": 3
+          },
+          "E-RBT-E": {
+            "rows": 3384,
+            "assets": 1
+          },
+          "E-RBT-N": {
+            "rows": 4,
+            "assets": 3
+          },
+          "E-RBT-S": {
+            "rows": 18,
+            "assets": 3
+          },
+          "정상": {
+            "rows": 158470,
+            "assets": 5
+          }
+        },
+        "sufficient_support": false,
+        "issues": [
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-INF-A",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_assets",
+            "class_name": "E-RBT-E",
+            "actual": 1,
+            "minimum": 2
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-N",
+            "actual": 4,
+            "minimum": 20
+          },
+          {
+            "code": "insufficient_class_rows",
+            "class_name": "E-RBT-S",
+            "actual": 18,
+            "minimum": 20
+          }
+        ],
+        "policy_basis": "declared_engineering_minima_not_statistical_power",
+        "limitations": [
+          "overlapping_windows_not_independent_failure_episodes",
+          "robot_identity_not_independently_verified",
+          "passing_minima_does_not_prove_reliable_metrics_or_training_readiness"
+        ]
+      },
+      "fit_labels_sha256": "a2aeec5eaeecaf10a6ce7a2c39207d5d2650a164798c5d0bcb97ff3884aca6b9",
+      "sample_weight_sha256": "086d22696753f91ddb725c9521f370ed69c809c096148d96e5ab2efe17af6285",
+      "reference_flat_metrics_sha256": "45e42810374a8cdc2f17c21a583351e94381106c94160d0c01bf4527ec50f211",
+      "reference_model_sha256": "05b915ff66edf7106798cfb5db10186b91760bf804b80dee98db0b14c7e367fc",
+      "weight_sha256": {
+        "sqrt_balanced": "086d22696753f91ddb725c9521f370ed69c809c096148d96e5ab2efe17af6285",
+        "within_class_robot_sqrt": "59c77f63d1cc018b79a37d2cca8c3743f0cdbeb5d8c0173bc313eb2d7091a15c"
+      },
+      "fit_contributions": {
+        "E-ENV-C": {
+          "rows": 31633,
+          "robots": 13,
+          "weight_before": 77695.58445904999,
+          "weight_after": 77695.58445905,
+          "max_share_before": 0.203711314133974,
+          "max_share_after": 0.13809266608506324,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 2189,
+              "clipped_factor": 1.054327741254514,
+              "multiplier": 1.1630820388368603,
+              "weight_before": 5376.525602404466,
+              "weight_after": 6253.340359503165,
+              "share_before": 0.06919988619479657,
+              "share_after": 0.08048514472272274
+            },
+            "물류로봇02": {
+              "rows": 514,
+              "clipped_factor": 2.0,
+              "multiplier": 2.2063007418413227,
+              "weight_before": 1262.4642118026018,
+              "weight_after": 2785.375727048201,
+              "share_before": 0.016248854044826604,
+              "share_after": 0.03584985873317233
+            },
+            "물류로봇03": {
+              "rows": 6444,
+              "clipped_factor": 0.6144983889859847,
+              "multiplier": 0.677884125740038,
+              "weight_before": 15827.469612560244,
+              "weight_after": 10729.190400987418,
+              "share_before": 0.203711314133974,
+              "share_after": 0.13809266608506324
+            },
+            "서빙로봇01": {
+              "rows": 2258,
+              "clipped_factor": 1.0380936768801774,
+              "multiplier": 1.145173424700761,
+              "weight_before": 5546.000370136721,
+              "weight_after": 6351.132237261158,
+              "share_before": 0.07138115259381027,
+              "share_after": 0.08174379897494134
+            },
+            "서빙로봇02": {
+              "rows": 4371,
+              "clipped_factor": 0.7461190202530464,
+              "multiplier": 0.8230814739431087,
+              "weight_before": 10735.858112430296,
+              "weight_after": 8836.485919223209,
+              "share_before": 0.13817848449404102,
+              "share_after": 0.11373215068458031
+            },
+            "서빙로봇03": {
+              "rows": 2572,
+              "clipped_factor": 0.9726644260258411,
+              "multiplier": 1.0729951223517389,
+              "weight_before": 6317.2333711211895,
+              "weight_after": 6778.360593970669,
+              "share_before": 0.08130749533714791,
+              "share_after": 0.08724254590739648
+            },
+            "안내로봇01": {
+              "rows": 6085,
+              "clipped_factor": 0.6323655803144447,
+              "multiplier": 0.697594324481339,
+              "weight_before": 14945.709589141696,
+              "weight_after": 10426.042184731572,
+              "share_before": 0.19236240634780136,
+              "share_after": 0.13419092291179938
+            },
+            "안내로봇03": {
+              "rows": 810,
+              "clipped_factor": 1.7332292320262306,
+              "multiplier": 1.9120124702002694,
+              "weight_before": 1989.4864038134385,
+              "weight_after": 3803.9228133851834,
+              "share_before": 0.025606170771030255,
+              "share_after": 0.04895931782828751
+            },
+            "안내로봇05": {
+              "rows": 1424,
+              "clipped_factor": 1.3072044567660828,
+              "multiplier": 1.442043081350646,
+              "weight_before": 3497.5662210251066,
+              "weight_after": 5043.6411705949795,
+              "share_before": 0.04501628046660133,
+              "share_after": 0.0649154157950027
+            },
+            "안내로봇07": {
+              "rows": 100,
+              "clipped_factor": 2.0,
+              "multiplier": 2.2063007418413227,
+              "weight_before": 245.6156054090665,
+              "weight_after": 541.901892421829,
+              "share_before": 0.0031612556507444756,
+              "share_after": 0.006974680687387612
+            },
+            "청소로봇11": {
+              "rows": 1668,
+              "clipped_factor": 1.2078152016494688,
+              "multiplier": 1.332401787703225,
+              "weight_before": 4096.8682982232285,
+              "weight_after": 5458.674644537299,
+              "share_before": 0.05272974425441786,
+              "share_after": 0.07025720550972023
+            },
+            "청소로봇12": {
+              "rows": 1543,
+              "clipped_factor": 1.25578575255648,
+              "multiplier": 1.3853205187295627,
+              "weight_before": 3789.848791461896,
+              "weight_after": 5250.1552936946,
+              "share_before": 0.04877817469098726,
+              "share_after": 0.06757340626559973
+            },
+            "청소로봇13": {
+              "rows": 1655,
+              "clipped_factor": 1.2125496077453155,
+              "multiplier": 1.3376245495439474,
+              "weight_before": 4064.93826952005,
+              "weight_after": 5437.36122169071,
+              "share_before": 0.05231878101982107,
+              "share_after": 0.06998288589432661
+            }
+          }
+        },
+        "E-ENV-O": {
+          "rows": 43458,
+          "robots": 13,
+          "weight_before": 91066.99688773345,
+          "weight_after": 91066.99688773349,
+          "max_share_before": 0.17580192369644254,
+          "max_share_after": 0.1310766294518556,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 2242,
+              "clipped_factor": 1.221083569365079,
+              "multiplier": 1.3763551664706382,
+              "weight_before": 4698.1500994592125,
+              "weight_after": 6466.3231622452295,
+              "share_before": 0.05159004095908693,
+              "share_after": 0.07100621941247114
+            },
+            "물류로봇02": {
+              "rows": 558,
+              "clipped_factor": 2.0,
+              "multiplier": 2.2543177240298053,
+              "weight_before": 1169.2987312659413,
+              "weight_after": 2635.970854578376,
+              "share_before": 0.012839983432279442,
+              "share_after": 0.028945402227636603
+            },
+            "물류로봇03": {
+              "rows": 6326,
+              "clipped_factor": 0.7269400522318875,
+              "multiplier": 0.8193769220267483,
+              "weight_before": 13256.243322559758,
+              "weight_after": 10861.85985127665,
+              "share_before": 0.14556583367849418,
+              "share_after": 0.11927328475174213
+            },
+            "서빙로봇01": {
+              "rows": 6339,
+              "clipped_factor": 0.7261942665579791,
+              "multiplier": 0.8185363030952387,
+              "weight_before": 13283.485049273839,
+              "weight_after": 10873.014744453483,
+              "share_before": 0.14586497307745408,
+              "share_after": 0.1193957758139058
+            },
+            "서빙로봇02": {
+              "rows": 7640,
+              "clipped_factor": 0.6614796871866983,
+              "multiplier": 0.7455926914553327,
+              "weight_before": 16009.75323812149,
+              "weight_after": 11936.75500634673,
+              "share_before": 0.17580192369644254,
+              "share_after": 0.1310766294518556
+            },
+            "서빙로봇03": {
+              "rows": 2062,
+              "clipped_factor": 1.2732651758424602,
+              "multiplier": 1.4351721266457926,
+              "weight_before": 4320.956960341166,
+              "weight_after": 6201.316989917772,
+              "share_before": 0.04744811081964195,
+              "share_after": 0.06809620611035078
+            },
+            "안내로봇01": {
+              "rows": 6348,
+              "clipped_factor": 0.7256792959697131,
+              "multiplier": 0.8179558494329977,
+              "weight_before": 13302.34470622974,
+              "weight_after": 10880.730663634688,
+              "share_before": 0.14607206958442634,
+              "share_after": 0.11948050375536538
+            },
+            "안내로봇03": {
+              "rows": 6113,
+              "clipped_factor": 0.7394962801748599,
+              "multiplier": 0.8335297856261488,
+              "weight_before": 12809.898107936737,
+              "weight_after": 10677.431623801316,
+              "share_before": 0.14066454968015096,
+              "share_after": 0.11724809194009496
+            },
+            "안내로봇05": {
+              "rows": 2332,
+              "clipped_factor": 1.1972887963237393,
+              "multiplier": 1.3495346771674588,
+              "weight_before": 4886.746669018235,
+              "weight_after": 6594.834088372678,
+              "share_before": 0.053661006028809424,
+              "share_after": 0.07241738844757038
+            },
+            "안내로봇07": {
+              "rows": 259,
+              "clipped_factor": 2.0,
+              "multiplier": 2.2543177240298053,
+              "weight_before": 542.7390168420767,
+              "weight_after": 1223.5061851896046,
+              "share_before": 0.00595977725620139,
+              "share_after": 0.013435231499924516
+            },
+            "청소로봇11": {
+              "rows": 1668,
+              "clipped_factor": 1.4156802342807713,
+              "multiplier": 1.5956965218489052,
+              "weight_before": 3495.323089160556,
+              "weight_after": 5577.474896111669,
+              "share_before": 0.038381885958856825,
+              "share_after": 0.061245841926549166
+            },
+            "청소로봇12": {
+              "rows": 619,
+              "clipped_factor": 2.0,
+              "multiplier": 2.2543177240298053,
+              "weight_before": 1297.1252950781677,
+              "weight_after": 2924.1325429821045,
+              "share_before": 0.014243637535091353,
+              "share_after": 0.03210968455001264
+            },
+            "청소로봇13": {
+              "rows": 952,
+              "clipped_factor": 1.87389269177756,
+              "multiplier": 2.1121747540020377,
+              "weight_before": 1994.9326024465522,
+              "weight_after": 4213.646278823191,
+              "share_before": 0.02190620829306457,
+              "share_after": 0.04626974011252105
+            }
+          }
+        },
+        "E-INF-A": {
+          "rows": 1,
+          "robots": 1,
+          "weight_before": 16.526324901552513,
+          "weight_after": 16.526324901552513,
+          "max_share_before": 1.0,
+          "max_share_after": 1.0,
+          "per_robot": {
+            "배송로봇03": {
+              "rows": 1,
+              "clipped_factor": 1.0,
+              "multiplier": 1.0,
+              "weight_before": 16.526324901552513,
+              "weight_after": 16.526324901552513,
+              "share_before": 1.0,
+              "share_after": 1.0
+            }
+          }
+        },
+        "E-INF-E": {
+          "rows": 13943,
+          "robots": 2,
+          "weight_before": 51582.72259841114,
+          "weight_after": 51582.72259841115,
+          "max_share_before": 0.672739008821631,
+          "max_share_after": 0.5891129884325809,
+          "per_robot": {
+            "배송로봇01": {
+              "rows": 4563,
+              "clipped_factor": 1.236055244030017,
+              "multiplier": 1.2555331146799311,
+              "weight_before": 16881.012925234892,
+              "weight_after": 21194.67073697234,
+              "share_before": 0.3272609911783691,
+              "share_after": 0.4108870115674192
+            },
+            "배송로봇03": {
+              "rows": 9380,
+              "clipped_factor": 0.8621080426405388,
+              "multiplier": 0.8756932193726519,
+              "weight_before": 34701.709673176265,
+              "weight_after": 30388.05186143882,
+              "share_before": 0.672739008821631,
+              "share_after": 0.5891129884325809
+            }
+          }
+        },
+        "E-RBT-B": {
+          "rows": 9201,
+          "robots": 10,
+          "weight_before": 41902.85968542076,
+          "weight_after": 41902.85968542076,
+          "max_share_before": 0.19487012281273774,
+          "max_share_after": 0.1504141950772436,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 1006,
+              "clipped_factor": 0.9563536615937315,
+              "multiplier": 1.030468497626601,
+              "weight_before": 4581.488625533451,
+              "weight_after": 4721.079700846817,
+              "share_before": 0.10933594174546245,
+              "share_after": 0.11266724362703627
+            },
+            "물류로봇03": {
+              "rows": 1,
+              "clipped_factor": 2.0,
+              "multiplier": 2.1549946196877827,
+              "weight_before": 4.554163643671423,
+              "weight_after": 9.814198149289625,
+              "share_before": 0.00010868383871318335,
+              "share_after": 0.0002342130876739249
+            },
+            "배송로봇01": {
+              "rows": 368,
+              "clipped_factor": 1.5812247592073794,
+              "multiplier": 1.7037654243045062,
+              "weight_before": 1675.9322208710837,
+              "weight_after": 2855.3953713980154,
+              "share_before": 0.039995652646451475,
+              "share_after": 0.06814321010151705
+            },
+            "서빙로봇01": {
+              "rows": 724,
+              "clipped_factor": 1.1273226483980352,
+              "multiplier": 1.2146871209749739,
+              "weight_before": 3297.21447801811,
+              "weight_after": 4005.0839615408195,
+              "share_before": 0.07868709922834474,
+              "share_after": 0.09558020601955018
+            },
+            "서빙로봇02": {
+              "rows": 1096,
+              "clipped_factor": 0.9162463092804647,
+              "multiplier": 0.9872529334040947,
+              "weight_before": 4991.363353463879,
+              "weight_after": 4927.738112392914,
+              "share_before": 0.11911748722964895,
+              "share_after": 0.11759908868719574
+            },
+            "서빙로봇03": {
+              "rows": 1054,
+              "clipped_factor": 0.9343233657586952,
+              "multiplier": 1.0067309131292843,
+              "weight_before": 4800.088480429679,
+              "weight_after": 4832.39745900433,
+              "share_before": 0.11455276600369525,
+              "share_after": 0.11532381072038536
+            },
+            "안내로봇03": {
+              "rows": 1554,
+              "clipped_factor": 0.7694705595959744,
+              "multiplier": 0.8291024579687362,
+              "weight_before": 7077.170302265391,
+              "weight_after": 5867.699293071579,
+              "share_before": 0.16889468536028693,
+              "share_after": 0.14003099877007022
+            },
+            "안내로봇05": {
+              "rows": 1793,
+              "clipped_factor": 0.7163534726829169,
+              "multiplier": 0.7718689397131725,
+              "weight_before": 8165.615413102861,
+              "weight_after": 6302.784911017244,
+              "share_before": 0.19487012281273774,
+              "share_after": 0.1504141950772436
+            },
+            "안내로봇07": {
+              "rows": 980,
+              "clipped_factor": 0.9689569397142518,
+              "multiplier": 1.0440484958966758,
+              "weight_before": 4463.080370797994,
+              "weight_after": 4659.672348197624,
+              "share_before": 0.10651016193891968,
+              "share_after": 0.11120177437004047
+            },
+            "청소로봇11": {
+              "rows": 625,
+              "clipped_factor": 1.2133260073038903,
+              "multiplier": 1.3073555088335713,
+              "weight_before": 2846.3522772946394,
+              "weight_after": 3721.194329802128,
+              "share_before": 0.06792739919573959,
+              "share_after": 0.08880525953928728
+            }
+          }
+        },
+        "E-RBT-E": {
+          "rows": 13193,
+          "robots": 13,
+          "weight_before": 50176.21857569313,
+          "weight_after": 50176.21857569312,
+          "max_share_before": 0.4547866292730994,
+          "max_share_after": 0.37140256320885806,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 3018,
+              "clipped_factor": 0.5798831472763118,
+              "multiplier": 0.9471258537405778,
+              "weight_before": 11478.195077802004,
+              "weight_after": 10871.29531246412,
+              "share_before": 0.228757674524369,
+              "share_after": 0.21666230778360224
+            },
+            "물류로봇02": {
+              "rows": 1167,
+              "clipped_factor": 0.9325340042623272,
+              "multiplier": 1.5231121460893609,
+              "weight_before": 4438.387559905546,
+              "weight_after": 6760.1620015440585,
+              "share_before": 0.08845599939361783,
+              "share_after": 0.13472840707089248
+            },
+            "물류로봇03": {
+              "rows": 6000,
+              "clipped_factor": 0.5,
+              "multiplier": 0.8166523360690773,
+              "weight_before": 22819.47331570975,
+              "weight_after": 18635.57619114034,
+              "share_before": 0.4547866292730994,
+              "share_after": 0.37140256320885806
+            },
+            "배송로봇03": {
+              "rows": 1,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 3.8032455526182916,
+              "weight_after": 12.423717460760226,
+              "share_before": 7.579777154551656e-05,
+              "share_after": 0.00024760170880590537
+            },
+            "서빙로봇02": {
+              "rows": 45,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 171.1460498678231,
+              "weight_after": 559.0672857342101,
+              "share_before": 0.0034108997195482454,
+              "share_after": 0.011142076896265741
+            },
+            "서빙로봇03": {
+              "rows": 2719,
+              "clipped_factor": 0.6109356963705146,
+              "multiplier": 0.9978441272579385,
+              "weight_before": 10341.024657569134,
+              "weight_after": 10318.730724384895,
+              "share_before": 0.20609414083225952,
+              "share_after": 0.2056498280917407
+            },
+            "안내로봇01": {
+              "rows": 5,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 19.016227763091457,
+              "weight_after": 62.11858730380113,
+              "share_before": 0.00037898885772758283,
+              "share_after": 0.0012380085440295268
+            },
+            "안내로봇03": {
+              "rows": 1,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 3.8032455526182916,
+              "weight_after": 12.423717460760226,
+              "share_before": 7.579777154551656e-05,
+              "share_after": 0.00024760170880590537
+            },
+            "안내로봇05": {
+              "rows": 81,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 308.0628897620816,
+              "weight_after": 1006.3211143215783,
+              "share_before": 0.006139619495186842,
+              "share_after": 0.020055738413278335
+            },
+            "안내로봇07": {
+              "rows": 77,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 292.84990755160845,
+              "weight_after": 956.6262444785374,
+              "share_before": 0.005836428409004776,
+              "share_after": 0.019065331578054713
+            },
+            "청소로봇11": {
+              "rows": 4,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 15.212982210473166,
+              "weight_after": 49.694869843040905,
+              "share_before": 0.0003031910861820662,
+              "share_after": 0.0009904068352236215
+            },
+            "청소로봇12": {
+              "rows": 16,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 60.851928841892665,
+              "weight_after": 198.77947937216362,
+              "share_before": 0.0012127643447282649,
+              "share_after": 0.003961627340894486
+            },
+            "청소로봇13": {
+              "rows": 59,
+              "clipped_factor": 2.0,
+              "multiplier": 3.266609344276309,
+              "weight_before": 224.3914876044792,
+              "weight_after": 732.9993301848534,
+              "share_before": 0.004472068521185477,
+              "share_after": 0.014608500819548419
+            }
+          }
+        },
+        "E-RBT-N": {
+          "rows": 20,
+          "robots": 10,
+          "weight_before": 330.5264980310503,
+          "weight_after": 330.5264980310503,
+          "max_share_before": 0.2,
+          "max_share_after": 0.1469468199600574,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 2,
+              "clipped_factor": 1.0,
+              "multiplier": 1.039070928675553,
+              "weight_before": 33.05264980310503,
+              "weight_after": 34.34404752610018,
+              "share_before": 0.1,
+              "share_after": 0.10390709286755531
+            },
+            "물류로봇02": {
+              "rows": 1,
+              "clipped_factor": 1.4142135623730951,
+              "multiplier": 1.469468199600574,
+              "weight_before": 16.526324901552513,
+              "weight_after": 24.284908899098507,
+              "share_before": 0.05,
+              "share_after": 0.0734734099800287
+            },
+            "물류로봇03": {
+              "rows": 3,
+              "clipped_factor": 0.816496580927726,
+              "multiplier": 0.8483978606049861,
+              "weight_before": 49.57897470465754,
+              "weight_after": 42.06269607042018,
+              "share_before": 0.15,
+              "share_after": 0.12725967909074792
+            },
+            "배송로봇01": {
+              "rows": 1,
+              "clipped_factor": 1.4142135623730951,
+              "multiplier": 1.469468199600574,
+              "weight_before": 16.526324901552513,
+              "weight_after": 24.284908899098507,
+              "share_before": 0.05,
+              "share_after": 0.0734734099800287
+            },
+            "배송로봇03": {
+              "rows": 3,
+              "clipped_factor": 0.816496580927726,
+              "multiplier": 0.8483978606049861,
+              "weight_before": 49.57897470465754,
+              "weight_after": 42.06269607042018,
+              "share_before": 0.15,
+              "share_after": 0.12725967909074792
+            },
+            "서빙로봇03": {
+              "rows": 1,
+              "clipped_factor": 1.4142135623730951,
+              "multiplier": 1.469468199600574,
+              "weight_before": 16.526324901552513,
+              "weight_after": 24.284908899098507,
+              "share_before": 0.05,
+              "share_after": 0.0734734099800287
+            },
+            "안내로봇05": {
+              "rows": 4,
+              "clipped_factor": 0.7071067811865476,
+              "multiplier": 0.734734099800287,
+              "weight_before": 66.10529960621005,
+              "weight_after": 48.569817798197015,
+              "share_before": 0.2,
+              "share_after": 0.1469468199600574
+            },
+            "안내로봇07": {
+              "rows": 1,
+              "clipped_factor": 1.4142135623730951,
+              "multiplier": 1.469468199600574,
+              "weight_before": 16.526324901552513,
+              "weight_after": 24.284908899098507,
+              "share_before": 0.05,
+              "share_after": 0.0734734099800287
+            },
+            "청소로봇11": {
+              "rows": 3,
+              "clipped_factor": 0.816496580927726,
+              "multiplier": 0.8483978606049861,
+              "weight_before": 49.57897470465754,
+              "weight_after": 42.06269607042018,
+              "share_before": 0.15,
+              "share_after": 0.12725967909074792
+            },
+            "청소로봇13": {
+              "rows": 1,
+              "clipped_factor": 1.4142135623730951,
+              "multiplier": 1.469468199600574,
+              "weight_before": 16.526324901552513,
+              "weight_after": 24.284908899098507,
+              "share_before": 0.05,
+              "share_after": 0.0734734099800287
+            }
+          }
+        },
+        "E-RBT-S": {
+          "rows": 114,
+          "robots": 8,
+          "weight_before": 1884.0010387769871,
+          "weight_after": 1884.0010387769867,
+          "max_share_before": 0.6052631578947368,
+          "max_share_after": 0.4020855407396953,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 27,
+              "clipped_factor": 0.7264831572567789,
+              "multiplier": 0.9652276677136676,
+              "weight_before": 446.21077234191785,
+              "weight_after": 430.6949830963037,
+              "share_before": 0.23684210526315788,
+              "share_after": 0.22860655287955284
+            },
+            "물류로봇02": {
+              "rows": 2,
+              "clipped_factor": 2.0,
+              "multiplier": 2.6572609648884216,
+              "weight_before": 33.05264980310503,
+              "weight_after": 87.82951610791795,
+              "share_before": 0.017543859649122806,
+              "share_after": 0.04661861341909511
+            },
+            "서빙로봇02": {
+              "rows": 1,
+              "clipped_factor": 2.0,
+              "multiplier": 2.6572609648884216,
+              "weight_before": 16.526324901552513,
+              "weight_after": 43.91475805395898,
+              "share_before": 0.008771929824561403,
+              "share_after": 0.023309306709547555
+            },
+            "서빙로봇03": {
+              "rows": 6,
+              "clipped_factor": 1.541103500742244,
+              "multiplier": 2.04755708768763,
+              "weight_before": 99.15794940931508,
+              "weight_after": 203.0315621136145,
+              "share_before": 0.05263157894736842,
+              "share_after": 0.10776616250987524
+            },
+            "안내로봇01": {
+              "rows": 5,
+              "clipped_factor": 1.6881943016134133,
+              "multiplier": 2.2429864094121967,
+              "weight_before": 82.63162450776257,
+              "weight_after": 185.34161075856323,
+              "share_before": 0.043859649122807015,
+              "share_after": 0.09837659690404371
+            },
+            "안내로봇03": {
+              "rows": 2,
+              "clipped_factor": 2.0,
+              "multiplier": 2.6572609648884216,
+              "weight_before": 33.05264980310503,
+              "weight_after": 87.82951610791795,
+              "share_before": 0.017543859649122806,
+              "share_after": 0.04661861341909511
+            },
+            "안내로봇07": {
+              "rows": 2,
+              "clipped_factor": 2.0,
+              "multiplier": 2.6572609648884216,
+              "weight_before": 33.05264980310503,
+              "weight_after": 87.82951610791795,
+              "share_before": 0.017543859649122806,
+              "share_after": 0.04661861341909511
+            },
+            "청소로봇11": {
+              "rows": 69,
+              "clipped_factor": 0.5,
+              "multiplier": 0.6643152412221054,
+              "weight_before": 1140.3164182071234,
+              "weight_after": 757.5295764307924,
+              "share_before": 0.6052631578947368,
+              "share_after": 0.4020855407396953
+            }
+          }
+        },
+        "정상": {
+          "rows": 517280,
+          "robots": 18,
+          "weight_before": 314187.563931982,
+          "weight_after": 314187.56393198203,
+          "max_share_before": 0.11084712341478503,
+          "max_share_after": 0.0803549584216744,
+          "per_robot": {
+            "물류로봇01": {
+              "rows": 32081,
+              "clipped_factor": 0.9464608243069613,
+              "multiplier": 0.9691463447087502,
+              "weight_before": 19485.48414495421,
+              "weight_after": 18884.28573396268,
+              "share_before": 0.06201863594184968,
+              "share_after": 0.06010513432686633
+            },
+            "물류로봇02": {
+              "rows": 41959,
+              "clipped_factor": 0.8275876983468916,
+              "multiplier": 0.8474239737985092,
+              "weight_before": 25485.222693748132,
+              "weight_after": 21596.78868827599,
+              "share_before": 0.08111467677080111,
+              "share_after": 0.06873852172249391
+            },
+            "물류로봇03": {
+              "rows": 15912,
+              "clipped_factor": 1.3438914967600484,
+              "multiplier": 1.376102949346968,
+              "weight_before": 9664.693236324038,
+              "weight_after": 13299.612867039203,
+              "share_before": 0.030760903185895454,
+              "share_after": 0.04233016959868729
+            },
+            "배송로봇01": {
+              "rows": 31757,
+              "clipped_factor": 0.9512766935026863,
+              "multiplier": 0.9740776444601688,
+              "weight_before": 19288.69174873947,
+              "weight_after": 18788.683423330436,
+              "share_before": 0.06139228270955769,
+              "share_after": 0.059800850129758706
+            },
+            "배송로봇03": {
+              "rows": 22777,
+              "clipped_factor": 1.1232549216805934,
+              "multiplier": 1.1501779826121998,
+              "weight_before": 13834.383977108635,
+              "weight_after": 15912.003853473352,
+              "share_before": 0.04403224559232911,
+              "share_after": 0.05064491940527003
+            },
+            "서빙로봇01": {
+              "rows": 23513,
+              "clipped_factor": 1.1055351851783861,
+              "multiplier": 1.1320335254732674,
+              "weight_before": 14281.418556164346,
+              "weight_after": 16167.044596894066,
+              "share_before": 0.04545507268790597,
+              "share_after": 0.05145666618553383
+            },
+            "서빙로봇02": {
+              "rows": 57339,
+              "clipped_factor": 0.7079482846791219,
+              "multiplier": 0.7249169481916973,
+              "weight_before": 34826.78767455907,
+              "weight_after": 25246.528636361578,
+              "share_before": 0.11084712341478503,
+              "share_after": 0.0803549584216744
+            },
+            "서빙로봇03": {
+              "rows": 33842,
+              "clipped_factor": 0.9215068768019028,
+              "multiplier": 0.9435942812852164,
+              "weight_before": 20555.087261417677,
+              "weight_after": 19395.66279119232,
+              "share_before": 0.06542298175069595,
+              "share_after": 0.06173275144458378
+            },
+            "안내로봇01": {
+              "rows": 20112,
+              "clipped_factor": 1.1953606656617182,
+              "multiplier": 1.2240120140027562,
+              "weight_before": 12215.705779848482,
+              "weight_after": 14952.17063405745,
+              "share_before": 0.03888029693782864,
+              "share_after": 0.047589950559896836
+            },
+            "안내로봇02": {
+              "rows": 21819,
+              "clipped_factor": 1.1476492307951776,
+              "multiplier": 1.1751569937904027,
+              "weight_before": 13252.510163609488,
+              "weight_after": 15573.780004044083,
+              "share_before": 0.042180250541292916,
+              "share_after": 0.0495684164234318
+            },
+            "안내로봇03": {
+              "rows": 43601,
+              "clipped_factor": 0.8118548062097423,
+              "multiplier": 0.8313139832792712,
+              "weight_before": 26482.5471214784,
+              "weight_after": 22015.311734937208,
+              "share_before": 0.08428897309000928,
+              "share_after": 0.07007060196597492
+            },
+            "안내로봇05": {
+              "rows": 7761,
+              "clipped_factor": 1.9242777106929845,
+              "multiplier": 1.9704003183525227,
+              "weight_before": 4713.906750069812,
+              "weight_after": 9288.283361021664,
+              "share_before": 0.0150034797401794,
+              "share_after": 0.029562861256445118
+            },
+            "안내로봇07": {
+              "rows": 23367,
+              "clipped_factor": 1.1089835695872547,
+              "multiplier": 1.1355645634826355,
+              "weight_before": 14192.740501079925,
+              "weight_after": 16116.773171731145,
+              "share_before": 0.045172827095576865,
+              "share_after": 0.051296661682065314
+            },
+            "청소로봇05": {
+              "rows": 22243,
+              "clipped_factor": 1.1366582544862354,
+              "multiplier": 1.1639025770823561,
+              "weight_before": 13510.04095371767,
+              "weight_after": 15724.371482520168,
+              "share_before": 0.04299992267244046,
+              "share_after": 0.05004772081279549
+            },
+            "청소로봇06": {
+              "rows": 11886,
+              "clipped_factor": 1.5549224291069779,
+              "multiplier": 1.592192037719183,
+              "weight_before": 7219.3654981741765,
+              "weight_after": 11494.616263577507,
+              "share_before": 0.022977884317970924,
+              "share_after": 0.03658520445470579
+            },
+            "청소로봇11": {
+              "rows": 32324,
+              "clipped_factor": 0.9428965399078691,
+              "multiplier": 0.9654966287266734,
+              "weight_before": 19633.07844211527,
+              "weight_after": 18955.671047388623,
+              "share_before": 0.06248840086606867,
+              "share_after": 0.060332340370710245
+            },
+            "청소로봇12": {
+              "rows": 41362,
+              "clipped_factor": 0.8335388106360493,
+              "multiplier": 0.853517727046259,
+              "weight_before": 25122.6144822043,
+              "weight_after": 21442.596810310442,
+              "share_before": 0.07996056294463347,
+              "share_after": 0.06824775793784289
+            },
+            "청소로봇13": {
+              "rows": 33625,
+              "clipped_factor": 0.9244755817207138,
+              "multiplier": 0.9466341424677343,
+              "weight_before": 20423.28494666891,
+              "weight_after": 19333.37883186411,
+              "share_before": 0.0650034797401794,
+              "share_after": 0.061534513301263465
+            }
+          }
+        }
+      },
+      "changed": true
+    }
+  ],
+  "planned_fits": 4,
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "lightgbm": "4.6.0",
+    "scikit_learn": "1.8.0"
+  }
+}
