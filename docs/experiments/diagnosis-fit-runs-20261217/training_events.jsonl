@@ -1,0 +1,6 @@
+{"event": "audit_started", "time_utc": "2026-12-17T07:04:59.119324+00:00", "plan_sha256": "96e13c4a9a986378f874f67796abbaa6715c9f075c8ed0ff54d005b935dd811d"}
+{"event": "partition_started", "time_utc": "2026-12-17T07:04:59.119445+00:00", "split_seed": 100}
+{"event": "partition_completed", "time_utc": "2026-12-17T07:05:09.171953+00:00", "split_seed": 100, "report_file": "split-100.json", "report_sha256": "f790750c82abbda41fcc7e00817365f5c8d14c82df32f40a2209cad4841428f0", "fit_rows": 618646, "runs": 11494}
+{"event": "partition_started", "time_utc": "2026-12-17T07:05:09.172038+00:00", "split_seed": 2026}
+{"event": "partition_completed", "time_utc": "2026-12-17T07:05:19.297664+00:00", "split_seed": 2026, "report_file": "split-2026.json", "report_sha256": "d18f8dcb2831f54046ae076a9c0684aab080155f33f8889296e25fbea8d2a937", "fit_rows": 628843, "runs": 12542}
+{"event": "audit_completed", "time_utc": "2026-12-17T07:05:19.314604+00:00", "report_sha256": "7b39b8076e09e82e90a51c0d0507aba5eec53fac47076a117aad3f5d3a2579e8"}

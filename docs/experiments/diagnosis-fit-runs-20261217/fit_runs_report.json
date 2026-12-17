@@ -1,0 +1,41 @@
+{
+  "schema": "servicerobot.diagnosis.fit_runs.v1",
+  "diagnostic_only": true,
+  "sensor_payloads_loaded": false,
+  "model_trained": false,
+  "model_evaluated": false,
+  "official_validation_read": false,
+  "automatic_promotion": false,
+  "plan_sha256": "96e13c4a9a986378f874f67796abbaa6715c9f075c8ed0ff54d005b935dd811d",
+  "completed_at_utc": "2026-12-17T07:05:19.314363+00:00",
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "f790750c82abbda41fcc7e00817365f5c8d14c82df32f40a2209cad4841428f0",
+      "fit_rows": 618646,
+      "runs": 11494
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "d18f8dcb2831f54046ae076a9c0684aab080155f33f8889296e25fbea8d2a937",
+      "fit_rows": 628843,
+      "runs": 12542
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "resources": {
+    "elapsed_seconds": 20.4081,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 735281152
+  },
+  "limitations": [
+    "retained_targets_only_not_raw_history_overlap_or_physical_duration",
+    "not_independent_failure_events",
+    "no_inference_about_omitted_targets",
+    "overlapping_fit_sets_not_pooled",
+    "frozen_vocab_may_include_historical_validation",
+    "descriptor_crc_only_not_full_sensor_payload_crc"
+  ]
+}
