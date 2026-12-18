@@ -1,0 +1,48 @@
+{
+  "schema": "servicerobot.diagnosis.run_weights_report.v1",
+  "diagnostic_only": true,
+  "official_validation_evaluated": false,
+  "operating_model_evaluated": false,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "plan_sha256": "03dc0790d9afffd6096d7191caaa6829d69abd91c3f2e4013ec0fc464fc6dc42",
+  "completed_at_utc": "2026-12-18T07:21:54.756878+00:00",
+  "input_hashes_unchanged": true,
+  "completed_fits": 4,
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100/weight_partition.json",
+      "report_sha256": "14d08b2d36e572239e24728b06ad85a74477757b36e91956d88ea012517cfe50",
+      "full_metrics_reproduced": true,
+      "full_model_reproduced": true,
+      "macro_f1": {
+        "sqrt_balanced": 0.639874,
+        "within_cell_run_sqrt": 0.640159
+      }
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026/weight_partition.json",
+      "report_sha256": "8a46afbefb2e224811281eb3d04b83804d272e2578225cc459cbc250e560826c",
+      "full_metrics_reproduced": true,
+      "full_model_reproduced": true,
+      "macro_f1": {
+        "sqrt_balanced": 0.661094,
+        "within_cell_run_sqrt": 0.662518
+      }
+    }
+  ],
+  "resources": {
+    "loop_seconds": 449.2264,
+    "elapsed_seconds": 472.6077,
+    "process_peak_rss_bytes": 1926709248,
+    "rss_source": "resource.getrusage_RUSAGE_SELF",
+    "platform": "darwin"
+  },
+  "limitations": [
+    "reused_training_holdouts_not_independent_or_pooled",
+    "runs_are_retained_windows_not_independent_faults",
+    "legacy_frozen_encoding_may_include_historical_validation_vocabulary"
+  ]
+}

@@ -1,0 +1,10 @@
+weight_policy=sqrt_balanced
+split=100 policy=full fit=618646 holdout=189019
+weight_policy=within_cell_run_sqrt
+split=100 policy=full fit=618646 holdout=189019
+Completed 100: {'sqrt_balanced': 0.639874, 'within_cell_run_sqrt': 0.640159}
+weight_policy=sqrt_balanced
+split=2026 policy=full fit=628843 holdout=178822
+weight_policy=within_cell_run_sqrt
+split=2026 policy=full fit=628843 holdout=178822
+Completed 2026: {'sqrt_balanced': 0.661094, 'within_cell_run_sqrt': 0.662518}

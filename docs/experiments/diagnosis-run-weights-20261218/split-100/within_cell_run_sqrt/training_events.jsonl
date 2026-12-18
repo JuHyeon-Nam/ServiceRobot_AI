@@ -1,0 +1,2 @@
+{"event": "fit_started", "time_utc": "2026-12-18T07:16:07.495367+00:00", "policy": "full", "feature_policy_sha256": "6d1f0f579ccbad8720cb7a37f2847fe66b944926fc6a0cf12b8aaf04afd82b9f"}
+{"event": "fit_completed", "time_utc": "2026-12-18T07:17:43.599271+00:00", "policy": "full", "model_sha256": "0304f19e54c4b5d81015bc954da4102b447de5f93a8ea745c36e490c6b12c77c", "macro_f1": 0.640159, "actual_iterations": 80}
