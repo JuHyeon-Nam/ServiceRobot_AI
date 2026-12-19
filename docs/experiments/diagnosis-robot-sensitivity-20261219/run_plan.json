@@ -1,0 +1,59 @@
+{
+  "schema": "servicerobot.diagnosis.robot_sensitivity_plan.v1",
+  "diagnostic_only": true,
+  "official_validation_evaluated": false,
+  "operating_model_evaluated": false,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "source_sha256": {
+    "weight_report.json": "b927263d21a45fa0e06289150fbd5d8d9256cfc015a42a01db4298191b9e4a7a",
+    "paired_counts.json": "3e19901bb1ba76fafb9304acaa304acd961c06e5dcf11f5e304f6c0dfe4ae44e",
+    "run_plan.json": "03dc0790d9afffd6096d7191caaa6829d69abd91c3f2e4013ec0fc464fc6dc42"
+  },
+  "code_sha256": {
+    "audit_robot_sensitivity.py": "46d33d0affaa7dafc8124db92a996c3b7e669c18fdab2cc80c41cd3f705a6225",
+    "diagnosis_robot_sensitivity.py": "e18ae38325c86a5654b987d5f7731573f0203e12167cce19739f7fdff9e24076"
+  },
+  "class_order": [
+    "E-ENV-C",
+    "E-ENV-O",
+    "E-INF-A",
+    "E-INF-E",
+    "E-RBT-B",
+    "E-RBT-E",
+    "E-RBT-N",
+    "E-RBT-S",
+    "정상"
+  ],
+  "control": "sqrt_balanced",
+  "candidate": "within_cell_run_sqrt",
+  "delta": "candidate_minus_control_before_rounding",
+  "sign_reversal": "strict_opposite_nonzero_signs",
+  "macro_f1": "fixed_nine_labels_zero_division_0",
+  "undefined_alarm_and_miss_rates": null,
+  "exclusions": [
+    {
+      "split_seed": 100,
+      "one_at_a_time": [
+        "물류로봇02",
+        "배송로봇01",
+        "배송로봇03",
+        "안내로봇03",
+        "청소로봇03"
+      ]
+    },
+    {
+      "split_seed": 2026,
+      "one_at_a_time": [
+        "배송로봇02",
+        "배송로봇04",
+        "안내로봇04",
+        "안내로봇06",
+        "청소로봇03"
+      ]
+    }
+  ],
+  "unit": "retained_target_windows_not_independent_faults",
+  "refit": false,
+  "pooled": false
+}

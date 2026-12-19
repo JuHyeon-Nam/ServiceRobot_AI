@@ -1,0 +1,35 @@
+{
+  "schema": "servicerobot.diagnosis.robot_sensitivity.v1",
+  "diagnostic_only": true,
+  "official_validation_evaluated": false,
+  "operating_model_evaluated": false,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "plan_sha256": "adb8ae85e6b56462f6ba145a492db952dd4f22a013537baf1c5c70f8e30323be",
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "557d2676525fcccd063f90d5fc272534609ff0bb1a4254f5c1752ca328f7ea97",
+      "holdout_rows": 189019,
+      "exclusions": 5
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "505386e44eece52c0bc6f883a285d7a16558c77ad9661ddefa390ee5b367583a",
+      "holdout_rows": 178822,
+      "exclusions": 5
+    }
+  ],
+  "resources": {
+    "elapsed_seconds": 0.011138,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 178733056
+  },
+  "limitations": [
+    "observed_sensitivity_not_independent_cv_or_significance",
+    "class_support_can_disappear_after_exclusion",
+    "reused_training_holdouts"
+  ]
+}
