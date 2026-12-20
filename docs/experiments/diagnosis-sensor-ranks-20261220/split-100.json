@@ -1,0 +1,590 @@
+{
+  "plan_sha256": "5814df84e4a52b2a733723d23b1046fcd442242da86b0132351c51905f44d0d8",
+  "split_seed": 100,
+  "by_robot": {
+    "배송로봇02": {
+      "fault_rows": 196,
+      "normal_rows": 44633,
+      "missing_groups": [],
+      "columns": {
+        "mean.batteryLevel": {
+          "fault": {
+            "q1": 100.0,
+            "median": 100.0,
+            "q3": 100.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 82.0,
+            "median": 98.16666412353516,
+            "q3": 100.0,
+            "constant": false
+          },
+          "greater": 5957616,
+          "equal": 2790452,
+          "less": 0,
+          "pairs": 8748068,
+          "signed_effect": 0.6810207693858804
+        },
+        "mean.speed": {
+          "fault": {
+            "q1": 0.507433295249939,
+            "median": 0.979949951171875,
+            "q3": 3.7806500792503357,
+            "constant": false
+          },
+          "normal": {
+            "q1": 0.6946000456809998,
+            "median": 1.5074666738510132,
+            "q3": 3.640700101852417,
+            "constant": false
+          },
+          "greater": 3862996,
+          "equal": 1078,
+          "less": 4883994,
+          "pairs": 8748068,
+          "signed_effect": -0.11671125555951326
+        },
+        "mean.degree": {
+          "fault": {
+            "q1": -168.78693008422852,
+            "median": -89.2861099243164,
+            "q3": -48.73836421966553,
+            "constant": false
+          },
+          "normal": {
+            "q1": -46.47980499267578,
+            "median": -8.245033264160156,
+            "q3": 30.45506477355957,
+            "constant": false
+          },
+          "greater": 1139099,
+          "equal": 0,
+          "less": 7608969,
+          "pairs": 8748068,
+          "signed_effect": -0.7395770128901604
+        },
+        "mean.collision": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "greater": 0,
+          "equal": 8748068,
+          "less": 0,
+          "pairs": 8748068,
+          "signed_effect": 0.0
+        },
+        "mean.obstacle": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "greater": 0,
+          "equal": 8748068,
+          "less": 0,
+          "pairs": 8748068,
+          "signed_effect": 0.0
+        },
+        "std.batteryLevel": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 0,
+          "equal": 6575996,
+          "less": 2172072,
+          "pairs": 8748068,
+          "signed_effect": -0.2482916227903121
+        },
+        "std.speed": {
+          "fault": {
+            "q1": 1.90008544921875,
+            "median": 2.969129204750061,
+            "q3": 16.315382957458496,
+            "constant": false
+          },
+          "normal": {
+            "q1": 1.1715936660766602,
+            "median": 4.839088439941406,
+            "q3": 13.379355430603027,
+            "constant": false
+          },
+          "greater": 4146346,
+          "equal": 1053,
+          "less": 4600669,
+          "pairs": 8748068,
+          "signed_effect": -0.05193409561974141
+        },
+        "std.degree": {
+          "fault": {
+            "q1": 26.047687530517578,
+            "median": 70.77442169189453,
+            "q3": 91.48481178283691,
+            "constant": false
+          },
+          "normal": {
+            "q1": 78.20034790039062,
+            "median": 100.95712280273438,
+            "q3": 120.0468521118164,
+            "constant": false
+          },
+          "greater": 2051476,
+          "equal": 156,
+          "less": 6696436,
+          "pairs": 8748068,
+          "signed_effect": -0.5309698095625228
+        },
+        "std.collision": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "greater": 0,
+          "equal": 8748068,
+          "less": 0,
+          "pairs": 8748068,
+          "signed_effect": 0.0
+        },
+        "std.obstacle": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "greater": 0,
+          "equal": 8748068,
+          "less": 0,
+          "pairs": 8748068,
+          "signed_effect": 0.0
+        },
+        "last10_minus_first10.batteryLevel": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 2166976,
+          "equal": 6576192,
+          "less": 4900,
+          "pairs": 8748068,
+          "signed_effect": 0.24714897049268478
+        },
+        "last10_minus_first10.speed": {
+          "fault": {
+            "q1": -1.5260500013828278,
+            "median": -0.17590002715587616,
+            "q3": 0.6814249157905579,
+            "constant": false
+          },
+          "normal": {
+            "q1": -0.9370999336242676,
+            "median": 0.0039000213146209717,
+            "q3": 0.9760000705718994,
+            "constant": false
+          },
+          "greater": 3875954,
+          "equal": 2253,
+          "less": 4869861,
+          "pairs": 8748068,
+          "signed_effect": -0.11361445750078761
+        },
+        "last10_minus_first10.degree": {
+          "fault": {
+            "q1": -107.34075927734375,
+            "median": -7.766511917114258,
+            "q3": 13.572032928466797,
+            "constant": false
+          },
+          "normal": {
+            "q1": -98.3674087524414,
+            "median": -8.38800048828125,
+            "q3": 96.3595962524414,
+            "constant": false
+          },
+          "greater": 4031619,
+          "equal": 1827,
+          "less": 4714622,
+          "pairs": 8748068,
+          "signed_effect": -0.07807472461348038
+        },
+        "last10_minus_first10.collision": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "greater": 0,
+          "equal": 8748068,
+          "less": 0,
+          "pairs": 8748068,
+          "signed_effect": 0.0
+        },
+        "last10_minus_first10.obstacle": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "greater": 0,
+          "equal": 8748068,
+          "less": 0,
+          "pairs": 8748068,
+          "signed_effect": 0.0
+        }
+      }
+    },
+    "배송로봇04": {
+      "fault_rows": 134,
+      "normal_rows": 35978,
+      "missing_groups": [],
+      "columns": {
+        "mean.batteryLevel": {
+          "fault": {
+            "q1": 100.0,
+            "median": 100.0,
+            "q3": 100.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 58.0,
+            "median": 71.0,
+            "q3": 92.0,
+            "constant": false
+          },
+          "greater": 4559350,
+          "equal": 261702,
+          "less": 0,
+          "pairs": 4821052,
+          "signed_effect": 0.9457168269498026
+        },
+        "mean.speed": {
+          "fault": {
+            "q1": 0.1734333336353302,
+            "median": 0.38236668705940247,
+            "q3": 1.9165000915527344,
+            "constant": false
+          },
+          "normal": {
+            "q1": 0.3601333498954773,
+            "median": 3.5330666303634644,
+            "q3": 9.022233963012695,
+            "constant": false
+          },
+          "greater": 1674235,
+          "equal": 5043,
+          "less": 3141774,
+          "pairs": 4821052,
+          "signed_effect": -0.3044022342011661
+        },
+        "mean.degree": {
+          "fault": {
+            "q1": -0.20883333310484886,
+            "median": 0.11399999260902405,
+            "q3": 0.25550003349781036,
+            "constant": false
+          },
+          "normal": {
+            "q1": -0.060249981470406055,
+            "median": 0.10999997705221176,
+            "q3": 0.32866673916578293,
+            "constant": false
+          },
+          "greater": 2035854,
+          "equal": 716,
+          "less": 2784482,
+          "pairs": 4821052,
+          "signed_effect": -0.15528312077944814
+        },
+        "mean.collision": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 0,
+          "equal": 4769328,
+          "less": 51724,
+          "pairs": 4821052,
+          "signed_effect": -0.010728778698093279
+        },
+        "mean.obstacle": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 1039934,
+          "equal": 3752623,
+          "less": 28495,
+          "pairs": 4821052,
+          "signed_effect": 0.20979632661087247
+        },
+        "std.batteryLevel": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 0,
+          "equal": 3671064,
+          "less": 1149988,
+          "pairs": 4821052,
+          "signed_effect": -0.23853466007004281
+        },
+        "std.speed": {
+          "fault": {
+            "q1": 0.7531133890151978,
+            "median": 1.5912355184555054,
+            "q3": 8.303832292556763,
+            "constant": false
+          },
+          "normal": {
+            "q1": 1.2728523910045624,
+            "median": 15.218610286712646,
+            "q3": 39.85615158081055,
+            "constant": false
+          },
+          "greater": 1673976,
+          "equal": 5014,
+          "less": 3142062,
+          "pairs": 4821052,
+          "signed_effect": -0.30451569491471986
+        },
+        "std.degree": {
+          "fault": {
+            "q1": 0.8062542676925659,
+            "median": 0.8645772039890289,
+            "q3": 0.9182652980089188,
+            "constant": false
+          },
+          "normal": {
+            "q1": 0.5499036461114883,
+            "median": 0.9742906093597412,
+            "q3": 1.2596163749694824,
+            "constant": false
+          },
+          "greater": 1909449,
+          "equal": 957,
+          "less": 2910646,
+          "pairs": 4821052,
+          "signed_effect": -0.20767189401815206
+        },
+        "std.collision": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 0,
+          "equal": 4769328,
+          "less": 51724,
+          "pairs": 4821052,
+          "signed_effect": -0.010728778698093279
+        },
+        "std.obstacle": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 1038717,
+          "equal": 3753645,
+          "less": 28690,
+          "pairs": 4821052,
+          "signed_effect": 0.20950344447643376
+        },
+        "last10_minus_first10.batteryLevel": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 1145834,
+          "equal": 3671332,
+          "less": 3886,
+          "pairs": 4821052,
+          "signed_effect": 0.23686697426204903
+        },
+        "last10_minus_first10.speed": {
+          "fault": {
+            "q1": -0.47619999200105667,
+            "median": 0.0,
+            "q3": 1.0006000995635986,
+            "constant": false
+          },
+          "normal": {
+            "q1": -2.3405750393867493,
+            "median": 0.0,
+            "q3": 2.282500147819519,
+            "constant": false
+          },
+          "greater": 2444046,
+          "equal": 84727,
+          "less": 2292279,
+          "pairs": 4821052,
+          "signed_effect": 0.031480058709178
+        },
+        "last10_minus_first10.degree": {
+          "fault": {
+            "q1": -0.49275000393390656,
+            "median": 0.05050000920891762,
+            "q3": 0.41324999183416367,
+            "constant": false
+          },
+          "normal": {
+            "q1": -0.4740000069141388,
+            "median": 0.0,
+            "q3": 0.49299999326467514,
+            "constant": false
+          },
+          "greater": 2466450,
+          "equal": 5691,
+          "less": 2348911,
+          "pairs": 4821052,
+          "signed_effect": 0.02438036345594281
+        },
+        "last10_minus_first10.collision": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": true
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 35912,
+          "equal": 4770802,
+          "less": 14338,
+          "pairs": 4821052,
+          "signed_effect": 0.0044749569181166265
+        },
+        "last10_minus_first10.obstacle": {
+          "fault": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "normal": {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "constant": false
+          },
+          "greater": 90703,
+          "equal": 3790238,
+          "less": 940111,
+          "pairs": 4821052,
+          "signed_effect": -0.17618727198959894
+        }
+      }
+    }
+  }
+}

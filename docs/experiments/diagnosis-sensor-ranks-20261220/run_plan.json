@@ -1,0 +1,223 @@
+{
+  "schema": "servicerobot.diagnosis.sensor_ranks_plan.v1",
+  "diagnostic_only": true,
+  "model_trained": false,
+  "model_evaluated": false,
+  "official_validation_read": false,
+  "holdout_statistics_used": false,
+  "feature_selection": false,
+  "automatic_promotion": false,
+  "lineage_sha256": {
+    "training_windows": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+    "dataset_metadata": "b0909566a59194c65a8126274fbecf253dbeeb6523a1f7e68fcdac967f169824",
+    "serving_dataset_metadata": "8bb5a6e3b228cdb0ab63745903d9bd38b145546d1808beab6287b0fb9dda4ec0",
+    "serving_model_metadata": "2f6419dd86c915cda5fbb664d9fd8230dbfc57da9e75dd176d4014281c7ebd09",
+    "audit_report": "7b39b8076e09e82e90a51c0d0507aba5eec53fac47076a117aad3f5d3a2579e8",
+    "audit_plan": "96e13c4a9a986378f874f67796abbaa6715c9f075c8ed0ff54d005b935dd811d",
+    "weight_report": "b927263d21a45fa0e06289150fbd5d8d9256cfc015a42a01db4298191b9e4a7a",
+    "weight_plan": "03dc0790d9afffd6096d7191caaa6829d69abd91c3f2e4013ec0fc464fc6dc42",
+    "audit_diagnosis_fit_runs.py": "9140171fa2c2a652e30ee3a528b57147439247d47a4544c7eca76f33ce88bcdc",
+    "diagnosis_fit_runs.py": "e5bd958ca3daf74de9cd6deb91f194432ff5203e1653e6096cf8f21e3b4ae6db",
+    "audit_diagnosis_temporal.py": "aad1d6d6ae651b8f873e2e6d3c4ed455ebfc0f7db3503db256764140a8b4a3a8",
+    "diagnosis_temporal.py": "1be716e059a82948ecdf40ac4a2baad1368224a6307c26a7e3a3a5135f38a8a6",
+    "inspect_diagnosis_dataset.py": "c436db56a033fc8852ad8f0147b00a693b9ce0329c7af119845563290159c56b",
+    "build_enhanced_dataset.py": "e7d7972dbf0daf2fe53a7bdc8b946a102da0cefc808e0ad5d1fd30431173dd85",
+    "train_diagnosis.py": "820074345227ee7b78d866d83339ff326a956ba6af6c8ce189cf9e5838f17494",
+    "benchmark_centered.py": "19de915a5852fd8e77971385e01234176bcefd4f0dd06b24c47ef768cb6cc8da",
+    "benchmark_diagnosis.py": "dee00313e4d0172ddf21908714d0bb4390dc7b364bb8479017f114958e4cfef1",
+    "benchmark_hierarchy.py": "18e5ce4ef69cedcb9f11a34e9dd8d1ffef626ee469f20207ca4241dbf6bb6750",
+    "diagnosis_evaluation.py": "70960d8b9e9e56e49cd63da016aa3e397726508fcb16245352f86889a07d6b6f",
+    "diagnosis_features.py": "bf03ba52fbefd77458317682202c23efe686287d5c45eacd658c92cbef564f46",
+    "pdm_runtime.py": "82cfe7bb8ec657c38e10711a9243fe2b39036b14ac769d88eae57169bd966f36",
+    "benchmark_robot_weights.py": "0eaf95fd732a88b169e05cce36e3393c8780e88b1823f3054de7aa17128a1c18",
+    "diagnosis_robot_weights.py": "923d0123b762e25d553a43cd1b30f8354e5bcbb997e2c5d80adbd3a6d51765ea",
+    "benchmark_run_weights.py": "e459580cb1f90bd947b650093157503731bb78cf15a49ea8bf1308dc149acaaf",
+    "diagnosis_run_weights.py": "1f639fec039935106cb49e57e6226fffaa0d2c430b6096788b3ff9ee3de96865",
+    "audit_sensor_ranks.py": "71d180c287df795ffc18fe059f47a59e996e32e7c1513c9579d382eadba6bb81",
+    "diagnosis_sensor_ranks.py": "340a3ebe07dc4e7aadaaa9404aa79c62c408439c1c8702bcca8d4ae601cd2bc4",
+    "audit_robot_sensitivity.py": "46d33d0affaa7dafc8124db92a996c3b7e669c18fdab2cc80c41cd3f705a6225",
+    "audit_split_100": "f790750c82abbda41fcc7e00817365f5c8d14c82df32f40a2209cad4841428f0",
+    "audit_split_2026": "d18f8dcb2831f54046ae076a9c0684aab080155f33f8889296e25fbea8d2a937"
+  },
+  "class_order": [
+    "E-ENV-C",
+    "E-ENV-O",
+    "E-INF-A",
+    "E-INF-E",
+    "E-RBT-B",
+    "E-RBT-E",
+    "E-RBT-N",
+    "E-RBT-S",
+    "정상"
+  ],
+  "fault": "E-INF-E",
+  "normal": "정상",
+  "partitions": [
+    {
+      "split_seed": 100,
+      "fit_rows": 618646,
+      "fit_assets": [
+        "물류로봇01",
+        "물류로봇03",
+        "배송로봇02",
+        "배송로봇04",
+        "서빙로봇01",
+        "서빙로봇02",
+        "서빙로봇03",
+        "안내로봇01",
+        "안내로봇02",
+        "안내로봇04",
+        "안내로봇05",
+        "안내로봇06",
+        "안내로봇07",
+        "청소로봇05",
+        "청소로봇06",
+        "청소로봇11",
+        "청소로봇12",
+        "청소로봇13"
+      ],
+      "fit_index_sha256": "629f00d28a4dcf20e6cb36ff9c53d04c87c1e13ee9552517c24ae7c8223398bc",
+      "fit_labels_sha256": "bd6f08f02d1c618f490d28b5be511e6b7f56c0d0fbe0e482e1981d452029fd4b",
+      "fit_assets_sha256": "cf2c900eff6cd84410e376eca4d915dc68fe827c53c9083dd5fb93f6267fb991",
+      "fit_robot_codes_sha256": "d3063f9f72687e53ff95805a37ae4c427e7ae0ff61026b22bf6595b3311a9be3",
+      "fit_counts_sha256": "b3247dc44d90755d6cfb017c001fc486cacc66b55a8d5f7e6c1144f7518e6819",
+      "robots": {
+        "배송로봇02": {
+          "robot_index_sha256": "f01d678e701df3bba28b6fe57504986eb829d289d46b019268c2c314897b9caf",
+          "runs": {
+            "E-INF-E": {
+              "rows": 196,
+              "runs": 7,
+              "top3_rows": 130,
+              "top3_share": 0.6632653061224489
+            },
+            "정상": {
+              "rows": 44633,
+              "runs": 296,
+              "top3_rows": 7813,
+              "top3_share": 0.17504985100710238
+            }
+          }
+        },
+        "배송로봇04": {
+          "robot_index_sha256": "3f7687d17e563872bb0619adcb9e747867818ff7cd5722ff95927a692058fe61",
+          "runs": {
+            "E-INF-E": {
+              "rows": 134,
+              "runs": 5,
+              "top3_rows": 100,
+              "top3_share": 0.746268656716418
+            },
+            "정상": {
+              "rows": 35978,
+              "runs": 194,
+              "top3_rows": 7876,
+              "top3_share": 0.2189115570626494
+            }
+          }
+        }
+      }
+    },
+    {
+      "split_seed": 2026,
+      "fit_rows": 628843,
+      "fit_assets": [
+        "물류로봇01",
+        "물류로봇02",
+        "물류로봇03",
+        "배송로봇01",
+        "배송로봇03",
+        "서빙로봇01",
+        "서빙로봇02",
+        "서빙로봇03",
+        "안내로봇01",
+        "안내로봇02",
+        "안내로봇03",
+        "안내로봇05",
+        "안내로봇07",
+        "청소로봇05",
+        "청소로봇06",
+        "청소로봇11",
+        "청소로봇12",
+        "청소로봇13"
+      ],
+      "fit_index_sha256": "1e71bdd8746b91d99539c1bef4fbdae31000cc1b44de5e92fd98418885335fc3",
+      "fit_labels_sha256": "a2aeec5eaeecaf10a6ce7a2c39207d5d2650a164798c5d0bcb97ff3884aca6b9",
+      "fit_assets_sha256": "ddb339873927a39433b932b9da1e275f5114be074e9f02bb87935d5f112d7d87",
+      "fit_robot_codes_sha256": "bf2ac4868a9661df782760b0d9fdd444d021c691f38398668f052bc7b7be8f0c",
+      "fit_counts_sha256": "4066fee2ab121201fee396a620c8e7501c80e8fa3e066c41677655bb15a1ca6a",
+      "robots": {
+        "배송로봇01": {
+          "robot_index_sha256": "07b098c3306084762ab31dc042376b69c5c3f553dcbb32be0c35aa6da176ca52",
+          "runs": {
+            "E-INF-E": {
+              "rows": 4563,
+              "runs": 233,
+              "top3_rows": 163,
+              "top3_share": 0.03572211264518957
+            },
+            "정상": {
+              "rows": 31757,
+              "runs": 279,
+              "top3_rows": 9582,
+              "top3_share": 0.30172875271593663
+            }
+          }
+        },
+        "배송로봇03": {
+          "robot_index_sha256": "50e1d1214c16c85cd8422282ab93815e19da096186d6d54d38aba7b3e40cd12a",
+          "runs": {
+            "E-INF-E": {
+              "rows": 9380,
+              "runs": 451,
+              "top3_rows": 164,
+              "top3_share": 0.017484008528784647
+            },
+            "정상": {
+              "rows": 22777,
+              "runs": 423,
+              "top3_rows": 3361,
+              "top3_share": 0.14756113623392017
+            }
+          }
+        }
+      }
+    }
+  ],
+  "channels": [
+    0,
+    1,
+    4,
+    5,
+    6
+  ],
+  "columns": {
+    "150": "mean.batteryLevel",
+    "151": "mean.speed",
+    "152": "mean.degree",
+    "153": "mean.collision",
+    "154": "mean.obstacle",
+    "155": "std.batteryLevel",
+    "156": "std.speed",
+    "157": "std.degree",
+    "158": "std.collision",
+    "159": "std.obstacle",
+    "160": "last10_minus_first10.batteryLevel",
+    "161": "last10_minus_first10.speed",
+    "162": "last10_minus_first10.degree",
+    "163": "last10_minus_first10.collision",
+    "164": "last10_minus_first10.obstacle"
+  },
+  "quartiles": "linear_float64_from_float32",
+  "ties": "exact_float32",
+  "effect": "(fault_greater_minus_fault_less)/all_within_robot_pairs_or_null",
+  "checks": [
+    "raw_channel_reduction",
+    "frequency_sweep",
+    "sorted_quartile_interpolation"
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.4.4"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "servicerobot.diagnosis.sensor_ranks.v1",
+  "diagnostic_only": true,
+  "model_trained": false,
+  "model_evaluated": false,
+  "official_validation_read": false,
+  "holdout_statistics_used": false,
+  "feature_selection": false,
+  "automatic_promotion": false,
+  "plan_sha256": "5814df84e4a52b2a733723d23b1046fcd442242da86b0132351c51905f44d0d8",
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "59317106e25d2cda52b17bca2be37ebe6b4254e37dfa2b8ccdf36da45cb204d0",
+      "robots": 2,
+      "checked_columns": 30,
+      "fault_rows": 330,
+      "normal_rows": 80611
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "c60d04eb00a0d04f1c881b58a9ec95a6a4d3ca317e461702b3208131c29586b9",
+      "robots": 2,
+      "checked_columns": 30,
+      "fault_rows": 13943,
+      "normal_rows": 54534
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "resources": {
+    "elapsed_seconds": 0.95802,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1217265664
+  },
+  "limitations": [
+    "overlapping_windows_not_independent_events",
+    "pairs_not_sample_size",
+    "no_pooled_or_direction_optimized_score",
+    "no_causality_or_generalization_claim"
+  ]
+}
