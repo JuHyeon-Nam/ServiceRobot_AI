@@ -9,6 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import benchmark_extra_trees as run
+import audit_extra_tree_pairs as audit
 from benchmark_centered import _read
 from diagnosis_evaluation import class_weights
 
@@ -122,3 +123,73 @@ def test_preserve_plan_and_reload_native_pair(tmp_path, monkeypatch, case):
     with pytest.raises(ValueError, match="new directory"):
         run.benchmark(tmp_path / "input", out)
     assert (out / "run_plan.json").read_bytes() == frozen
+
+
+@pytest.mark.parametrize("case", ["ok", "wrong_split", "label", "roster", "model", "manifest", "report", "input"])
+def test_native_replay_uses_bound_pair(tmp_path, monkeypatch, case):
+    plan, paths, data, indices = tiny_plan()
+    folder = tmp_path / "result"
+    replay_data = data.copy()
+    monkeypatch.setattr(run, "_prepare", lambda _: (plan, paths, data, indices))
+    item = run.benchmark(tmp_path / "input", folder)["completed_partitions"][0]
+    part = plan["partitions"][0]
+    if case == "wrong_split":
+        item["split_seed"] = 2026
+    elif case == "label":
+        replay_data["y"][-1] = 0
+    elif case == "roster":
+        part["fit_assets"].append(part["holdout_assets"][0])
+    elif case in ("model", "manifest", "report"):
+        sub = folder / "split-100"
+        target = {"model": sub / "extra_trees/full.lgb.txt", "manifest": sub / "control/full.json",
+                  "report": sub / "tree_partition.json"}[case]
+        target.write_bytes(target.read_bytes() + b" ")
+    elif case == "input":
+        replay_data["X"][indices[100][1]] = 0
+        replay_data["S"][indices[100][1]] = 0
+    if case != "ok":
+        with pytest.raises(ValueError):
+            audit.replay(folder, replay_data, plan, part, item)
+        return
+    pair = audit.replay(folder, replay_data, plan, part, item)
+    assert pair["both_metrics_reproduced"] and set(pair["by_robot"]) == set(part["holdout_assets"])
+    summary = pair["sensitivity"]
+    assert summary["full"]["rows"] == part["holdout_rows"]
+    for subset in [summary["full"], *summary["exclude_one"].values()]:
+        assert all(mode in subset for mode in run.MODES)
+        assert "within_cell_run_sqrt" not in subset and "sqrt_balanced" not in subset
+
+
+def test_changed_rows_and_fault_types_have_separate_axes():
+    names = ["A", "정상", "B"]
+    y = np.array([0, 0, 1, 2, 1, 2])
+    robots = np.array(list("aaabbb"))
+    predictions = {run.CONTROL: np.array([1, 1, 0, 2, 1, 2]),
+                   run.CANDIDATE: np.array([0, 2, 1, 1, 2, 2])}
+    rows = {k: {"holdout_metrics": audit.metrics_with_assets(y, np.eye(3)[v], robots, names)}
+            for k, v in predictions.items()}
+    pair = audit.compare_predictions(y, robots, predictions, names, rows)
+    summary = pair["sensitivity"]
+    assert summary["full"]["transitions"] == {
+        "changed": 5, "miss_resolved": 2, "miss_new": 1, "miss_resolved_to_correct_type": 1,
+        "false_alarm_new": 1, "false_alarm_resolved": 1, "fault_type_gained": 1, "fault_type_lost": 1}
+    assert summary["full"]["delta"]["wrong_fault_type_rows"] == 1
+    assert summary["exclude_one"]["a"]["sign_reversed"]["fault_miss_rows"]
+    assert summary["most_changes"]["robots"] == ["a"]
+    with pytest.raises(ValueError, match="marginal"):
+        audit.compare_predictions(y, robots, dict(zip(run.MODES, reversed(list(predictions.values())))), names, rows)
+
+
+def test_replay_refuses_overwrite_or_incomplete_comparison(tmp_path):
+    folder = tmp_path / "partial"
+    folder.mkdir()
+    run.write_json(folder / "run_plan.json", {"schema": "servicerobot.diagnosis.extra_trees_plan.v1"})
+    run.write_json(folder / "tree_report.json", {"schema": "servicerobot.diagnosis.extra_trees_report.v1",
+                   "plan_sha256": run.file_sha256(folder / "run_plan.json"), "completed_fits": 2})
+    with pytest.raises(ValueError, match="complete"):
+        audit.audit(tmp_path / "unused", folder)
+    target = folder / "paired_counts.json"
+    target.write_bytes(b"prior")
+    with pytest.raises(ValueError, match="fresh"):
+        audit.audit(tmp_path / "unused", folder)
+    assert target.read_bytes() == b"prior"
