@@ -1,0 +1,10 @@
+configuration=control
+split=100 policy=full fit=618646 holdout=189019
+configuration=extra_trees
+split=100 policy=full fit=618646 holdout=189019
+Completed 100: {'control': 0.639874, 'extra_trees': 0.634403}
+configuration=control
+split=2026 policy=full fit=628843 holdout=178822
+configuration=extra_trees
+split=2026 policy=full fit=628843 holdout=178822
+Completed 2026: {'control': 0.661094, 'extra_trees': 0.648191}
