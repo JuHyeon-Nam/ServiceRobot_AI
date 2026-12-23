@@ -1,0 +1,10 @@
+configuration=control
+split=100 policy=full fit=618646 holdout=189019
+configuration=equal_runs
+split=100 policy=full fit=618646 holdout=189019
+Completed 100: {'control': 0.639874, 'equal_runs': 0.632224}
+configuration=control
+split=2026 policy=full fit=628843 holdout=178822
+configuration=equal_runs
+split=2026 policy=full fit=628843 holdout=178822
+Completed 2026: {'control': 0.661094, 'equal_runs': 0.659071}
