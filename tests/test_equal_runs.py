@@ -93,7 +93,7 @@ def fixture(tmp_path):
         json.loads((run.reference.source.SERVING / "enhanced_meta.json").read_bytes()), "full")
     y = np.tile(np.arange(9), 96)
     y[1:6] = 0
-    data = dict(y=y, groups=np.repeat(["a", "b"], [648, 216]), X=rng.normal(size=(864, 30, 7)).astype("f4"),
+    data = dict(y=y, groups=np.repeat(["a", "b", "c"], [648, 108, 108]), X=rng.normal(size=(864, 30, 7)).astype("f4"),
                 S=rng.normal(size=(864, 9)).astype("f4"))
     fit, held = np.arange(648), np.arange(648, 864)
     times = np.array([f"2026-01-01T00:{i//60:02}:{i%60:02}Z" for i in fit])
@@ -103,7 +103,7 @@ def fixture(tmp_path):
     params = run.reference.configurations(2)[CONTROL]
     part = dict(split_seed=100, fit_index_sha256=array_hash(fit), fit_labels_sha256=array_hash(y[fit]),
                 holdout_index_sha256=array_hash(held), holdout_labels_sha256=array_hash(y[held]),
-                holdout_rows=len(held), holdout_assets=["b"], fit_assets=["a"],
+                holdout_rows=len(held), holdout_assets=["b", "c"], fit_assets=["a"],
                 weight_sha256={m: array_hash(weights[m], "<f8") for m in MODES}, weight_audit=audit,
                 sample_weight_sha256=array_hash(base, "<f8"))
     folder = tmp_path / "synthetic"
@@ -156,3 +156,73 @@ def test_synthetic_benchmark(tmp_path, monkeypatch, case):
     assert (out / "run_plan.json").is_file()
     with pytest.raises(ValueError, match="new directory"):
         run.benchmark(tmp_path / "data", out)
+
+
+def test_misses_resolved_to_wrong_type_are_not_type_hits():
+    from audit_equal_run_pairs import fault_outcomes
+
+    cube = np.zeros((4, 4, 4), dtype=int)
+    cube[0, 0, 1] = 20
+    cube[1, 0, 1], cube[1, 0, 2], cube[1, 0, 0] = 4, 5, 2
+    cube[1, 2, 0], cube[1, 1, 0], cube[1, 1, 2] = 1, 2, 3
+    cube[2, 2, 2] = 7
+    result = fault_outcomes(cube, ["정상", "a", "b", "missing"])
+    row = result["by_actual"]["a"]
+    assert (row["support"], row["resolved_to_correct"], row["resolved_to_wrong"], row["new_misses"]) == (17, 4, 5, 3)
+    assert row[CONTROL] == dict(miss=11, correct=5, wrong_type=1, wrong_type_rate=1/17)
+    assert row[CANDIDATE] == dict(miss=5, correct=4, wrong_type=8, wrong_type_rate=8/17)
+    assert result["by_actual"]["missing"][CANDIDATE]["wrong_type_rate"] is None
+    assert result["all_faults"][CANDIDATE]["wrong_type_rate"] == 8 / 24
+
+
+@pytest.mark.parametrize("case", ["verified", "model", "manifest", "weights", "held", "metrics", "native", "index"])
+def test_synthetic_replay(tmp_path, monkeypatch, case):
+    from audit_equal_run_pairs import replay
+
+    args = fixture(tmp_path)
+    monkeypatch.setattr(run, "_prepare", lambda _: args)
+    plan, _, data, _ = args
+    part = plan["partitions"][0]
+    folder = tmp_path / "fit"
+    raw = {k: v.copy() for k, v in data.items()}
+    item = run.benchmark(tmp_path / "data", folder)["completed_partitions"][0]
+    path = folder / item["report_file"]
+    if case in ("model", "manifest"):
+        f = path.parent / CANDIDATE / ("full.lgb.txt" if case == "model" else "full.json")
+        f.write_bytes(f.read_bytes() + b" ")
+    if case == "weights":
+        part["weight_sha256"][CANDIDATE] = "altered"
+    if case == "held":
+        raw["y"][-1] = 0
+    if case == "index":
+        part["holdout_index_sha256"] = "altered"
+    if case in ("native", "metrics"):
+        child = json.loads(path.read_bytes())
+        row = child["experiments"][CANDIDATE]
+        if case == "native":
+            row["native_parameters"]["seed"] = 13
+        else:
+            row["holdout_metrics"]["macro_f1"] = 0.75
+        path.write_text(json.dumps(child))
+        item["report_sha256"] = run.file_sha256(path)
+    if case != "verified":
+        with pytest.raises(ValueError):
+            replay(folder, raw, plan, part, item)
+        return
+    result = replay(folder, raw, plan, part, item)
+    assert result["both_metrics_reproduced"] and set(result["by_robot"]) == {"b", "c"}
+    full = result["sensitivity"]["full"]
+    for mode in MODES:
+        assert result["fault_outcomes"]["all_faults"][mode]["wrong_type_rate"] == full[mode]["wrong_fault_type_rate"]
+    assert set(result["sensitivity"]["exclude_one"]) == {"b", "c"}
+    assert full["rows"] == 216
+
+
+def test_replay_does_not_replace_output(tmp_path):
+    from audit_equal_run_pairs import audit
+
+    path = tmp_path / "paired_counts.json"
+    path.write_bytes(b"prior")
+    with pytest.raises(ValueError, match="fresh"):
+        audit(tmp_path / "unused", tmp_path)
+    assert path.read_bytes() == b"prior"
