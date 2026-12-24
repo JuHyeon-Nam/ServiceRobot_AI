@@ -1,0 +1,153 @@
+{
+  "schema": "servicerobot.diagnosis.holdout_runs_plan.v1",
+  "diagnostic_only": true,
+  "model_trained": false,
+  "official_validation_read": false,
+  "operating_model_evaluated": false,
+  "threshold_changed": false,
+  "automatic_promotion": false,
+  "lineage_sha256": {
+    "local/weight_report.json": "2484c3b194f1e723963728fb90d24b3ab7c6f8f88749b55a85b66457c5ff3d7d",
+    "weight_report.json": "2484c3b194f1e723963728fb90d24b3ab7c6f8f88749b55a85b66457c5ff3d7d",
+    "local/run_plan.json": "c93f3613b7640fc0be1555801b6154647c4ebbbb24993dd98de4043e5644f9ae",
+    "run_plan.json": "c93f3613b7640fc0be1555801b6154647c4ebbbb24993dd98de4043e5644f9ae",
+    "local/paired_counts.json": "d3c45a929475c850c18598020f79de41937b2cf389708b3e7581ff5375ac732c",
+    "paired_counts.json": "d3c45a929475c850c18598020f79de41937b2cf389708b3e7581ff5375ac732c",
+    "audit_diagnosis_fit_runs.py": "9140171fa2c2a652e30ee3a528b57147439247d47a4544c7eca76f33ce88bcdc",
+    "diagnosis_fit_runs.py": "e5bd958ca3daf74de9cd6deb91f194432ff5203e1653e6096cf8f21e3b4ae6db",
+    "audit_diagnosis_temporal.py": "aad1d6d6ae651b8f873e2e6d3c4ed455ebfc0f7db3503db256764140a8b4a3a8",
+    "diagnosis_temporal.py": "1be716e059a82948ecdf40ac4a2baad1368224a6307c26a7e3a3a5135f38a8a6",
+    "inspect_diagnosis_dataset.py": "c436db56a033fc8852ad8f0147b00a693b9ce0329c7af119845563290159c56b",
+    "build_enhanced_dataset.py": "e7d7972dbf0daf2fe53a7bdc8b946a102da0cefc808e0ad5d1fd30431173dd85",
+    "train_diagnosis.py": "820074345227ee7b78d866d83339ff326a956ba6af6c8ce189cf9e5838f17494",
+    "benchmark_centered.py": "19de915a5852fd8e77971385e01234176bcefd4f0dd06b24c47ef768cb6cc8da",
+    "benchmark_diagnosis.py": "dee00313e4d0172ddf21908714d0bb4390dc7b364bb8479017f114958e4cfef1",
+    "benchmark_hierarchy.py": "18e5ce4ef69cedcb9f11a34e9dd8d1ffef626ee469f20207ca4241dbf6bb6750",
+    "diagnosis_evaluation.py": "70960d8b9e9e56e49cd63da016aa3e397726508fcb16245352f86889a07d6b6f",
+    "diagnosis_features.py": "bf03ba52fbefd77458317682202c23efe686287d5c45eacd658c92cbef564f46",
+    "pdm_runtime.py": "82cfe7bb8ec657c38e10711a9243fe2b39036b14ac769d88eae57169bd966f36",
+    "benchmark_robot_weights.py": "0eaf95fd732a88b169e05cce36e3393c8780e88b1823f3054de7aa17128a1c18",
+    "diagnosis_robot_weights.py": "923d0123b762e25d553a43cd1b30f8354e5bcbb997e2c5d80adbd3a6d51765ea",
+    "benchmark_run_weights.py": "e459580cb1f90bd947b650093157503731bb78cf15a49ea8bf1308dc149acaaf",
+    "diagnosis_run_weights.py": "1f639fec039935106cb49e57e6226fffaa0d2c430b6096788b3ff9ee3de96865",
+    "audit_sensor_ranks.py": "71d180c287df795ffc18fe059f47a59e996e32e7c1513c9579d382eadba6bb81",
+    "diagnosis_sensor_ranks.py": "340a3ebe07dc4e7aadaaa9404aa79c62c408439c1c8702bcca8d4ae601cd2bc4",
+    "audit_robot_sensitivity.py": "46d33d0affaa7dafc8124db92a996c3b7e669c18fdab2cc80c41cd3f705a6225",
+    "audit_run_weight_pairs.py": "293ac74ef893dfd957b15bbfc8bc14bb153bb19548c33862adc6d0a752c7c7da",
+    "diagnosis_robot_sensitivity.py": "e18ae38325c86a5654b987d5f7731573f0203e12167cce19739f7fdff9e24076",
+    "benchmark_extra_trees.py": "f15793f461ecfe2a3494cb0803a151794dc3c9090573c3c3ce89f30ae3828539",
+    "audit_run_ranks.py": "be425297e55cb4d3711a9a76222db9349121350d2c89f8ad96e428bc9cf7993f",
+    "diagnosis_run_ranks.py": "8f24ac4a33fdd53929cec6ddd96cc917bffe5ec90c32d6ae793990f3eec56c3d",
+    "benchmark_equal_runs.py": "df747333b57f446d5ed42daa77d224e43736442ef62dd0b7113d49ac7c7cc6d4",
+    "diagnosis_equal_runs.py": "4d286ed076313f2e86266cc76444724306706a9e22bc190d6fd8d3d03362ab67",
+    "audit_equal_run_pairs.py": "1d2687dbe4c59130949d2bc8712c65b4257002776932febcd45eb432797e2515",
+    "training_windows": "46d4cb5d4af75a92a713d344b4dddfa2109f6c50dc0e051c58f77d1d0bf48dbb",
+    "dataset_metadata": "b0909566a59194c65a8126274fbecf253dbeeb6523a1f7e68fcdac967f169824",
+    "serving_dataset_metadata": "8bb5a6e3b228cdb0ab63745903d9bd38b145546d1808beab6287b0fb9dda4ec0",
+    "serving_model_metadata": "2f6419dd86c915cda5fbb664d9fd8230dbfc57da9e75dd176d4014281c7ebd09",
+    "local/split-100/weight_partition.json": "6b9508c5ed1ebe41a023d76ea579cf46b20e1b39cdb902edfcd7046773c30230",
+    "split-100/weight_partition.json": "6b9508c5ed1ebe41a023d76ea579cf46b20e1b39cdb902edfcd7046773c30230",
+    "local/split-100/control/full.json": "2a32843b0ffbefb91503cf137c5b574c1980039a6a2d65c43efcfd941735178f",
+    "split-100/control/full.json": "2a32843b0ffbefb91503cf137c5b574c1980039a6a2d65c43efcfd941735178f",
+    "split-100/control/full.lgb.txt": "31235121f3f38c0d25f691f7ac61dd84322130f3f4abe6742cf07ff3de8a469c",
+    "local/split-100/equal_runs/full.json": "6f0387fd3a620bd47f8327b89bb4410370aa276acfc1f5d9c971e2667dbffcb2",
+    "split-100/equal_runs/full.json": "6f0387fd3a620bd47f8327b89bb4410370aa276acfc1f5d9c971e2667dbffcb2",
+    "split-100/equal_runs/full.lgb.txt": "dcd90744cc88b212adec025a6661d075e46950e689d0a17bdb7e6e135f6befb3",
+    "local/split-2026/weight_partition.json": "887076af4451a7d9405d8d7cae978757df75278551a72bb46a0db95e9c95f7e5",
+    "split-2026/weight_partition.json": "887076af4451a7d9405d8d7cae978757df75278551a72bb46a0db95e9c95f7e5",
+    "local/split-2026/control/full.json": "a45465c014a1d904199760b73d7da79c4abe77006a53beede39c15fe6bd50834",
+    "split-2026/control/full.json": "a45465c014a1d904199760b73d7da79c4abe77006a53beede39c15fe6bd50834",
+    "split-2026/control/full.lgb.txt": "05b915ff66edf7106798cfb5db10186b91760bf804b80dee98db0b14c7e367fc",
+    "local/split-2026/equal_runs/full.json": "ceb96b965f128096fae2d632ba8c1ffe8915cc5cf2e679564506324df610aa54",
+    "split-2026/equal_runs/full.json": "ceb96b965f128096fae2d632ba8c1ffe8915cc5cf2e679564506324df610aa54",
+    "split-2026/equal_runs/full.lgb.txt": "5fcaa0eee7913bda6aafedbd98e098a9bf4491b58b6ad4a125b50bbb4c27861b",
+    "audit_holdout_runs.py": "fa96e5181f1dee1d2a26e4b07a13ab09198560d919b8bd837f6537c5ceb4e733",
+    "diagnosis_holdout_runs.py": "72d698bdd604f44ad20916e85b876cf3bb0e03229f2f6ecd7822aa0519e52c76"
+  },
+  "rule": {
+    "max_gap_ns": 60000000000,
+    "length_bands": [
+      "1",
+      "2-10",
+      "11-30",
+      "31-100",
+      "101+"
+    ],
+    "fault_states": [
+      "all_missed",
+      "detected_wrong_only",
+      "typed_at_least_once"
+    ],
+    "normal_states": [
+      "no_alarm",
+      "any_false_alarm"
+    ],
+    "transition_axes": [
+      "control",
+      "equal_runs"
+    ],
+    "concentration": "three_largest_miss_counts_in_true_runs_over_total_misses",
+    "undefined_rate": null
+  },
+  "class_order": [
+    "E-ENV-C",
+    "E-ENV-O",
+    "E-INF-A",
+    "E-INF-E",
+    "E-RBT-B",
+    "E-RBT-E",
+    "E-RBT-N",
+    "E-RBT-S",
+    "정상"
+  ],
+  "feature_policy": {
+    "policy": "full",
+    "input_features": 249,
+    "output_features": 249,
+    "operation": "identity",
+    "masked_indices": [],
+    "masked_names": [],
+    "statistics_fitted": false,
+    "uses_labels": false,
+    "serving_contract_modified": false,
+    "raw_paths": {
+      "batteryUse": "deviceData.totalOperationData.batteryUse",
+      "batteryCycleCount": "deviceData.totalOperationData.batteryCycleCount",
+      "distance": "deviceData.totalOperationData.distance"
+    },
+    "units_verified": false
+  },
+  "partitions": [
+    {
+      "split_seed": 100,
+      "holdout_assets": [
+        "물류로봇02",
+        "배송로봇01",
+        "배송로봇03",
+        "안내로봇03",
+        "청소로봇03"
+      ],
+      "holdout_rows": 189019,
+      "holdout_index_sha256": "3c30f58a78bf4cdc02f7497a184715ec4901bf162e5711c63290d792343ecef2",
+      "holdout_labels_sha256": "18486634c3b92082463f9717733af1b6c0a7240b8b906ac6caea6a759750b89b"
+    },
+    {
+      "split_seed": 2026,
+      "holdout_assets": [
+        "배송로봇02",
+        "배송로봇04",
+        "안내로봇04",
+        "안내로봇06",
+        "청소로봇03"
+      ],
+      "holdout_rows": 178822,
+      "holdout_index_sha256": "04d187854e6414d972d70dc1ec9d7d7de0ae4db50b81081e258564802b8d8ae5",
+      "holdout_labels_sha256": "1f79aacf81988ccb66fda97bdf86ce84042b1c7118822078ec696420debacf60"
+    }
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.4.4",
+    "lightgbm": "4.6.0"
+  }
+}

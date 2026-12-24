@@ -1,0 +1,43 @@
+{
+  "schema": "servicerobot.diagnosis.holdout_runs.v1",
+  "diagnostic_only": true,
+  "model_trained": false,
+  "official_validation_read": false,
+  "operating_model_evaluated": false,
+  "threshold_changed": false,
+  "automatic_promotion": false,
+  "plan_sha256": "27f9c510fec992867f49c91a8ff5e7e273e7884a3019ff24aa05495e59acef91",
+  "input_hashes_unchanged": true,
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "05ab38704896a472dc4f08948032be052c8a7d2c9b15097c40411699c857f578",
+      "paired_counts_reproduced": true,
+      "windows": 189019,
+      "fault_runs": 1566,
+      "normal_runs": 1917
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "0ce7e85661bbe8566985bd542f985e86019e7d378ed72150486739fd5de068ef",
+      "paired_counts_reproduced": true,
+      "windows": 178822,
+      "fault_runs": 1211,
+      "normal_runs": 1224
+    }
+  ],
+  "resources": {
+    "elapsed_seconds": 14.4698,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1571160064
+  },
+  "limitations": [
+    "runs_not_physical_events",
+    "reused_overlapping_holdouts",
+    "rare_class_support",
+    "one_hit_does_not_mean_consistent_detection",
+    "legacy_frozen_vocabulary"
+  ]
+}
