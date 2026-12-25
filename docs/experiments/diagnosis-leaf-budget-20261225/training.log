@@ -1,0 +1,10 @@
+configuration=control num_leaves=63
+split=100 policy=full fit=618646 holdout=189019
+configuration=leaves31 num_leaves=31
+split=100 policy=full fit=618646 holdout=189019
+Completed 100: {'control': 0.639874, 'leaves31': 0.640564}
+configuration=control num_leaves=63
+split=2026 policy=full fit=628843 holdout=178822
+configuration=leaves31 num_leaves=31
+split=2026 policy=full fit=628843 holdout=178822
+Completed 2026: {'control': 0.661094, 'leaves31': 0.662736}
