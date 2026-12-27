@@ -1,0 +1,46 @@
+{
+  "schema": "servicerobot.diagnosis.fit_ranks.v1",
+  "diagnostic_only": true,
+  "model_trained": false,
+  "official_validation_read": false,
+  "operating_model_evaluated": false,
+  "threshold_changed": false,
+  "automatic_promotion": false,
+  "fit_only": true,
+  "holdout_repredicted": false,
+  "out_of_sample_evaluation": false,
+  "plan_sha256": "2b5f7e1ea24fb885a7dfe2ff28f7c48f32c821232c01bb929db4080b4d8d454b",
+  "input_hashes_unchanged": true,
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "c35c452a7117648a9bf1efe49cc480d2c58184512555b1c12808948126b750a6",
+      "fit_windows": 618646,
+      "robots": 18,
+      "stable_sort_verified": true,
+      "confusion_matrices_verified": true
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "7e8e23fd624a0225257c840439fb10ea2f129d177aa29793055a4259515d22e8",
+      "fit_windows": 628843,
+      "robots": 18,
+      "stable_sort_verified": true,
+      "confusion_matrices_verified": true
+    }
+  ],
+  "resources": {
+    "elapsed_seconds": 25.6008,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1255030784
+  },
+  "limitations": [
+    "in_sample_only",
+    "overlapping_training_splits",
+    "legacy_frozen_vocabulary",
+    "rare_classes",
+    "windows_not_failure_events"
+  ]
+}
