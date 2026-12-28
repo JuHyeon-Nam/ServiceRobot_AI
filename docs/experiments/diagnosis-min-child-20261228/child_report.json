@@ -1,0 +1,49 @@
+{
+  "schema": "servicerobot.diagnosis.min_child_report.v1",
+  "diagnostic_only": true,
+  "official_validation_evaluated": false,
+  "operating_model_evaluated": false,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "plan_sha256": "8f3b6fda0004a90224f1fe3783ed99d55aacdf6e2c94234817d77ddebee08e42",
+  "input_hashes_unchanged": true,
+  "completed_at_utc": "2026-12-28T13:51:46.971681+00:00",
+  "completed_fits": 4,
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100/child_partition.json",
+      "report_sha256": "af7a0b32ac18290ca7be57b31139c9f307b2a508f933f11746e24d5b799f9223",
+      "only_min_data_in_leaf_changed": true,
+      "control_model_reproduced": true,
+      "control_metrics_reproduced": true,
+      "macro_f1": {
+        "control": 0.639874,
+        "child160": 0.524492
+      }
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026/child_partition.json",
+      "report_sha256": "170e43603cd15313b55881646af2eb79e1f694ebe41e38006bf49c2d087c8008",
+      "only_min_data_in_leaf_changed": true,
+      "control_model_reproduced": true,
+      "control_metrics_reproduced": true,
+      "macro_f1": {
+        "control": 0.661094,
+        "child160": 0.555133
+      }
+    }
+  ],
+  "resources": {
+    "elapsed_seconds": 377.5815,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1960148992
+  },
+  "limitations": [
+    "reused_training_holdouts_not_independent_or_pooled",
+    "insufficient_rare_class_support",
+    "legacy_frozen_vocabulary",
+    "runs_not_physical_events"
+  ]
+}
