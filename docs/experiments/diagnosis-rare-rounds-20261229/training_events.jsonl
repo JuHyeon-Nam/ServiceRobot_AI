@@ -1,0 +1,4 @@
+{"event": "audit_started", "time_utc": "2026-12-29T14:35:04.411468+00:00", "plan_sha256": "225933f2f4bd142c48f87bd90e791328a5f70a645754344747e7d62a7cdedace"}
+{"event": "partition_completed", "time_utc": "2026-12-29T14:35:21.696078+00:00", "split_seed": 100, "report_file": "split-100.json", "report_sha256": "b80eafb39ac8dbca577fc8667b2b4445d88aeae3b952042e776639c9b892a5ec", "raw_prefixes_verified": true, "full_robot_pairs_verified": true}
+{"event": "partition_completed", "time_utc": "2026-12-29T14:35:38.783474+00:00", "split_seed": 2026, "report_file": "split-2026.json", "report_sha256": "9b5f4bc20bfa208190ea479d52d2456c7a450b4b5bcab28c4c7317ed230f3894", "raw_prefixes_verified": true, "full_robot_pairs_verified": true}
+{"event": "audit_completed", "time_utc": "2026-12-29T14:35:38.800626+00:00", "report_sha256": "cd1a35ea34e733fa9a76224b3ca1be0f1816ffb30ec258436966511972e86b8b"}

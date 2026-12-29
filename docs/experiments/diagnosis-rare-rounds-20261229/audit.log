@@ -1,0 +1,4 @@
+split=100 scope=fit rows=618646 pairs=308 actual=19 called=32 union=33
+split=100 scope=holdout rows=189019 pairs=79 actual=5 called=5 union=5
+split=2026 scope=fit rows=628843 pairs=295 actual=20 called=32 union=33
+split=2026 scope=holdout rows=178822 pairs=78 actual=4 called=5 union=5

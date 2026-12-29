@@ -1,0 +1,34 @@
+{
+  "schema": "servicerobot.diagnosis.rare_rounds_report.v1",
+  "diagnostic_only": true,
+  "official_validation_evaluated": false,
+  "operating_model_evaluated": false,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "new_fits": 0,
+  "round_selection": false,
+  "threshold_changed": false,
+  "plan_sha256": "225933f2f4bd142c48f87bd90e791328a5f70a645754344747e7d62a7cdedace",
+  "input_hashes_unchanged": true,
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "b80eafb39ac8dbca577fc8667b2b4445d88aeae3b952042e776639c9b892a5ec",
+      "raw_prefixes_verified": true,
+      "full_robot_pairs_verified": true
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "9b5f4bc20bfa208190ea479d52d2456c7a450b4b5bcab28c4c7317ed230f3894",
+      "raw_prefixes_verified": true,
+      "full_robot_pairs_verified": true
+    }
+  ],
+  "resources": {
+    "elapsed_seconds": 36.7541,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1151451136
+  }
+}
