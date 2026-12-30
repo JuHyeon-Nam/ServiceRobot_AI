@@ -1,0 +1,4 @@
+split=100 model=control fit=618646 holdout=189019 verified_trees=9 target_leaves=[4, 9]
+split=100 model=child160 fit=618646 holdout=189019 verified_trees=9 target_leaves=[7, 10]
+split=2026 model=control fit=628843 holdout=178822 verified_trees=9 target_leaves=[4, 10]
+split=2026 model=child160 fit=628843 holdout=178822 verified_trees=9 target_leaves=[8, 11]

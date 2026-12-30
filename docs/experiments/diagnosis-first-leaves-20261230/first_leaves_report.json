@@ -1,0 +1,36 @@
+{
+  "schema": "servicerobot.diagnosis.first_leaves_report.v1",
+  "diagnostic_only": true,
+  "official_validation_evaluated": false,
+  "operating_model_evaluated": false,
+  "automatic_selection": false,
+  "automatic_promotion": false,
+  "new_fits": 0,
+  "round_selection": false,
+  "threshold_changed": false,
+  "plan_sha256": "4c8e7d3ed7ef3a3a129ee532600c550fb7a96713929bce37e64321a74aeb80f2",
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "d3cb0383118166809b70423a6ca1b08b18bf5cf21e8b3a0902430f1dded72eb3",
+      "first_histograms_verified": true,
+      "fit_leaf_counts_verified": true,
+      "raw_and_predictions_verified": true
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "5654b9426202cfa2ec7c2a8d73d84bab17f0fef5d79a361f9756919e253472d7",
+      "first_histograms_verified": true,
+      "fit_leaf_counts_verified": true,
+      "raw_and_predictions_verified": true
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "resources": {
+    "elapsed_seconds": 8.8969,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1264599040
+  }
+}
