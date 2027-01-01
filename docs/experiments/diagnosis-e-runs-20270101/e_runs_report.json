@@ -1,0 +1,34 @@
+{
+  "schema": "servicerobot.diagnosis.e_runs_report.v1",
+  "diagnostic_only": true,
+  "model_trained": false,
+  "official_validation_read": false,
+  "operating_model_evaluated": false,
+  "threshold_changed": false,
+  "automatic_promotion": false,
+  "plan_sha256": "41105a16876695f42ddec90408f9eaa586bb1ab80220423f8dc4e8db708f0dec",
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "42cac33e7bb29b2d7c9552bfd5cf0bd4ce05487afb128e999622abae5b79714e",
+      "metrics_verified": true,
+      "window_pairs_verified": true,
+      "runs_verified": true
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "e1aa65d05c2f6dddf552bcf4353ff2d335061c9ea570cf8785e80cb5470c5096",
+      "metrics_verified": true,
+      "window_pairs_verified": true,
+      "runs_verified": true
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "resources": {
+    "elapsed_seconds": 23.4586,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1327104000
+  }
+}
