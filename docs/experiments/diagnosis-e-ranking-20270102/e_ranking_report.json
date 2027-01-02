@@ -1,0 +1,34 @@
+{
+  "schema": "servicerobot.diagnosis.e_ranking_report.v1",
+  "diagnostic_only": true,
+  "model_trained": false,
+  "official_validation_read": false,
+  "operating_model_evaluated": false,
+  "threshold_changed": false,
+  "automatic_promotion": false,
+  "plan_sha256": "484bb89f29f476d3d5c332888f7f8b22fcc485a2239bbd9d9af4ed932d1a6906",
+  "completed_partitions": [
+    {
+      "split_seed": 100,
+      "report_file": "split-100.json",
+      "report_sha256": "f1ad66d08978110c87865c14d38e5f822be93b7cb240bccee3fed4c389faecb5",
+      "holdout_verified": true,
+      "paired_runs_verified": true,
+      "block_rows": 18746
+    },
+    {
+      "split_seed": 2026,
+      "report_file": "split-2026.json",
+      "report_sha256": "7cb6232be69f90436efd6243caccbd39e5569a97ec80e0dd784a66c20ddf89bc",
+      "holdout_verified": true,
+      "paired_runs_verified": true,
+      "block_rows": 535
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "resources": {
+    "elapsed_seconds": 28.1033,
+    "platform": "darwin",
+    "process_peak_rss_bytes": 1681768448
+  }
+}

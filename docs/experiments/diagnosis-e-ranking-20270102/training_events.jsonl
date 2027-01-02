@@ -1,0 +1,6 @@
+{"event": "audit_started", "time_utc": "2027-01-02T07:02:47.053902+00:00", "plan_sha256": "484bb89f29f476d3d5c332888f7f8b22fcc485a2239bbd9d9af4ed932d1a6906"}
+{"event": "holdout_verified", "time_utc": "2027-01-02T07:02:58.664834+00:00", "split_seed": 100, "windows": 189019, "runs": 3483}
+{"event": "holdout_verified", "time_utc": "2027-01-02T07:03:09.754503+00:00", "split_seed": 2026, "windows": 178822, "runs": 2435}
+{"event": "partition_completed", "time_utc": "2027-01-02T07:03:11.513134+00:00", "split_seed": 100, "report_file": "split-100.json", "report_sha256": "f1ad66d08978110c87865c14d38e5f822be93b7cb240bccee3fed4c389faecb5", "holdout_verified": true, "paired_runs_verified": true, "block_rows": 18746}
+{"event": "partition_completed", "time_utc": "2027-01-02T07:03:13.731710+00:00", "split_seed": 2026, "report_file": "split-2026.json", "report_sha256": "7cb6232be69f90436efd6243caccbd39e5569a97ec80e0dd784a66c20ddf89bc", "holdout_verified": true, "paired_runs_verified": true, "block_rows": 535}
+{"event": "audit_completed", "time_utc": "2027-01-02T07:03:13.751996+00:00", "report_sha256": "e8375c32b869e08a884b3c9ebd35bcbdee0152c680ea25abea58cb3b8591d8ac"}

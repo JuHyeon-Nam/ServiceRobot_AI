@@ -1,0 +1,180 @@
+{
+  "plan_sha256": "484bb89f29f476d3d5c332888f7f8b22fcc485a2239bbd9d9af4ed932d1a6906",
+  "split_seed": 2026,
+  "by_robot": {
+    "배송로봇02": {
+      "comparisons": {
+        "rest": {
+          "positive_runs": 7,
+          "negative_runs": 442,
+          "control": {
+            "positive_windows": 196,
+            "negative_windows": 48001,
+            "positive_fraction": 0.004066643152063406,
+            "average_precision": 0.20702819118195953,
+            "roc_auc": 0.9601428903054315,
+            "tie_rate": 1.1691933288804782e-06,
+            "wins": 9033207,
+            "ties": 11,
+            "losses": 374978
+          },
+          "child20": {
+            "positive_windows": 196,
+            "negative_windows": 48001,
+            "positive_fraction": 0.004066643152063406,
+            "average_precision": 0.17123133639518562,
+            "roc_auc": 0.9615316793995363,
+            "tie_rate": 1.1691933288804782e-06,
+            "wins": 9046273,
+            "ties": 11,
+            "losses": 361912
+          }
+        },
+        "정상": {
+          "positive_runs": 7,
+          "negative_runs": 296,
+          "control": {
+            "positive_windows": 196,
+            "negative_windows": 44633,
+            "positive_fraction": 0.00437216980079859,
+            "average_precision": 0.2820385542732666,
+            "roc_auc": 0.9661766460891708,
+            "tie_rate": 0.0,
+            "wins": 8452179,
+            "ties": 0,
+            "losses": 295889
+          },
+          "child20": {
+            "positive_windows": 196,
+            "negative_windows": 44633,
+            "positive_fraction": 0.00437216980079859,
+            "average_precision": 0.24382910682534487,
+            "roc_auc": 0.9672826045705177,
+            "tie_rate": 0.0,
+            "wins": 8461854,
+            "ties": 0,
+            "losses": 286214
+          }
+        },
+        "E-INF-A": {
+          "positive_runs": 7,
+          "negative_runs": 143,
+          "control": {
+            "positive_windows": 196,
+            "negative_windows": 3147,
+            "positive_fraction": 0.058629973078073584,
+            "average_precision": 0.3562754367946567,
+            "roc_auc": 0.8717688696069467,
+            "tie_rate": 1.7833634883886823e-05,
+            "wins": 537712,
+            "ties": 11,
+            "losses": 79089
+          },
+          "child20": {
+            "positive_windows": 196,
+            "negative_windows": 3147,
+            "positive_fraction": 0.058629973078073584,
+            "average_precision": 0.333396096960324,
+            "roc_auc": 0.8772664928697885,
+            "tie_rate": 1.7833634883886823e-05,
+            "wins": 541103,
+            "ties": 11,
+            "losses": 75698
+          }
+        }
+      },
+      "correct_type_windows": {
+        "control": 143,
+        "child20": 139
+      }
+    },
+    "배송로봇04": {
+      "comparisons": {
+        "rest": {
+          "positive_runs": 5,
+          "negative_runs": 546,
+          "control": {
+            "positive_windows": 134,
+            "negative_windows": 43294,
+            "positive_fraction": 0.0030855669153541493,
+            "average_precision": 0.00306058060531589,
+            "roc_auc": 0.41115715941473396,
+            "tie_rate": 1.4306901304444654e-05,
+            "wins": 2385244,
+            "ties": 83,
+            "losses": 3416069
+          },
+          "child20": {
+            "positive_windows": 134,
+            "negative_windows": 43294,
+            "positive_fraction": 0.0030855669153541493,
+            "average_precision": 0.0021176386550394756,
+            "roc_auc": 0.3138838479565953,
+            "tie_rate": 1.4306901304444654e-05,
+            "wins": 1820923,
+            "ties": 83,
+            "losses": 3980390
+          }
+        },
+        "정상": {
+          "positive_runs": 5,
+          "negative_runs": 194,
+          "control": {
+            "positive_windows": 134,
+            "negative_windows": 35978,
+            "positive_fraction": 0.00371067789100576,
+            "average_precision": 0.0035311237784962984,
+            "roc_auc": 0.3885055585378461,
+            "tie_rate": 1.7216159460632245e-05,
+            "wins": 1872964,
+            "ties": 83,
+            "losses": 2948005
+          },
+          "child20": {
+            "positive_windows": 134,
+            "negative_windows": 35978,
+            "positive_fraction": 0.00371067789100576,
+            "average_precision": 0.0024470110634106737,
+            "roc_auc": 0.28605862371947033,
+            "tie_rate": 1.7216159460632245e-05,
+            "wins": 1379062,
+            "ties": 83,
+            "losses": 3441907
+          }
+        },
+        "E-INF-A": {
+          "positive_runs": 5,
+          "negative_runs": 0,
+          "control": {
+            "positive_windows": 134,
+            "negative_windows": 0,
+            "positive_fraction": 1.0,
+            "average_precision": null,
+            "roc_auc": null,
+            "tie_rate": null,
+            "wins": 0,
+            "ties": 0,
+            "losses": 0
+          },
+          "child20": {
+            "positive_windows": 134,
+            "negative_windows": 0,
+            "positive_fraction": 1.0,
+            "average_precision": null,
+            "roc_auc": null,
+            "tie_rate": null,
+            "wins": 0,
+            "ties": 0,
+            "losses": 0
+          }
+        }
+      },
+      "correct_type_windows": {
+        "control": 0,
+        "child20": 0
+      }
+    }
+  },
+  "blocks_file": "blocks-2026.csv",
+  "blocks_sha256": "71b040dd88a945884d92383302674933da07f291f45ac12dc259d0a3c774b0aa"
+}
